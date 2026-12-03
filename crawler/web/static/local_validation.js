@@ -16,7 +16,7 @@ async function api(path, method="GET", data, retried=false) {
 }
 const guides={source:"Relevanz, Zuständigkeit, Gemeinde und Quellenfassung prüfen; das ist kein Claim-Support-Urteil.",claim:"Trägt die Originalpassage genau diese Aussage einschließlich Ort und Zeit?",extraction:"Wert, Einheit, Akteursrolle, Ort und Zeit der Extraktion prüfen. Unknown nicht ergänzen.",relation:"Endpunkte, Relationstyp, Rolle, Zeit und Geltung prüfen. Graphverbindung ist keine Kausalität.",answer_evidence:"Beantwortet die gesamte Antwort die Frage vollständig, relevant und im richtigen Geltungsbereich?"};
 function show(){activeKind=$("kind").value;$("label").replaceChildren(new Option('Noch keine Bewertung',''),...(labels[activeKind]||[]).map(x=>new Option(x,x)));version++;clearTimeout(timer); const item=items[index]; $("progress").textContent=items.length?`${index+1} / ${items.length} Belege · ${events.filter(e=>e.state==='judgment').length} lokale Urteilsversionen`:"Noch keine Belege. Zuerst im Chat eine Frage stellen."; $("next").disabled=!item; $("previous").disabled=index===0;
- if(!item)return;
+ if(!item){for(const id of ['question','claim','original','provenance','details'])$(id).textContent='';$('label').value='';$('comment').value='';$('source-link').hidden=true;return;}
  $("question").textContent=item.question; $("claim").textContent=$("kind").value==='answer_evidence'?item.answer:item.claim.text;
  $("original").textContent=item.claim.evidence.map(e=>e.quote).join("\n\n");
  $("provenance").textContent=`Snapshot: ${item.snapshot} · ${item.claim.evidence_kind} · UNVALIDATED`;

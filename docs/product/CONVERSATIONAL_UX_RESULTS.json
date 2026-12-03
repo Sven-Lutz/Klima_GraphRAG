@@ -1,0 +1,157 @@
+{
+  "schema": "conversational-product-acceptance-v1",
+  "baseline": "706dad6d8695e4475e6eabe40d01e303b09cd6f5",
+  "scope": "LOCAL_TECHNICAL_AND_AGENT_VISUAL_INSPECTION_NOT_INDEPENDENT_UX_OR_SCIENTIFIC_ACCEPTANCE",
+  "gates": {
+    "ACCESS_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "CONVERSATION_FUNCTIONAL_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "CONTEXT_RETENTION_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "RETRIEVAL_INTEGRATION_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "CITATION_INTEGRITY_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "GRAPH_EXPLORATION_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "VISUAL_QA_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "ACCESSIBILITY_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "PERFORMANCE_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "SECURITY_REVIEW_PASS": "PASS_DEFINED_LOCAL_SCOPE",
+    "UX_HUMAN_ACCEPTANCE_PENDING": true,
+    "SCIENTIFIC_REVIEW_REQUIRED": true
+  },
+  "tests": {
+    "owner_full_passed": 723,
+    "owner_full_skipped": 6,
+    "public_passed": 675,
+    "public_skipped": 6,
+    "new_regressions": 11,
+    "owner_input_copies_removed": 263,
+    "live_neo4j": "NOT_TESTED",
+    "optional_original": "NOT_DISTRIBUTED",
+    "fresh_install": "NOT_TESTED_THIS_INTERVENTION",
+    "external_ci": "NOT_RUN"
+  },
+  "browser": {
+    "route_viewport_checks": 60,
+    "widths": [
+      320,
+      375,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "theme_checks": 8,
+    "native_zoom": 2,
+    "modal_tab_steps": 16,
+    "external_link": true,
+    "new_tab": true,
+    "reload": true,
+    "offline": true,
+    "targeted_two_method_and_graph_handoff": "PASS"
+  },
+  "performance": {
+    "scope": "local navigation plus inspection wait/screenshot; not inference latency",
+    "observations": 60,
+    "p50_seconds": 0.3473659375013085,
+    "p95_descriptive_seconds": 0.38818941701902077,
+    "max_seconds": 0.7331218339968473,
+    "engineering_budget_p95_seconds": 2,
+    "max_budget_seconds": 10,
+    "budget_status": "POST_AUDIT_ENGINEERING_CRITERION_NOT_PREREGISTERED_EXPERIMENT",
+    "first_token_latency": "NOT_MEASURED_NONSTREAMING_ADAPTER",
+    "decode_tokens_per_second": "NOT_MEASURED",
+    "new_dependencies": 0
+  },
+  "scientific": {
+    "answer_quality": "NOT_EVALUATED",
+    "retrieval_quality": "NOT_EVALUATED",
+    "human_labels_created": 0,
+    "graph_advantage": "NOT_ESTABLISHED"
+  },
+  "integrity": {
+    "protected_inputs_unchanged": 9,
+    "qualified_generator_files_unchanged": 3
+  },
+  "artifacts": [
+    {
+      "path": "generated/ux-acceptance-final/receipt.json",
+      "sha256": "f935baa0bd334f29201777c8ea14881d5ab43e0dea07988a02ec60a52a60cee8"
+    },
+    {
+      "path": "generated/ux-context-final-02/receipt.json",
+      "sha256": "5be007503f07d250ab28847666d51bae54d122680373a62c7e5274e18b8dc242"
+    },
+    {
+      "path": "generated/ux-real-journey-final/receipt.json",
+      "sha256": "857ec628f6e08e8cb98f0db8407b068a17ca376beb95f61e9b198b62886011e1"
+    },
+    {
+      "path": "generated/ux-human-01/receipt.json",
+      "sha256": "afd4a9eb4c2fae10a8cd988fac8c815d7d13edc4cb8d3246d07ba9835325cba5"
+    },
+    {
+      "path": "generated/ux-evaluation-01/receipt.json",
+      "sha256": "43ceae73204ae2469e11af8e5607f302cfcd80037b73fabecea0b723413f9a93"
+    },
+    {
+      "path": "generated/ux-v3-browser-02/receipt.json",
+      "sha256": "fea094b9c88fa95c6e4d46a820e86a91c764a9fdd15eab392ec719dc31dcd2b3"
+    },
+    {
+      "path": "generated/ux-zoom-final/receipt.json",
+      "sha256": "6b1473922918e92f6d5977d5f8a9bdb217ab3341b12b0e0f2ad1611ae80280d1"
+    },
+    {
+      "path": "generated/ux-owner-suite-final/receipt.json",
+      "sha256": "a4f5b3fbeceddd514efd379f7ac03007de68c48a89bbdd0c3f6a9a7d2b676403"
+    },
+    {
+      "path": "generated/ux-owner-suite-final/pytest.log",
+      "sha256": "2aa0b8fc841e53112be41dbdd1b357b5b2566628da6ffa97797356d150b0f8cf"
+    },
+    {
+      "path": "generated/ux-public-final.log",
+      "sha256": "408ee8f410220439ccfa283fe3614158bb5b73d1a0f8a4e3683f85d1a4610c91"
+    },
+    {
+      "path": "generated/ux-v2-browser-02.log",
+      "sha256": "1696ba45f7081477272c536e378f60f52fd5d792ef107acb8ba39c207b361b9e"
+    },
+    {
+      "path": "generated/ux-access-before.log",
+      "sha256": "600ff3f64b4b0caff4cddb2b8d4d339c54069bf612c0b91277c7e39984251389"
+    },
+    {
+      "path": "generated/ux-context-before.log",
+      "sha256": "573f6e690b6f55b577d2c0c869e01828c2651a607a19779400c3ac7f64f14f7f"
+    },
+    {
+      "path": "generated/ux-modality-before.log",
+      "sha256": "77d64eaef8d8223c42c0b807ce5562c81b9aff88d1e20fffa0609dd30f921961"
+    },
+    {
+      "path": "generated/ux-targeted-final/receipt.json",
+      "sha256": "bd5e7fd898d8810b8e2483bff671b473a72b02939389011816b98e53049479bd"
+    },
+    {
+      "path": "generated/ux-drawer-final-03/receipt.json",
+      "sha256": "5be007503f07d250ab28847666d51bae54d122680373a62c7e5274e18b8dc242"
+    },
+    {
+      "path": "generated/ux-drawer-final-03/evidence-drawer.png",
+      "sha256": "3144a53a52f2bb180d2b9088f0ecbeb457ca13d8aea9d5dda54d6454a736bce3"
+    },
+    {
+      "path": "generated/ux-drawer-final-03/evidence-mobile.png",
+      "sha256": "5cc4d1b05adc082e92477746a3959d60bd5cfaf33c96b91bad5b36714e2d0529"
+    }
+  ],
+  "drawer_refinement": {
+    "status": "PASS",
+    "tab_checks": 32,
+    "details_states": [
+      "collapsed",
+      "expanded"
+    ],
+    "mobile_width": 375,
+    "source_graph_labels": "NO_EVIDENCE_HASH_AS_PRIMARY_LABEL"
+  }
+}

@@ -60,9 +60,17 @@ def passage(row, snapshot, rank, method):
 
 
 class ProductRetriever(CanonicalRetriever):
-    def __init__(self, baseline, semantic=None):
+    def __init__(
+        self, baseline, semantic=None, *, geo_mention=False, graph_fallback=False, graph_native=None
+    ):
         super().__init__()
         self.baseline, self.workspace, self.semantic = baseline, baseline.workspace, semantic
+        # Product-path coverage aids; OFF by default so isolated method comparisons
+        # keep their frozen semantics. Both are labelled in every result they touch.
+        self.geo_mention, self.graph_fallback = geo_mention, graph_fallback
+        # Native graph over the corpus-scale candidate store; None keeps the legacy
+        # relation-store path (relations02) available for reproduction.
+        self.graph_native = graph_native
         self.supported_modes = ["lexical", "lexical_expanded", "graph"]
         if semantic is not None and semantic.status().get("complete"):
             self.supported_modes += ["semantic", "hybrid"]
@@ -133,6 +141,123 @@ class ProductRetriever(CanonicalRetriever):
         )
 
     def retrieve(self, request):
+        native_graph = self.graph_native is not None and request.mode is RetrievalMode.GRAPH
+        if native_graph:
+            request.validate()
+            self.baseline.check_identity()
+            result = self.graph_native.retrieve(request)
+        else:
+            result = self._retrieve(request)
+        if result.items:
+            return result
+        if native_graph and not self.graph_fallback:
+            # Explicit empty graph result with its reason; no other method fills in.
+            return result
+        if self.graph_fallback and request.mode is RetrievalMode.GRAPH:
+            fallback = self._retrieve(replace(request, mode=RetrievalMode.HYBRID))
+            mention = None
+            if not fallback.items:
+                fallback, mention = self._mention_tier(request, fallback)
+            return replace(
+                fallback,
+                mode=RetrievalMode.GRAPH.value,
+                warnings=(
+                    *fallback.warnings,
+                    "Graph ohne passende Relation; Belege stammen aus dem Hybrid-Fallback.",
+                ),
+                diagnostics={
+                    **fallback.diagnostics,
+                    "fallback": dict(
+                        from_method="graph",
+                        to_method="hybrid",
+                        graph_hit=False,
+                        graph_backend="native" if native_graph else "legacy",
+                        graph_empty_reason=result.diagnostics.get("empty_reason"),
+                        graph_trace=(result.diagnostics.get("graph") or {}).get("trace")
+                        if native_graph
+                        else None,
+                        graph_diagnostics=result.diagnostics.get("arms", []),
+                        geo_mention=mention,
+                    ),
+                },
+            )
+        if self.geo_mention:
+            result, _ = self._mention_tier(request, result)
+        return result
+
+    def _mention_tier(self, request, result):
+        """Second geographic tier, only when the exact source frame produced nothing."""
+        from crawler.web.geo_scope import (
+            TIER_DIRECT,
+            TIER_FOCUS,
+            TIER_MENTION,
+            TIER_NONE,
+            mention_rows,
+        )
+
+        w = self.workspace
+        index = getattr(w, "discovery_index", None)
+        targets = w.resolve_ags(list(request.municipality_ids) or None, request.query)
+        if not targets or len(targets) > 8 or index is None or not hasattr(index, "conn"):
+            return result, None
+        if result.diagnostics.get("reason"):  # explicit out-of-scope/unsupported answer
+            return result, None
+        terms = set(result.diagnostics.get("terms", [])) | set(
+            roots(" ".join(result.diagnostics.get("expansion", [])))
+        )
+        rows, traces = [], []
+        for ags in targets:
+            found, trace = mention_rows(w, index, ags, terms, request.top_k)
+            rows += found
+            traces.append(trace)
+        rows.sort(key=lambda r: (-r["score"], r["unit_id"]))
+        items, seen, tiers = [], set(), {}
+        for row in rows:
+            item = passage(row, w.snapshot_id, len(items) + 1, "geo-mention-bm25-v1")
+            tiers.setdefault(item.evidence_id, row["scope_tier"])
+            if item.evidence_id in seen or navigation_boilerplate(item.evidence_text):
+                continue
+            if len(item.evidence_text.split()) < 5:
+                continue
+            seen.add(item.evidence_id)
+            items.append(item)
+            if len(items) >= request.top_k:
+                break
+        mention = dict(
+            tier="external" if items else TIER_NONE,
+            applied=True,
+            items=len(items),
+            evidence_scope_tier={i.evidence_id: tiers[i.evidence_id] for i in items},
+            tier_semantics={
+                TIER_DIRECT: "Quelle der Gemeinde zugeordnet (nicht verwendet: leer)",
+                TIER_FOCUS: "Andere Quelle, Ortsname in der Abschnittsüberschrift",
+                TIER_MENTION: "Ortsname nur im Text; Geltung ungeprüft",
+                TIER_NONE: "Keine geeignete Evidenz",
+            },
+            arms=traces,
+        )
+        if not items:
+            return replace(
+                result, diagnostics={**result.diagnostics, "geo_scope": mention}
+            ), mention
+        return (
+            response_budget(
+                replace(
+                    result,
+                    items=tuple(items),
+                    warnings=(
+                        *result.warnings,
+                        "Keine der Gemeinde zugeordnete Quelle (Stufe A). Abschnitte anderer "
+                        "Quellen mit Ortsnennung (Stufe B: Ort in Überschrift; Stufe C: nur "
+                        "im Text). Geltung für den Ort ungeprüft.",
+                    ),
+                    diagnostics={**result.diagnostics, "geo_scope": mention},
+                )
+            ),
+            mention,
+        )
+
+    def _retrieve(self, request):
         request.validate()
         self.baseline.check_identity()
         w = self.workspace

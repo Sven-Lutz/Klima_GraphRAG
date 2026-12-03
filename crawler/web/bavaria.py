@@ -112,7 +112,9 @@ class BavariaPreviewRetriever(CanonicalRetriever):
                         record = conn.execute(
                             "SELECT raw_path,raw_bytes FROM documents WHERE sha256=?", (sha,)
                         ).fetchone()
-                        _original_bytes(record, sha, self.original_roots)
+                        _original_bytes(
+                            relocated_record(self.workspace, record), sha, self.original_roots
+                        )
                     verified.add(sha)
 
                 result, plan = w.relation_retrieval(
@@ -408,6 +410,7 @@ class BavariaApplicationService(ResearchApplicationService):
             c.close()
         if not record or record["raw_bytes"] > 16 * 1024**2:
             raise RetrievalError("original_not_available")
+        record = relocated_record(self.workspace, record)
         return read_original(record, sha, self.original_roots, raw=raw)
 
     def status(self):
@@ -622,6 +625,26 @@ def archive_roots() -> list[Path]:
         root / "generated/bavaria",
         root / "research/experiments/e2_v11_acquisition_20261024/export/raw",
     ]
+
+
+def relocated_record(workspace, record):
+    """Map a ledger raw_path through the manifest's explicit original-root relocation.
+
+    Only the location changes: _original_bytes still checks size and sha256 of the bytes.
+    """
+    mapping = getattr(workspace, "original_relocations", None) or {}
+    if not record or not mapping:
+        return record
+    raw = record["raw_path"]
+    for old, new in mapping.items():
+        old = old.rstrip("/")
+        if raw == old or raw.startswith(old + "/"):
+            target = new.rstrip("/") + raw[len(old) :]
+            # Local-first: an original not (yet) migrated keeps its ledger location.
+            if Path(target).is_file():
+                return dict(raw_path=target, raw_bytes=record["raw_bytes"])
+            return record
+    return record
 
 
 def _original_bytes(record, sha: str, allowed: Sequence[Path]) -> bytes:

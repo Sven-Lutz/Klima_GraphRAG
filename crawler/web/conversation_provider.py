@@ -12,7 +12,31 @@ from crawler.core.answer_generation import OllamaGenerationProvider, ProviderUna
 class QualifiedLocalProvider:
     def __init__(self, model, digest):
         self.model, self.digest = model, digest
-        self.delegate = OllamaGenerationProvider("http://127.0.0.1:11434")
+        self.compact_evidence_labels = True
+        self.delegate = OllamaGenerationProvider(
+            "http://127.0.0.1:11434",
+            output_schema={
+                "type": "object",
+                "properties": {
+                    "claims": {
+                        "type": "array",
+                        "maxItems": 5,
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "text": {"type": "string"},
+                                "evidence_id": {"type": "string"},
+                                "quote": {"type": "string"},
+                            },
+                            "required": ["text", "evidence_id", "quote"],
+                            "additionalProperties": False,
+                        },
+                    }
+                },
+                "required": ["claims"],
+                "additionalProperties": False,
+            },
+        )
 
     def generate(self, request):
         # An existing tag is necessary: Ollama must not select or pull an unbound model.
@@ -78,6 +102,27 @@ def load_generation(path):
     with artifact.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != config["qualification_sha256"]:
             raise ValueError("Qualification artifact hash mismatch")
+    receipt = json.loads(artifact.read_text())
+    if receipt.get("schema") == "v3-local-inference-qualification-v1":
+        root = Path(__file__).resolve().parents[2]
+        if receipt.get("digest") != config["digest"] or receipt.get("accepted", 0) < 1:
+            raise ValueError("Qualification model/result mismatch")
+        required_code = {
+            "crawler/web/conversation_generation.py",
+            "crawler/web/conversation_provider.py",
+            "crawler/core/answer_generation.py",
+        }
+        if set(receipt.get("code_binding", {})) != required_code:
+            raise ValueError("Complete qualification code binding required")
+        for name, expected in receipt["code_binding"].items():
+            if name not in {
+                "crawler/web/conversation_generation.py",
+                "crawler/web/conversation_provider.py",
+                "crawler/core/answer_generation.py",
+            }:
+                raise ValueError("Unknown qualification code binding")
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+                raise ValueError("Stale qualification after implementation change")
     metadata = dict(
         config,
         role="answer",

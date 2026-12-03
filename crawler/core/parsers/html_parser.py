@@ -114,7 +114,16 @@ _SEGMENT_EXCLUDED = {
 _EXCLUDED_ROLES = {"navigation", "menu", "menubar", "button"}
 
 
-def _content_events(parent: Tag):
+def _content_wrapper(tag: Tag) -> bool:
+    """A nav/role=navigation element enclosing page content (main/article/h1).
+
+    Some CMS templates or unclosed <nav> tags wrap the whole page. Used ONLY by the empty-
+    result fallback in parse_html, so pages that already parse are never affected.
+    """
+    return tag.find(["main", "article", "h1"]) is not None
+
+
+def _content_events(parent: Tag, keep_wrappers: bool = False):
     """Yield inline text nodes or whole block boundaries, in source order."""
     for child in parent.children:
         if isinstance(child, Comment):
@@ -124,13 +133,20 @@ def _content_events(parent: Tag):
         elif isinstance(child, Tag):
             roles = set(str(child.get("role", "")).lower().split())
             if child.name in _SEGMENT_EXCLUDED or roles & _EXCLUDED_ROLES:
+                if not (
+                    keep_wrappers
+                    and (child.name == "nav" or roles & {"navigation"})
+                    and _content_wrapper(child)
+                ):
+                    continue
+                yield from _content_events(child, keep_wrappers)
                 continue
             if child.name in _CONTENT_BLOCKS:
                 yield child
             elif child.name == "br":
                 yield " "
             else:
-                yield from _content_events(child)
+                yield from _content_events(child, keep_wrappers)
 
 
 def _short_field(text: str, has_context: bool) -> bool:
@@ -147,7 +163,7 @@ def _short_field(text: str, has_context: bool) -> bool:
     )
 
 
-def _content_segments(soup: BeautifulSoup) -> list[Segment]:
+def _content_segments(soup: BeautifulSoup, keep_wrappers: bool = False) -> list[Segment]:
     segments: list[Segment] = []
     heading_path: list[tuple[int, str]] = []
     table_number = 0
@@ -206,7 +222,7 @@ def _content_segments(soup: BeautifulSoup) -> list[Segment]:
             return text if len(text) < min_len else None
 
         lead = None
-        for event in _content_events(node):
+        for event in _content_events(node, keep_wrappers):
             if isinstance(event, Tag):
                 if any(_clean_text(part) for part in parts):
                     lead = flush()
@@ -286,6 +302,19 @@ def parse_html(fetch_result: FetchResult, base_url: str) -> ParseResult:
         tag.decompose()
 
     segments = _content_segments(soup)
+    parse_fallback = None
+    if not segments:
+        # Empty-result fallback only: re-read the page and keep nav elements that wrap page
+        # content (see _content_wrapper). Pages with any default segment are unaffected.
+        retry = BeautifulSoup(body, "lxml")
+        for tag in retry.find_all(["script", "style", "noscript", "svg", "footer", "aside"]):
+            tag.decompose()
+        for tag in retry.find_all("nav"):
+            if not _content_wrapper(tag):
+                tag.decompose()
+        segments = _content_segments(retry, keep_wrappers=True)
+        if segments:
+            parse_fallback = "nav_content_wrapper"
 
     title_tag = soup.find("title")
     title = _clean_text(title_tag.get_text()) if title_tag else None
@@ -297,6 +326,8 @@ def parse_html(fetch_result: FetchResult, base_url: str) -> ParseResult:
         meta["title"] = title
     if fetch_result.content_type:
         meta["content_type"] = fetch_result.content_type
+    if parse_fallback:
+        meta["parse_fallback"] = parse_fallback
 
     # Extract structured metadata from <meta> tags — free enrichment for GraphRAG
     _meta_map = {

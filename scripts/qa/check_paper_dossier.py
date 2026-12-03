@@ -51,7 +51,7 @@ def main():
             assert row["result"] == "NOT_EVALUATED" and row["reproduction_status"] == "NOT_EXECUTED"
     bib = (PAPER / "LITERATURE.bib").read_text()
     keys = re.findall(r"@\w+\{([^,]+),", bib)
-    assert len(keys) == len(set(keys)) == 6
+    assert len(keys) == len(set(keys)) == 81
     for p in PAPER.glob("*.md"):
         for link in re.findall(r"\]\(([^)]+)\)", p.read_text()):
             if not link.startswith(("https:", "http:", "#")):

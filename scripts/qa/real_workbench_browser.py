@@ -11,6 +11,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="http://127.0.0.1:8825")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--source-extractive",
+        action="store_true",
+        help="Separate retrieval/source path from LLM tested in assistant journey",
+    )
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     with sync_playwright() as runtime:
@@ -23,7 +28,10 @@ def main():
             page.locator('#method option[value="lexical"]').wait_for(state="attached")
             for method in ["lexical", "semantic", "hybrid", "graph"]:
                 assert page.locator(f'#method option[value="{method}"]').is_enabled()
+            page.locator("#expert").evaluate("e => e.open = true")
             page.locator("#method").select_option("graph")
+            if args.source_extractive:
+                page.locator("#answer-mode").select_option("extractive")
             question = "Wer wurde mit der Wärmeplanung in Nennslingen beauftragt?"
             page.locator("#question").fill(question)
             page.locator("#question").press("Enter")
@@ -42,8 +50,15 @@ def main():
             page.wait_for_function("() => turns.length === 2")
             assert page.evaluate("turns[1].parent_turn_id === turns[0].turn_id")
             page.locator("#question").fill(question)
+            page.locator("#expert > summary").click()
+            if args.source_extractive:
+                page.locator("#answer-mode").select_option("configured")
+                page.locator("#compare-options > summary").click()
+                for choice in page.locator('[name="compare-method"]').all():
+                    if choice.is_enabled():
+                        choice.check()
             page.locator("#run-compare").click()
-            page.locator(".comparison-grid article").nth(3).wait_for()
+            page.locator(".comparison-grid article").nth(3).wait_for(timeout=180000)
             with page.expect_download() as download:
                 page.get_by_role("button", name="Vergleich exportieren", exact=True).click()
             download.value.save_as(args.output / "comparison-private.json")

@@ -56,7 +56,7 @@ def summarize(rows):
     return result
 
 
-def run(manifest, catalog, state, output, *, limit=None):
+def run(manifest, catalog, state, output, *, limit=None, product_coverage=False):
     questions = load_questions(catalog, "regression")
     if limit is not None:
         if limit < 1:
@@ -79,6 +79,7 @@ def run(manifest, catalog, state, output, *, limit=None):
     ]
     configuration = dict(
         schema="same-snapshot-retrieval-comparison-v1",
+        product_coverage=product_coverage,
         catalog_sha256=sha(catalog / "manifest.json"),
         methods=METHODS,
         split="regression",
@@ -119,7 +120,14 @@ def run(manifest, catalog, state, output, *, limit=None):
             else []
         )
         done = {(r["question_id"], r["method"]) for r in rows}
-        retriever = ProductRetriever(service.retriever, semantic)
+        # Default: isolated arms (frozen semantics). --product-coverage measures the product
+        # path with labelled geographic mention tier and graph->hybrid fallback.
+        retriever = ProductRetriever(
+            service.retriever,
+            semantic,
+            geo_mention=product_coverage,
+            graph_fallback=product_coverage,
+        )
         for question in questions:
             plan = plan_query(
                 service.workspace, question["question"], tuple(question["municipality_ids"])
@@ -167,6 +175,25 @@ def run(manifest, catalog, state, output, *, limit=None):
                             for i in result.items
                         ),
                         diagnostics=result.diagnostics,
+                        graph_fallback=bool((result.diagnostics or {}).get("fallback")),
+                        scope_tier=(
+                            sorted(
+                                set(
+                                    (
+                                        ((result.diagnostics or {}).get("geo_scope") or {})
+                                        or (
+                                            ((result.diagnostics or {}).get("fallback") or {}).get(
+                                                "geo_mention"
+                                            )
+                                            or {}
+                                        )
+                                    )
+                                    .get("evidence_scope_tier", {})
+                                    .values()
+                                )
+                            )
+                            or ["A_direct_source" if result.items else "D_no_suitable_evidence"]
+                        ),
                     )
                 except Exception as exc:
                     record.update(status="failed", error_class=type(exc).__name__)
@@ -195,5 +222,6 @@ if __name__ == "__main__":
     for name in ["manifest", "catalog", "state", "output"]:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--product-coverage", action="store_true")
     arguments = parser.parse_args()
     run(**vars(arguments))

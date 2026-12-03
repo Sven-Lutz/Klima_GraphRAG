@@ -16,6 +16,12 @@ import pytest
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 PRODUCTION_DATABASE = (REPOSITORY_ROOT / "crawler/data/db/crawl.sqlite").resolve()
+# Offline tests need the local tiktoken BPE file. Its default cache lives in $TMPDIR, which
+# macOS may purge; a missing file then triggers a (blocked) network fetch. tiktoken verifies
+# the cached file's sha256, so pointing at an explicit local cache cannot alter results.
+_TOKENIZER_CACHE = Path.home() / "Library/Application Support/KlimaGraphRAG/cache/tiktoken"
+if _TOKENIZER_CACHE.is_dir():
+    os.environ.setdefault("TIKTOKEN_CACHE_DIR", str(_TOKENIZER_CACHE))
 SENSITIVE_ENVIRONMENT_VARIABLES = (
     "OPENAI_API_KEY",
     "KLIMA_NEO4J_PASSWORD",

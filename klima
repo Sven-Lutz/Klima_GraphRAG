@@ -1,0 +1,9 @@
+#!/bin/sh
+# Explicit local runtime; launchd persistence lasts for this macOS login session.
+set -eu
+cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if [ "$#" -eq 0 ]; then set -- status; fi
+case "$1" in
+  start|stop|restart|status|logs|worker|use) exec .venv/bin/python -m scripts.research.local_runtime "$@" ;;
+  *) exec .venv/bin/python -m scripts.klima_cli "$@" ;;
+esac

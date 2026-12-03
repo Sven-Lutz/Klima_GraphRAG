@@ -46,6 +46,8 @@ class ProjectionMismatchError(RetrievalError):
 
 
 class RetrievalMode(str, Enum):
+    SQL = "sql"
+    GRAPH_RAG = "graphrag"
     LEXICAL = "lexical"
     LEXICAL_EXPANDED = "lexical_expanded"
     SEMANTIC = "semantic"
@@ -990,6 +992,8 @@ class CanonicalRetriever:
 
     def retrieve(self, request: RetrievalRequest) -> RetrievalResult:
         request.validate()
+        if request.mode in {RetrievalMode.SQL, RetrievalMode.GRAPH_RAG}:
+            raise RetrievalError("Explicit V3 structured composition required")
         if (
             request.mode in {RetrievalMode.LEXICAL, RetrievalMode.LEXICAL_EXPANDED}
             or request.municipality_ids

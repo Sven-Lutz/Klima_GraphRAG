@@ -4,6 +4,7 @@ import hashlib
 import json
 import secrets
 import time
+from typing import Literal
 
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
@@ -16,7 +17,7 @@ LABELS = {
     "hybrid": "Hybrid Retrieval",
     "graph": "Graph Traversal",
     "sql": "SQL / Structured Retrieval",
-    "graphrag": "GraphRAG (qualifizierte Gesamtpipeline)",
+    "graphrag": "Lokales graphgestütztes RAG (technisch, unvalidiert)",
 }
 
 
@@ -27,6 +28,10 @@ def capabilities(service):
         if getattr(service.retriever, "graph_backend", None) is not None:
             supported += ["graph", "hybrid"]
     supported = [getattr(mode, "value", mode) for mode in supported]
+    notes = getattr(service.retriever, "method_notes", None) or {}
+    graph_store_ready = getattr(service.retriever, "graph_native", True) is not None
+    if not getattr(service, "answer_generation_enabled", False) or not graph_store_ready:
+        supported = [m for m in supported if m != "graphrag"]
     return [
         {
             "id": key,
@@ -36,17 +41,18 @@ def capabilities(service):
             "reason": (
                 "Kontrollierte synthetische Vektoren/Graphantworten; kein realer Methodenbenchmark."
                 if service.demo_mode and key in supported
+                else notes[key]
+                if key in supported and key in notes
                 else "Aktiver Adapter; fachliche Qualität nicht unabhängig validiert."
                 if key in supported
-                else (
-                    "Für diesen Snapshot ist kein lexikalischer Indexadapter konfiguriert."
-                )
+                else ("Für diesen Snapshot ist kein lexikalischer Indexadapter konfiguriert.")
                 if key == "lexical"
                 else "Kein freigegebener SQL-Queryadapter für diesen Snapshot."
                 if key == "sql"
                 else (
                     "Keine qualifizierte Retrieval-Graph-Generator-Gesamtpipeline. "
-                    "Graph Traversal ist separat."
+                    "Graph Traversal ist separat. Verfügbar nur mit konfiguriertem Graph-Store "
+                    "(graph_store) und lokalem Chat-Generator."
                 )
                 if key == "graphrag"
                 else getattr(service.retriever, "unavailable_reasons", {}).get(
@@ -60,10 +66,18 @@ def capabilities(service):
 
 class CompareInput(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
-    methods: list[RetrievalMode] = Field(min_length=2, max_length=5)
+    methods: list[RetrievalMode] = Field(min_length=2, max_length=6)
     parent_turn_id: str | None = Field(default=None, max_length=100)
     municipality_ids: list[str] = Field(default_factory=list, max_length=8)
     reference_year: int | None = Field(default=None, ge=1800, le=2100)
+    answer_mode: Literal["configured", "extractive"] = "configured"
+    max_tokens: int = Field(default=256, ge=64, le=512)
+    temperature: float = Field(default=0, ge=0, le=1)
+    seed: int = Field(default=42, ge=0, le=2147483647)
+    top_k: int = Field(default=8, ge=1, le=8)
+    evidence_characters: int = Field(default=24000, ge=512, le=24000)
+    allow_extractive_fallback: bool = False
+    graph_context_enabled: bool = True
 
 
 def attach_workbench(app, store, engine, actor, charge):
@@ -123,6 +137,8 @@ def attach_workbench(app, store, engine, actor, charge):
         chosen = [m.value for m in data.methods]
         if len(set(chosen)) != len(chosen) or not set(chosen) <= available:
             raise HTTPException(422, "Distinct available methods required")
+        if "graphrag" in chosen and data.answer_mode == "extractive":
+            raise HTTPException(422, "GraphRAG requires configured generation")
         charge(owner, len(chosen))
         config = {
             "snapshot": store.snapshot,
@@ -139,7 +155,19 @@ def attach_workbench(app, store, engine, actor, charge):
                     "snapshot": store.snapshot,
                 },
             ),
-            "evidence_budget": {"top_k": 8, "items": 8, "characters": 24000},
+            "evidence_budget": {
+                "top_k": data.top_k,
+                "items": data.top_k,
+                "characters": data.evidence_characters,
+            },
+            "generation_controls": {
+                "graph_context_enabled": data.graph_context_enabled,
+                "answer_mode": data.answer_mode,
+                "max_tokens": data.max_tokens,
+                "temperature": data.temperature,
+                "seed": data.seed,
+                "allow_extractive_fallback": data.allow_extractive_fallback,
+            },
             "verification": "verbatim-qualification-v1; no independent entailment",
             "factor": "NATIVE_RETRIEVAL_PIPELINE",
             "isolated_graph_format_effect": False,

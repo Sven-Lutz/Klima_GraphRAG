@@ -103,6 +103,26 @@ def test_dedup_real_source_identity_scope_and_deterministic_exact_cosine(setup):
     reopened.close()
 
 
+def test_complete_status_is_cached_but_follows_file_identity(setup, monkeypatch):
+    workspace, model, _, index = setup
+    index.build()
+    reopened = SemanticIndex(workspace, index.path, model, encoder=TechnicalEncoder())
+    first = reopened.status()
+    queries = []
+    real = reopened.conn
+
+    def counting(**kwargs):
+        queries.append(1)
+        return real(**kwargs)
+
+    monkeypatch.setattr(reopened, "conn", counting)
+    assert reopened.status() == first and not queries  # served from verified cache
+    first["units"] = -1  # callers cannot corrupt the cache
+    assert reopened.status()["units"] == 3
+    reopened.vector_path.touch()  # identity change: recomputed, never stale
+    assert reopened.status()["complete"] and queries
+
+
 def test_checkpoint_resume_never_serves_partial_or_reencodes_completed_vectors(setup):
     workspace, _, encoder, index = setup
     workspace.rows += [

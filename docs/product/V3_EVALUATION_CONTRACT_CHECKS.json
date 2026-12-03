@@ -1,0 +1,16 @@
+{
+  "schema": "v3-evaluation-contract-checks-v1",
+  "source_commit": "079c7dfd8f3dd5974c985d3c0f936eef2ea740e0",
+  "command": ".venv/bin/python -m pytest -q tests/test_conversation_evaluation.py -k \"no_gold or ir_known or incomplete or wrong_task or quantiles or reference_import or process_tree or partial_claim or citation_and_aspect or clarifications_and_errors or report_binding or report_tampering or permission_denied\"",
+  "passed": 16,
+  "failed": 0,
+  "scope": "SELECTED_SYNTHETIC_CONTRACTS_ONLY",
+  "full_suite": "BLOCKED_UNCHANGED_STORAGE_RESERVE",
+  "browser_acceptance": "NOT_TESTED_RESOURCE_GATE",
+  "retrieval_quality": "NOT_EVALUATED",
+  "answer_quality": "NOT_EVALUATED",
+  "human_gold": false,
+  "original_input_hashes_unchanged": 9,
+  "original_input_count": 9,
+  "live_runtime": "PRIOR_REVISION_RUNNING; restart after restoring reserve"
+}

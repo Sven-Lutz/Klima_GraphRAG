@@ -15,7 +15,11 @@ def plan(question, requested, retriever):
         (
             "RELATION",
             r"\bwer\b.*(?:plant|erstellt|betreibt|beauftragt|finanziert)"
-            r"|beziehung|mehrere schritte",
+            r"|beziehung|mehrere schritte"
+            # shared-entity relations across municipalities (2-hop: place -> org -> places)
+            r"|(?:derselb|demselb|dieselb|gemeinsam|ebenfalls)\w*\b.*(?:organisation|büro|"
+            r"partner|dienstleister|firma|unternehmen|institut|agentur)"
+            r"|ander\w* (?:gemeinden|kommunen|städte)\b.*\bwie\b",
         ),
     ]
     intent = next(
@@ -35,7 +39,7 @@ def plan(question, requested, retriever):
         limits.append("Preferred method unavailable; selected available adapter.")
     chosen = requested or RetrievalMode(desired)
     return chosen, {
-        "version": "intent-router-v2.2",
+        "version": "intent-router-v2.3",
         "intent": intent,
         "method": chosen.value,
         "selection": "EXPLICIT" if requested else "CAPABILITY_BOUNDED_HEURISTIC",

@@ -411,7 +411,12 @@ class ResearchApplicationService:
         }
 
     def execute(self, options: QueryOptions) -> dict[str, Any]:
-        graph_mode = options.mode in {RetrievalMode.GRAPH, RetrievalMode.HYBRID}
+        graph_mode = options.mode in {
+            RetrievalMode.GRAPH,
+            RetrievalMode.HYBRID,
+            RetrievalMode.SQL,
+            RetrievalMode.GRAPH_RAG,
+        }
         request = RetrievalRequest(
             query=options.question,
             manifest_path=self.manifest_path,

@@ -7,6 +7,19 @@ from pathlib import Path
 
 TABLE_KEYS = {"documents": "sha256", "units": "unit_id"}
 
+# Cross-ledger consistency (identity agreement, stable unit text) is a full pairwise
+# join over every ledger's units. The ledgers are immutable, so a verified result is
+# reused for exactly the same files: any change of path, size or mtime re-verifies.
+_VERIFIED: set[tuple] = set()
+
+
+def _identity(paths):
+    out = []
+    for path in paths:
+        st = path.stat()
+        out.append((str(path), st.st_size, st.st_mtime_ns))
+    return tuple(out)
+
 
 def source_connection(primary, additional=()):
     paths = [
@@ -19,6 +32,8 @@ def source_connection(primary, additional=()):
         wal = Path(str(path) + "-wal")
         if wal.exists() and wal.stat().st_size:
             raise ValueError("Close/checkpoint source writer before federation")
+    identity = _identity(paths)
+    verified = identity in _VERIFIED
     conn = sqlite3.connect(":memory:", uri=True)
     conn.row_factory = sqlite3.Row
     try:
@@ -27,7 +42,7 @@ def source_connection(primary, additional=()):
             schema = conn.execute(f"SELECT value FROM s{i}.metadata WHERE key='schema'").fetchone()
             if not schema or schema[0] != "bavaria-acquisition-v1":
                 raise ValueError("Unsupported source ledger schema")
-            if i:
+            if i and not verified:
                 # Official identity must agree; acquisition status/check time may differ.
                 for r in conn.execute(f"SELECT ags,record FROM s{i}.municipalities"):
                     base = conn.execute(
@@ -45,6 +60,9 @@ def source_connection(primary, additional=()):
                         "WHERE n.sha256!=o.sha256 OR n.text!=o.text LIMIT 1"
                     ).fetchone():
                         raise ValueError("Conflicting stable evidence identity")
+        if _identity(paths) != identity:
+            raise ValueError("Source ledger changed during federation verification")
+        _VERIFIED.add(identity)
         for table in ["metadata", "municipalities"]:
             conn.execute(f"CREATE TEMP VIEW {table} AS SELECT * FROM s0.{table}")
         for table, key in TABLE_KEYS.items():

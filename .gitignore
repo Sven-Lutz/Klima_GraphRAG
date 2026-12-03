@@ -23,3 +23,10 @@ crawler/data/raw/
 crawler/data/logs/
 node_modules/
 deliverables/
+# Owner-local read-only historical test inputs; never part of this public snapshot.
+/docs/pilot/minimal_external_preview/CANDIDATE_FACTS.json
+/docs/product/graph-release/
+/research/experiments/e0a/*.csv
+/research/bavaria/completion/release/
+/research/bavaria/qualification/results/
+/research/gold_studio/static/

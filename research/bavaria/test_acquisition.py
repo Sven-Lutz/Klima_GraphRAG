@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from . import acquisition as acquisition_module
 from .acquisition import connect, crawl_one, initialize, robots, store_document
 from .events import extract_events
 from .robots import Policy
@@ -25,8 +26,9 @@ class AcquisitionTests(unittest.TestCase):
             initialize(db, registry)
             with connect(db) as conn:
                 row = conn.execute("SELECT * FROM municipalities").fetchone()
-            with patch(
-                "research.bavaria.acquisition.resource_gate",
+            with patch.object(
+                acquisition_module,
+                "resource_gate",
                 side_effect=RuntimeError("STORAGE_RESERVE_STOP"),
             ):
                 self.assertEqual(crawl_one(db, root, row, 4)[1], "RESOURCE_DEFERRED")
@@ -54,7 +56,7 @@ class AcquisitionTests(unittest.TestCase):
             body = (
                 "<h1>Klimaschutz</h1><p>" + "Allgemeine Informationen zur Energie. " * 8 + "</p>"
             ).encode()
-            with patch("research.bavaria.acquisition.resource_gate"):
+            with patch.object(acquisition_module, "resource_gate"):
                 store_document(
                     db,
                     root,
@@ -97,13 +99,14 @@ class AcquisitionTests(unittest.TestCase):
 
     def test_robots_fail_closed(self):
         for code in (401, 403, 500, 503):
-            with patch(
-                "research.bavaria.acquisition.fetch",
+            with patch.object(
+                acquisition_module,
+                "fetch",
                 return_value=(code, "https://example.org/robots.txt", {}, b""),
             ):
                 with self.assertRaisesRegex(ValueError, "ROBOTS_UNAVAILABLE"):
                     robots(None, "https://example.org/")
-        with patch("research.bavaria.acquisition.fetch", return_value=(404, "", {}, b"")):
+        with patch.object(acquisition_module, "fetch", return_value=(404, "", {}, b"")):
             policy, _ = robots(None, "https://example.org/")
             self.assertTrue(policy.can_fetch("KlimaResearch", "https://example.org/a"))
 
@@ -115,7 +118,7 @@ class AcquisitionTests(unittest.TestCase):
             db = root / "acquisition.sqlite"
             initialize(db, registry)
             body = b"<html><h1>Klimaschutz</h1><p>Solarenergie wird geplant.</p></html>"
-            with patch("research.bavaria.acquisition.resource_gate"):
+            with patch.object(acquisition_module, "resource_gate"):
                 for ags in ["09161000", "09162000"]:
                     digest = store_document(
                         db,
@@ -140,3 +143,53 @@ class AcquisitionTests(unittest.TestCase):
                 build(db, root / "must-not-materialize.sqlite")
             with self.assertRaises(ValueError):
                 initialize(db, registry)
+
+
+def test_retry_archives_previous_outcome_and_lock_is_exclusive(tmp_path):
+    import sqlite3
+
+    import pytest
+
+    from research.bavaria import adaptive_acquisition as ad
+
+    db = tmp_path / "a.sqlite"
+    with sqlite3.connect(db) as c:
+        c.execute("CREATE TABLE municipalities(ags TEXT PRIMARY KEY, record TEXT, status TEXT,"
+                  " checked_at TEXT, error TEXT)")
+        c.executemany("INSERT INTO municipalities VALUES (?,?,?,?,?)", [
+            ("1", "{}", "RESOURCE_DEFERRED", "t1", '{"stop_reason": "RESOURCE_DEFERRED"}'),
+            ("2", "{}", "NETWORK_DEFERRED", "t2", "net"),
+            ("3", "{}", "RELEVANT_CANDIDATES_FOUND", "t3", None)])
+        assert ad.archive_and_reset(c, ad.RETRYABLE, "test") == 2
+        hist = c.execute("SELECT ags,status,error FROM municipality_attempts ORDER BY ags").fetchall()
+        assert hist == [("1", "RESOURCE_DEFERRED", '{"stop_reason": "RESOURCE_DEFERRED"}'),
+                        ("2", "NETWORK_DEFERRED", "net")]
+        assert c.execute("SELECT status FROM municipalities WHERE ags='3'").fetchone()[0] \
+            == "RELEVANT_CANDIDATES_FOUND"
+    held = ad.ledger_lock(db)
+    with pytest.raises(SystemExit):
+        ad.ledger_lock(db)
+    held.close()
+
+
+def test_connectivity_requires_all_probes_to_fail(monkeypatch):
+    import requests
+
+    from research.bavaria import adaptive_acquisition as ad
+
+    calls = []
+
+    def head(url, **kw):
+        calls.append(url)
+        if "bayern" in url:
+            raise requests.ConnectionError("throttled")
+        return None
+
+    monkeypatch.setattr(ad.requests, "head", head)
+    assert ad.connectivity_ok(pause=0) is True
+
+    def down(url, **kw):
+        raise requests.ConnectionError("down")
+
+    monkeypatch.setattr(ad.requests, "head", down)
+    assert ad.connectivity_ok(pause=0) is False

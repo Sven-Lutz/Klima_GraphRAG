@@ -1,0 +1,98 @@
+{
+  "schema": "v3-stabilization-acceptance-v1",
+  "baseline": "3973775b0e782d758506daa0e7ec52bfa5655c41",
+  "implementation_binding": "Git tree containing this report; per-run implementation hashes remain frozen in private summaries",
+  "snapshot": "bavaria-workspace-sha256:64710fca1414d8c6ba9ad0f5046fa45224f61768a14843af6da36e56b75040ed",
+  "gates": {
+    "SOFTWARE_PASS": "PASS_OWNER_LOCAL_DEFINED_SCOPE_WITH_6_EXPLICIT_SKIPS",
+    "RETRIEVAL_EVALUATED": "NOT_EVALUATED",
+    "ANSWER_QUALITY_EVALUATED": "NOT_EVALUATED",
+    "SCIENTIFIC_REVIEW_REQUIRED": true
+  },
+  "storage": {
+    "before_first_deletion_bytes": 15455203328,
+    "final_observed_available_bytes": 20316160000,
+    "net_observed_gain_bytes": 4860956672,
+    "sum_immediate_batch_net_gain_bytes": 6361096192,
+    "historical_2_25_GiB_attribution": "NOT_FULLY_IDENTIFIABLE_WITHOUT_HISTORICAL_DIRECTORY_AND_APFS_BASELINE",
+    "reserve_lowered": false
+  },
+  "tests": {
+    "previously_blocked": 8,
+    "previously_blocked_passed": 8,
+    "public_passed": 664,
+    "owner_full_passed": 712,
+    "skipped": 6,
+    "live_neo4j": "NOT_TESTED",
+    "optional_archived_body": "NOT_DISTRIBUTED",
+    "ci": "NOT_RUN_NO_PUSH"
+  },
+  "integrity": {
+    "protected_inputs": 9,
+    "unchanged": 9,
+    "owner_fixture_inputs_unchanged": 263,
+    "owner_fixture_copies_removed": 263
+  },
+  "pilot": {
+    "tasks": 28,
+    "strata": {
+      "fact": 4,
+      "actor": 4,
+      "numeric": 4,
+      "temporal": 4,
+      "multi_document": 3,
+      "comparison": 3,
+      "conflict_search": 3,
+      "insufficient_evidence_probe": 3
+    },
+    "source_versions": 64,
+    "deduplicated_review_outputs": 98,
+    "claims": 24,
+    "attempts": 196,
+    "controlled_errors": 37,
+    "escaped_exceptions": 0,
+    "wall_seconds": 185.8602337919874,
+    "memory": {
+      "sampled_peak_sum_rss_bytes": 1129021440,
+      "samples": 823,
+      "incomplete": false,
+      "ollama_process_detected": true,
+      "sampling_interval_seconds": 0.2,
+      "scope": "HARNESS_AND_LOCAL_OLLAMA_PROCESS_TREES_SUM_RSS",
+      "limitations": "Sampled only; shared pages may double count; excludes Metal accounting"
+    },
+    "active_graph_context_pairs": 0,
+    "graph_context_pairs": 28,
+    "annotation_status": "CANDIDATES_NOT_GOLD",
+    "human_labels_created": 0
+  },
+  "graph_diagnostic": {
+    "attempts": 42,
+    "controlled_errors": 4,
+    "active_context_pairs": 2,
+    "pairs": 6,
+    "quality_effect": "NOT_EVALUATED_SELECTION_BIASED"
+  },
+  "private_artifact_raw_sha256": {
+    "generated/v3-stabilization-cleanup-plan.json": "ddf32ccc534984e475e84ff743cdcc2ab0538cf34eda6d1c8039970f6ce4521e",
+    "generated/v3-stabilization-cleanup-receipt.json": "c08febdef1b1caa44478e3a6082df354f48768e125e0e2a80df47e1383bdcadc",
+    "generated/v3-stabilization-browser-cache-plan.json": "13e3276987f7b9a09504ff405be50ca91b1d2b2626448773c8a3ef24ee674077",
+    "generated/v3-stabilization-browser-cache-receipt.json": "13960102c1c795f83041300754859927a4b9b71b24b03b6bd79df3c011bdb288",
+    "generated/v3-stabilization-final-reserve-plan.json": "f307db166e447a8ce583ea119d2bd96910297cf0c271462784185e136d34735f",
+    "generated/v3-stabilization-final-reserve-receipt.json": "088c82d66615ea9bed055dc28b0e503ce717747d79ebd3ded49f155140e43e2a",
+    "generated/v3-stabilization-owner-suite-03/receipt.json": "a4f5b3fbeceddd514efd379f7ac03007de68c48a89bbdd0c3f6a9a7d2b676403",
+    "generated/v3-stabilization-owner-suite-03/pytest.log": "8b7d1cfb5acd0d5e5e160e549ac6bf3046fc822f4813f86b489871926291a4cc",
+    "generated/v3-stabilization-eight-tests.log": "b4178e276a7c286fa7a727a089d6774cc5ab65aa6b0f5e884d946663e9df5676",
+    "generated/v3-stabilization-full-tests-02.log": "35093d90ec30607f845d06dadfa6be17c3bafd2e9d57813cc0fe77bb4177771d",
+    "generated/v3-stabilization-public-final-02.log": "6aa9efd7be4f5850bef937afa1c5443cee040753ebc179325c37a04c97bf1539",
+    "generated/v3-stabilization-evaluation-browser-final/receipt.json": "43ceae73204ae2469e11af8e5607f302cfcd80037b73fabecea0b723413f9a93",
+    "generated/v3-stabilization-conversation-browser-01/receipt.json": "fea094b9c88fa95c6e4d46a820e86a91c764a9fdd15eab392ec719dc31dcd2b3",
+    "generated/v3-stabilization-real-workbench-final/receipt.json": "857ec628f6e08e8cb98f0db8407b068a17ca376beb95f61e9b198b62886011e1",
+    "generated/v3-stabilization-zoom-final/receipt.json": "6b1473922918e92f6d5977d5f8a9bdb217ab3341b12b0e0f2ad1611ae80280d1",
+    "generated/v3-human-handoff-browser-05/receipt.json": "afd4a9eb4c2fae10a8cd988fac8c815d7d13edc4cb8d3246d07ba9835325cba5",
+    "generated/v3-human-pilot-01/benchmark.json": "1796c4d9ec02a4f0a26c6924d287c03837354021f6afedb031c019c5ba4f75b4",
+    "generated/v3-human-pilot-run-01/summary.json": "60aa8e6de4ec7aae31e7d5eb3bbc691db371b250e7bdae83703c602b11c28e31",
+    "generated/v3-stabilization-graph-run-01/summary.json": "58d4a2b91cbef9dcf5e404fad640b1fad353089682024c90940727c7b7bbb872",
+    "generated/v3-stabilization-retention-smoke-01/summary.json": "70ddcc990ad500fbccf459bb3580f2c46220a3dcbca728abb26c4a56f797a6a5"
+  }
+}

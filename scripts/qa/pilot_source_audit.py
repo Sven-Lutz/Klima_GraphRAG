@@ -77,8 +77,10 @@ def audit(manifest, output):
             for n in soup(["script", "style", "noscript"]):
                 n.decompose()
             text = soup.get_text(" ", strip=True)
+
         def normalize(x):
             return re.sub(r"\s+", " ", x).strip()
+
         quote = normalize(r["quote"])
         original = normalize(text)
         at = original.find(quote)

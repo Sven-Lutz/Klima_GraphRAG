@@ -840,7 +840,8 @@ class OllamaGenerationProvider:
 
     name = "ollama"
 
-    def __init__(self, endpoint: str):
+    def __init__(self, endpoint: str, *, output_schema=None):
+        self.output_schema = output_schema
         endpoint = endpoint.strip().rstrip("/")
         if not endpoint.startswith(("http://", "https://")):
             raise UnsupportedProviderConfigurationError("Ollama endpoint must use HTTP or HTTPS")
@@ -883,6 +884,7 @@ class OllamaGenerationProvider:
                     {"role": "user", "content": user_content},
                 ],
                 "stream": False,
+                **({"format": self.output_schema, "keep_alive": 0} if self.output_schema else {}),
                 "options": options,
                 **({"think": parameters.think} if parameters.think is not None else {}),
             },

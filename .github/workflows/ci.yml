@@ -1,7 +1,7 @@
 name: Public snapshot CI
 on:
   push:
-    branches: [sven-develop, feat/conversational-research-v1, feat/conversational-research-v2]
+    branches: [sven-develop, feat/conversational-research-v1, feat/conversational-research-v2, feat/conversational-research-v3, research-preview/2026-12]
   pull_request:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 64
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

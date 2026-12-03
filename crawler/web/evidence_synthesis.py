@@ -19,25 +19,18 @@ from crawler.web.query_planning import (
     product_query_expansion,
     requested_graph_role_predicates,
 )
+from crawler.web.sentence_spans import sentence_spans
 from research.bavaria.workspace.core import norm, roots
 
 MODEL = "source-sentence-synthesis-v8"
 
 
 def sentences(text):
-    """Preserve exact spans and common abbreviations, including quantitative qualifiers."""
-    start = 0
-    for boundary in re.finditer(r"(?<=[.!?])\s+|\n{2,}", text):
-        prefix = text[start : boundary.start()]
-        if re.search(r"(?:ca|bzw|Abs|Nr|Dr|Prof|z|d|u|a)\.$", prefix, re.I):
-            continue
-        value = prefix.strip()
+    """Preserve exact spans and common abbreviations, numbers and ordinals."""
+    for start, end in sentence_spans(text):
+        value = text[start:end]
         if 25 <= len(value) <= 1800 and len(value.split()) >= 4:
             yield value
-        start = boundary.end()
-    value = text[start:].strip()
-    if 25 <= len(value) <= 1800 and len(value.split()) >= 4:
-        yield value
 
 
 def evidence_kind(text):

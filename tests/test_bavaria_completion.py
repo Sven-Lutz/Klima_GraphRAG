@@ -51,6 +51,35 @@ def test_federation_checks_extra_to_extra_identity(tmp_path):
         source_connection(tmp_path / "missing.sqlite")
 
 
+def test_federation_verification_is_cached_per_file_identity_and_reverifies_on_change(
+    tmp_path, monkeypatch
+):
+    import research.bavaria.federation as federation
+
+    a = ledger(tmp_path / "a.sqlite", uid="base")
+    b = ledger(tmp_path / "b.sqlite", uid="extra")
+    federation._VERIFIED.clear()
+    source_connection(a, [b]).close()
+    # Unchanged immutable ledgers: the pairwise comparison is not repeated.
+    statements = []
+    real = sqlite3.connect
+
+    def traced(*args, **kwargs):
+        conn = real(*args, **kwargs)
+        conn.set_trace_callback(statements.append)
+        return conn
+
+    monkeypatch.setattr(federation.sqlite3, "connect", traced)
+    source_connection(a, [b]).close()
+    assert not [q for q in statements if "n.text!=o.text" in q]
+    # A changed ledger (new size/mtime) is verified again and a conflict is still caught.
+    with sqlite3.connect(b) as c:
+        c.execute("INSERT INTO units VALUES('base','sha','conflicting')")
+    with pytest.raises(ValueError, match="Conflicting"):
+        source_connection(a, [b])
+    assert [q for q in statements if "n.text!=o.text" in q]
+
+
 def test_metrics_count_alternative_spans_once_and_empty_is_unknown():
     groups = [{"group_id": "g", "eligible_units": ["a", "b"], "relevance": 2}]
     result = ranking_metrics(["a", "b"], groups)

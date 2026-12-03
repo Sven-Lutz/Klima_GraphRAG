@@ -55,3 +55,15 @@ Workbench test-boundary re-audit: 197 formerly import-blocked technical cases re
 Fresh public-boundary correction: the intermediate 636-owner run depended on five unchanged BM25 tests reading private-only git object b84db20. Fresh run: 631 PASS / 5 FAIL / 6 SKIP (21.80 s). Those five exact node IDs now have an explicit nonpublic-history exclusion; no private history/function substituted or published, no assertion weakened. Self-contained reinstated cases: 192. Current final public denominator is reported separately below.
 
 Current final public selection at 5bd258e: **631 PASS / 6 SKIP**, fresh public-only venv **20.47 s**, owner environment **23.14 s**. Static/compile/pip checks PASS. This supersedes the intermediate 636-owner-only boundary; failure receipts remain above.
+
+### V3 source intervention — local integration, no data release
+
+The V3 branch adds actual bounded local inference, six-method native comparison, progressive corpus exploration and explicit new-snapshot tooling. The owner-local composition reuses existing private sources and indices without mutation: all nine inventoried input hashes matched after the real tests. Public technical summary: [V3 checks](docs/product/V3_CHECKS.json). No original bodies, model weights, local configuration, raw model/source exports or human reviews are included. `PUBLICATION_ALLOWLIST_V2.tsv` remains the historical V2 inventory; V3 has a separate delta allowlist against `2cd6bf30da4ca401fcb407699cdeef6d0a532400`. No merge or deployment is authorized by this report. Independent quality and rights gates remain separate.
+
+### V3 scientific-evaluation follow-up
+
+The source-only intervention adds a reproducible pilot harness, a private 96-candidate annotation queue, controlled graph-context switch, existing independent-export admission, a local evaluation view and a regression fix for ambiguous names with explicit AGS. Two eight-question/two-repeat runs are reported without quality labels; interrupted and failed checks remain explicit. See [the protocol and current gates](docs/product/V3_SCIENTIFIC_EVALUATION.md). No corpus/index changes, private originals, raw answers, model weights, reviewer identities, push, public PR or merge are included. The new dashboard has not passed browser acceptance; current storage-gated failures prevent a complete SOFTWARE_PASS declaration.
+
+### Research preview snapshot, 3 December 2026
+
+Public selection 856 PASS / 6 SKIP (owner environment). Ruff (CI scope), aggregate check and dossier check pass. Fresh-environment and hosted CI results: see the pull request. Earlier counts and "no push" statements above are historical.

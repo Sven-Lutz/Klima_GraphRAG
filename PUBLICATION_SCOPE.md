@@ -24,3 +24,9 @@ V2 bleibt auf der öffentlichen V1-Historie 0483eef basiert. Zusätzlicher Umfan
 
 
 Aktueller Workbench-Deltaumfang: sechs bytegleich erhaltene E1/E2-Projektalgorithmusdateien mit owner-deklarierter KI-Herkunft (E1_CODE_ORIGIN.json), eigene Session-/Vergleichs-/lokale Notizadapter und Regressionen sowie optionale gepinnte Encoder-Laufzeitabhängigkeiten. Keine ursprünglichen Corpusfixtures oder E1-Vertragstestpakete werden durch diese Codeklärung pauschal freigegeben. Lokaler realer Corpus, Konfiguration, Originalansichten, Screenshots und Exporte bleiben ignoriert und dürfen nicht in CI-Artefakte gelangen. Nur synthetische Browserartefakte werden öffentlich erzeugt.
+
+## Research preview snapshot, 3 December 2026
+
+One reviewed commit on public `feat/conversational-research-v2` (2cd6bf3). The local history (106 commits) is **not** published: it contains holdout questions and municipal excerpts. Withheld: holdout registration; pending frontier question sets and the reports describing them; mission log; related-contributor material (consent pending); manuscript draft; tests or documents containing municipal excerpts or real contact addresses. Withheld tests are listed in `docs/research/PUBLIC_TEST_EXCLUSIONS.tsv`. Branch-comparison and latency scripts naming withheld material are also withheld. Two short quotations in `crawler/web/external_status.py` are from a published state-parliament document. Some retained reports cite withheld files; those citations are not publicly resolvable.
+
+Claim and artefact rows bound to unpublished local commits were moved unchanged to `docs/paper/LOCAL_ONLY_*`; they are not publicly verifiable and are not checked by CI. The dossier check's bibliography count was updated from 6 to the actual 81 entries (stale constant; uniqueness still enforced). Ruff fixes are import order and `noqa` only; one test fixture now uses an invented company name. CI fetches full history because registers bind older public commits.

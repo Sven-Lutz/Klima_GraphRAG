@@ -1,0 +1,27 @@
+{
+ "schema": "klima-topic-state-cases-v1",
+ "created": "2026-11-30",
+ "semantics": "AI-authored development expectations, written before inspecting plan_turn outputs; not human labels. expect: INHERIT (keep parent topic, own words irrelevant), REFINE (parent topic + own need), NEW (own topic replaces parent).",
+ "cases": [
+  {"id": "T01", "parent": "Was macht Regensburg beim Hochwasserschutz?", "question": "Und was davon ist schon fertig?", "places": ["Regensburg"], "expect": "REFINE", "class": "anaphora"},
+  {"id": "T02", "parent": "Was macht Regensburg beim Hochwasserschutz?", "question": "Wie sieht es mit dem Radverkehr aus?", "places": ["Regensburg"], "expect": "NEW", "class": "explicit_topic_change"},
+  {"id": "T03", "parent": "Wie weit ist die Wärmeplanung in Erlangen?", "question": "Und in Fürth?", "places": ["Fürth"], "expect": "INHERIT", "class": "municipality_change"},
+  {"id": "T04", "parent": "Wie weit ist die Wärmeplanung in Erlangen?", "question": "Wie war das Ende 2024?", "places": ["Erlangen"], "expect": "INHERIT", "class": "temporal_change"},
+  {"id": "T05", "parent": "Welche Solaranlagen hat Bamberg auf städtischen Dächern?", "question": "Wie viel Leistung haben die insgesamt?", "places": ["Bamberg"], "expect": "REFINE", "class": "numeric_followup"},
+  {"id": "T06", "parent": "Welche Solaranlagen hat Bamberg auf städtischen Dächern?", "question": "Zeig mir die Quellen dazu.", "places": ["Bamberg"], "expect": "INHERIT", "class": "sources_request"},
+  {"id": "T07", "parent": "Was tut Kempten gegen Starkregen?", "question": "Wer bezahlt das?", "places": ["Kempten (Allgäu)"], "expect": "REFINE", "class": "anaphora_actor"},
+  {"id": "T08", "parent": "Was tut Kempten gegen Starkregen?", "question": "Gibt es auch einen Klimaschutzbeauftragten?", "places": ["Kempten (Allgäu)"], "expect": "NEW", "class": "explicit_topic_change"},
+  {"id": "T09", "parent": "Welche Klimaziele hat Würzburg?", "question": "Nein, ich meine die Ziele für den Verkehr.", "places": ["Würzburg"], "expect": "REFINE", "class": "correction"},
+  {"id": "T10", "parent": "Welche Klimaziele hat Würzburg?", "question": "Werden die erreicht?", "places": ["Würzburg"], "expect": "REFINE", "class": "anaphora"},
+  {"id": "T11", "parent": "Welche Klimaziele hat Würzburg?", "question": "Was ist eigentlich ein CO2-Budget?", "places": [], "expect": "NEW", "class": "concept_question"},
+  {"id": "T12", "parent": "Wie fördert Ingolstadt Wärmepumpen?", "question": "Seit wann gibt es dieses Programm?", "places": ["Ingolstadt"], "expect": "REFINE", "class": "temporal_followup"},
+  {"id": "T13", "parent": "Wie fördert Ingolstadt Wärmepumpen?", "question": "Wie hoch ist der Zuschuss pro Haushalt?", "places": ["Ingolstadt"], "expect": "REFINE", "class": "numeric_followup"},
+  {"id": "T14", "parent": "Gibt es in Passau Trinkbrunnen gegen Hitze?", "question": "Wo stehen die genau?", "places": ["Passau"], "expect": "REFINE", "class": "anaphora_location"},
+  {"id": "T15", "parent": "Gibt es in Passau Trinkbrunnen gegen Hitze?", "question": "Hat Passau auch ein Energiekonzept?", "places": ["Passau"], "expect": "NEW", "class": "explicit_topic_change"},
+  {"id": "T16", "parent": "Was steht im Klimaschutzkonzept von Erding?", "question": "Welche Maßnahmen haben dort Priorität?", "places": ["Erding"], "expect": "REFINE", "class": "generic_refinement"},
+  {"id": "T17", "parent": "Was steht im Klimaschutzkonzept von Erding?", "question": "Gibt es dazu keine Informationen?", "places": ["Erding"], "expect": "INHERIT", "class": "missing_evidence"},
+  {"id": "T18", "parent": "Wie entwickelt sich der Busverkehr in Landshut?", "question": "Und die Fahrgastzahlen?", "places": ["Landshut"], "expect": "REFINE", "class": "numeric_followup"},
+  {"id": "T19", "parent": "Wie entwickelt sich der Busverkehr in Landshut?", "question": "Was plant Landshut gegen Hitze im Sommer?", "places": ["Landshut"], "expect": "NEW", "class": "explicit_topic_change"},
+  {"id": "T20", "parent": "Welche Gemeinden im Landkreis Ebersberg haben einen Wärmeplan?", "question": "Welche davon sind schon beschlossen?", "places": [], "expect": "REFINE", "class": "anaphora_aggregate"}
+ ]
+}

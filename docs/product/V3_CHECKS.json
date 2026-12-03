@@ -1,0 +1,64 @@
+{
+  "schema": "v3-technical-checks-v1",
+  "baseline": "2cd6bf30da4ca401fcb407699cdeef6d0a532400",
+  "source": "WORKING_TREE_PRECOMMIT",
+  "public_tests": {
+    "passed": 641,
+    "skipped": 6,
+    "seconds": 23.81,
+    "command": ".venv/bin/python -m pytest @tests/public-tests.txt -ra -o tmp_path_retention_policy=failed -o tmp_path_retention_count=1"
+  },
+  "browser": {
+    "status": "PASS",
+    "scope": "TECHNICAL_LOCAL_EXPOSED_JOURNEY",
+    "methods_available": [
+      "lexical",
+      "semantic",
+      "hybrid",
+      "graph",
+      "sql",
+      "graphrag"
+    ],
+    "answer_status": "PARTIAL",
+    "snapshot": "bavaria-workspace-sha256:64710fca1414d8c6ba9ad0f5046fa45224f61768a14843af6da36e56b75040ed",
+    "graph_edges": 7,
+    "widths": [
+      320,
+      360,
+      375,
+      768,
+      1024,
+      1440
+    ],
+    "answer_quality": "NOT_EVALUATED",
+    "human_labels_created": 0,
+    "rights": "PRIVATE_LOCAL_OUTPUT_NOT_FOR_UPLOAD"
+  },
+  "independent_quality": "NOT_EVALUATED",
+  "fresh_environment_replay": "NOT_TESTED",
+  "ci": "NOT_RUN",
+  "full_journey": {
+    "status": "PASS",
+    "corpus": "REAL_LOCAL_RESEARCH",
+    "snapshot": "bavaria-workspace-sha256:64710fca1414d8c6ba9ad0f5046fa45224f61768a14843af6da36e56b75040ed",
+    "methods": [
+      "lexical",
+      "semantic",
+      "hybrid",
+      "graph",
+      "sql",
+      "graphrag"
+    ],
+    "widths": [
+      320,
+      768,
+      1440
+    ],
+    "question_exposure": "DEVELOPMENT_EXPOSED",
+    "quality": "UNVALIDATED",
+    "human_labels_created": 0,
+    "chart_rows": 0,
+    "chart_allowed": false,
+    "rights": "PRIVATE_LOCAL_OUTPUT_NOT_FOR_UPLOAD"
+  }
+}

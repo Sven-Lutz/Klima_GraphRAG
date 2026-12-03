@@ -108,7 +108,9 @@ class ResearchProduct:
             files=inventory,
             sha256=hashlib.sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest(),
         )
-        self.retriever = ProductRetriever(service.retriever, semantic)
+        self.retriever = ProductRetriever(
+            service.retriever, semantic, geo_mention=True, graph_fallback=True
+        )
         provider = EvidenceSynthesisProvider(
             service.workspace.municipalities,
             semantic._encoder

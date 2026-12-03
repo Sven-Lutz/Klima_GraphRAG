@@ -174,10 +174,27 @@ class Workspace:
                         crawl_error=row["error"],
                     )
         self.manifest = None
+        self.original_relocations = {}
         self.snapshot_id = "UNMANIFESTED_DISCOVERY_ONLY"
         if self.manifest_path:
             self.manifest = json.loads(self.manifest_path.read_bytes())
-            body = {k: v for k, v in self.manifest.items() if k != "snapshot_id"}
+            body = {
+                k: v
+                for k, v in self.manifest.items()
+                if k not in ("snapshot_id", "relocated_paths", "relocated_original_roots")
+            }
+            # Explicit relocation: identity is re-derived over the ORIGINAL paths, so the
+            # snapshot id stays bound to the original manifest; bytes are still verified
+            # below against the unchanged sha256 pins at the relocated paths.
+            self.original_relocations = dict(self.manifest.get("relocated_original_roots") or {})
+            relocated = self.manifest.get("relocated_paths") or {}
+            if relocated:
+                text = json.dumps(body, ensure_ascii=False)
+                for old, new in relocated.items():
+                    if not (isinstance(old, str) and isinstance(new, str)):
+                        raise ValueError("Invalid relocated_paths mapping")
+                    text = text.replace(json.dumps(new)[1:-1], json.dumps(old)[1:-1])
+                body = json.loads(text)
             if self.manifest.get("schema") != SCHEMA or self.manifest.get("snapshot_id") != (
                 "bavaria-workspace-sha256:" + identity(body)
             ):
@@ -242,7 +259,17 @@ class Workspace:
             return list(dict.fromkeys(supplied))
         folded = norm(question)
         omit = {"an", "der", "a", "d", "am", "im", "i", "in", "bei", "ob", "auf", "dem"}
-        tokens = [t for t in re.findall(r"\w+", folded) if t not in omit]
+        # "Landkreis Weißenburg-Gunzenhausen" names a district, not the towns Weißenburg and
+        # Gunzenhausen: an official district name right after Landkreis/Lkr. is not a place match.
+        districts = {norm(r["district"]) for r in self.municipalities.values() if r.get("district")}
+        searchable = folded
+        for district in sorted(districts, key=len, reverse=True):
+            searchable = re.sub(
+                r"\b(?:landkreis(?:es)?|lkr)\W+" + re.escape(district) + r"(?!\w)",
+                " _district_ ",
+                searchable,
+            )
+        tokens = [t for t in re.findall(r"\w+", searchable) if t not in omit]
         matches = []
         for ags, record in self.municipalities.items():
             names = {record["name"], record["official_name"].split(",")[0]}
@@ -253,6 +280,32 @@ class Workspace:
                 for start in range(len(tokens) - len(significant) + 1):
                     if tokens[start : start + len(significant)] == significant:
                         matches.append((start, start + len(significant), ags))
+        # A homonym (Bergen) is settled only by an official district/region named in the same
+        # question ("Bergen im Landkreis Weißenburg-Gunzenhausen"); otherwise it stays ambiguous.
+        spans: dict[tuple[int, int], set[str]] = {}
+        for start, end, ags in matches:
+            spans.setdefault((start, end), set()).add(ags)
+        for span, candidates in spans.items():
+            if len(candidates) < 2:
+                continue
+            # The homonym itself never counts as its own qualifier (Amberg city, district Amberg).
+            name = " ".join(tokens[span[0] : span[1]])
+            rest = re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", " ", folded)
+            qualified = {
+                ags
+                for ags in candidates
+                if any(
+                    len(norm(value)) >= 4
+                    and re.search(r"(?<!\w)" + re.escape(norm(value)) + r"(?!\w)", rest)
+                    for value in (
+                        self.municipalities[ags].get("district"),
+                        self.municipalities[ags].get("region"),
+                    )
+                    if value
+                )
+            }
+            if len(qualified) == 1:
+                matches = [m for m in matches if m[:2] != span or m[2] in qualified]
         # Neuhaus/Pegnitz must not be misread as the separate city Pegnitz.
         accepted: list[tuple[int, int, str]] = []
         for start, end, ags in sorted(set(matches), key=lambda item: (item[0] - item[1], item)):

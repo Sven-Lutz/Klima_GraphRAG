@@ -49,6 +49,9 @@
     message(value.status==='SEALED_HOLDOUT_NO_DEVELOPMENT_SYNC'?'Holdout bleibt für Entwicklung und automatische Übernahme gesperrt.':`Konsolidierte Reviewdaten in Goldversion ${value.gold_version} für Evaluation bereitgestellt. ${value.human_gold?'Unabhängige Humanurteile':'Technischer Test: kein Human Gold'}.`);
   }));
   $('rp-agreement').addEventListener('click',run(async()=>{$('rp-agreement-result').textContent=JSON.stringify(await api('agreement'),null,2);}));$('rp-gold').addEventListener('click',run(async()=>{const d=await api('gold-export','POST',{purpose:$('rp-export-purpose').value});download(`review-labels-v${d.gold_version}.json`,d);message(`${d.label_count} konsolidierte Labels exportiert · ${d.human_gold?'persönliche Fachurteile':'keine Human-Gold-Labels'}.`);}));$('rp-audit').addEventListener('click',run(async()=>download('review-audit.json',await api('audit'))));
+  // One-key verdicts (Codebook order); ignored while typing in text fields. Never submits.
+  const quick=['SUPPORTED','PARTIALLY_SUPPORTED','UNSUPPORTED','CONTRADICTED','AMBIGUOUS','INSUFFICIENT_EVIDENCE'];
+  document.addEventListener('keydown',e=>{const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);if(!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-6]$/.test(e.key)&&!$('rp-form').hidden){e.preventDefault();$('rp-decision').value=quick[Number(e.key)-1];message('Entscheidung gesetzt: '+$('rp-decision').selectedOptions[0].textContent+' (noch nicht abgegeben)');}});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','Enter'].includes(e.key)&&!$('rp-form').hidden){e.preventDefault();run(()=>submit(e.key==='s'))();}else if(e.altKey&&['n','p'].includes(e.key.toLowerCase())){e.preventDefault();run(()=>navigate(e.key.toLowerCase()==='n'?1:-1))();}});
   api('status').then(enter).catch(()=>{});
 })();

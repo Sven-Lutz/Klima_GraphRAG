@@ -85,6 +85,28 @@ def metric_judgments(form):
     return {key: values.get(key) for key in sorted(CLAIM_METRICS)}
 
 
+INTERACTION_CLIENTS = {"studio-v1"}
+INTERACTION_KEYS = {"ms_to_decision", "context_opened", "keystrokes", "client"}
+
+
+def interaction_metrics(value):
+    """Strictly validated, purely descriptive usability telemetry (never a judgment)."""
+
+    def count(item, limit):
+        return type(item) is int and 0 <= item <= limit
+
+    if (
+        not isinstance(value, dict)
+        or set(value) != INTERACTION_KEYS
+        or not count(value["ms_to_decision"], 86_400_000)
+        or not count(value["keystrokes"], 100_000)
+        or type(value["context_opened"]) is not bool
+        or value["client"] not in INTERACTION_CLIENTS
+    ):
+        raise ValueError("Interaction metrics require exact bounded fields")
+    return {key: value[key] for key in sorted(INTERACTION_KEYS)}
+
+
 SESSION_SECONDS = 12 * 3600
 
 
@@ -671,6 +693,8 @@ class ReviewProtocol:
         deferred = decision in {"INSUFFICIENT_EVIDENCE", "NEEDS_FURTHER_REVIEW"}
         if not payload["evidence_inspected"] and not deferred:
             raise ValueError("Explicit confirmation of source inspection required")
+        if "interaction" in form:
+            payload["interaction"] = interaction_metrics(form["interaction"])
         self._event(actor, oid, "protocol_review", payload)
         result = {"state": "SUBMITTED", "human_gold": False}
         feedback = self._notify_finalized(oid)
@@ -995,6 +1019,10 @@ def attach_review_protocol(app, studio):
     async def review_page():
         return FileResponse(Path(__file__).with_name("static") / "review_protocol.html")
 
+    @app.get("/studio")
+    async def studio_page():
+        return FileResponse(Path(__file__).with_name("static") / "studio.html")
+
     @app.post("/api/review-protocol/session")
     async def login(request: Request):
         value = await body(request)
@@ -1059,24 +1087,54 @@ def attach_review_protocol(app, studio):
         return {"items": rows, "total": total, "offset": offset}
 
     @app.get("/api/review-protocol/units/{sha}")
-    async def source_units(sha: str, request: Request, offset: int = 0):
-        call(protocol.require, actor(request), "admin")
-        if not 0 <= offset <= 100000:
+    async def source_units(sha: str, request: Request, offset: int = 0, unit: str = ""):
+        who = actor(request)
+        account = protocol.account(who)
+        if account["role"] != "admin":
+            # Reviewers/adjudicators may read neighbouring units only of sources that are
+            # anchors of objects assigned to them (same rule as the original download).
+            allowed = False
+            for oid, obj in protocol.objects().items():
+                try:
+                    protocol._access(who, oid)
+                except PermissionError:
+                    continue
+                if any(s["sha256"] == sha for s in obj["sources"]):
+                    allowed = True
+                    break
+            if not allowed:
+                raise HTTPException(403, "Source is outside assigned review objects")
+        if not 0 <= offset <= 100000 or len(unit) > 200:
             raise HTTPException(422, "Bounded unit window required")
         with closing(
             source_connection(
                 studio.service.workspace.db, studio.service.workspace.source_databases
             )
         ) as c:
-            rows = [
-                dict(r)
-                for r in c.execute(
-                    "SELECT unit_id,ordinal,text,heading,page_ref,kind FROM units WHERE sha256=? "
-                    "ORDER BY ordinal,unit_id LIMIT 20 OFFSET ?",
-                    (sha, offset),
-                )
-            ]
-        return {"source_sha256": sha, "items": rows, "offset": offset}
+            if unit:
+                anchor = c.execute(
+                    "SELECT ordinal FROM units WHERE sha256=? AND unit_id=?", (sha, unit)
+                ).fetchone()
+                if not anchor:
+                    raise HTTPException(404, "Unknown unit of this source")
+                rows = [
+                    dict(r)
+                    for r in c.execute(
+                        "SELECT unit_id,ordinal,text,heading,page_ref,kind FROM units "
+                        "WHERE sha256=? AND ordinal BETWEEN ? AND ? ORDER BY ordinal,unit_id",
+                        (sha, anchor["ordinal"] - 3, anchor["ordinal"] + 3),
+                    )
+                ]
+            else:
+                rows = [
+                    dict(r)
+                    for r in c.execute(
+                        "SELECT unit_id,ordinal,text,heading,page_ref,kind FROM units "
+                        "WHERE sha256=? ORDER BY ordinal,unit_id LIMIT 20 OFFSET ?",
+                        (sha, offset),
+                    )
+                ]
+        return {"source_sha256": sha, "items": rows, "offset": offset, "anchor_unit": unit}
 
     @app.get("/api/review-protocol/queue")
     async def queue(
@@ -1308,7 +1366,9 @@ def attach_review_protocol(app, studio):
                     break
             if not permitted:
                 raise HTTPException(403, "Original is outside assigned review objects")
-        from crawler.web.bavaria import read_original
+        from pathlib import Path as _Path
+
+        from crawler.web.bavaria import read_original, relocated_record
 
         with studio.index.conn() as c:
             record = c.execute(
@@ -1316,8 +1376,16 @@ def attach_review_protocol(app, studio):
             ).fetchone()
         if not record:
             raise HTTPException(404, "Unknown source")
+        # Originals migrated per the manifest's explicit relocation map are read from there;
+        # size and sha256 are still verified on the bytes.
+        workspace = getattr(studio.service, "workspace", None)
+        record = relocated_record(workspace, dict(record))
+        allowed = (
+            *studio.service.original_roots,
+            *(_Path(v) for v in (getattr(workspace, "original_relocations", None) or {}).values()),
+        )
         try:
-            data, media, _ = read_original(record, sha, studio.service.original_roots)
+            data, media, _ = read_original(record, sha, allowed)
         except (OSError, ValueError) as exc:
             raise HTTPException(404, "Original unavailable or integrity failed") from exc
         return Response(

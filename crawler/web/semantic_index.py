@@ -27,7 +27,9 @@ from crawler.web.local_index import navigation_boilerplate
 SCHEMA = "klima-local-semantic-index-v1"
 DIMENSIONS = 384
 RESERVE = 15 * 1024**3
-MAX_BYTES = 768 * 1024**2
+# Owner decision 2026-12-01: raised from 768 MiB to 1.5 GiB for the Bavaria-wide corpus
+# (~588k units ≈ 0.9 GB float32); the disk reserve check below is unchanged.
+MAX_BYTES = 1536 * 1024**2
 BUILD_BATCH = 64
 SEARCH_BATCH = 4096
 PREPROCESSING = "heading-newline-text;prefix128;masked-mean;l2;float32-v1"
@@ -82,6 +84,7 @@ class SemanticIndex:
         self._encoder_instance = encoder
         self._vectors = None
         self._complete_identities = None
+        self._status_cache = None
         self._identities = {
             Path(p): (Path(p).stat().st_size, Path(p).stat().st_mtime_ns)
             for p in [workspace.db, *workspace.source_databases, workspace.manifest_path]
@@ -157,12 +160,31 @@ class SemanticIndex:
                 "unique_vectors": 0,
                 "encoded_vectors": 0,
             }
+        # A completed index is immutable: reuse the verified status while the database and
+        # vector file keep their size/mtime identity (otherwise recompute, as before).
+        cached = self._status_cache
+        if (
+            cached is not None
+            and self._complete_identities is not None
+            and cached[0] == self._complete_identities
+            and all(
+                (p.stat().st_size, p.stat().st_mtime_ns) == i
+                for p, i in self._complete_identities.items()
+            )
+        ):
+            return dict(cached[1])
         self._validate_binding()
         with self.conn() as c:
             metadata = dict(c.execute("SELECT key,value FROM metadata"))
             units = c.execute("SELECT count(*) FROM units").fetchone()[0]
             unique = c.execute("SELECT count(*) FROM vectors").fetchone()[0]
             encoded = c.execute("SELECT count(*) FROM vectors WHERE encoded=1").fetchone()[0]
+        state = self._status_dict(metadata, units, unique, encoded)
+        if state["complete"] and self._complete_identities is not None:
+            self._status_cache = (dict(self._complete_identities), state)
+        return dict(state)
+
+    def _status_dict(self, metadata, units, unique, encoded):
         return {
             "schema": SCHEMA,
             "state": metadata["state"],

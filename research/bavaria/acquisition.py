@@ -114,6 +114,30 @@ def resource_gate(root):
         raise RuntimeError("STORAGE_CAP_STOP")
 
 
+def official_domains(record):
+    """Registrable domains of the administrations named in the official address list."""
+    domains = set()
+    for contact in record.get("official_contacts") or []:
+        email = (contact.get("email") or "").strip().lower()
+        if "@" in email:
+            domains.add(email.rsplit("@", 1)[1])
+    return frozenset(domains)
+
+
+class OfficialHosts(set):
+    """Allowed hosts: the candidate host pair plus hosts under an official contact domain."""
+
+    def __init__(self, hosts, domains):
+        super().__init__(hosts)
+        self.domains = frozenset(domains)
+
+    def __contains__(self, host):
+        host = (host or "").lower()
+        return set.__contains__(self, host) or any(
+            host == d or host.endswith("." + d) for d in self.domains
+        )
+
+
 def fetch(session, url, allowed_hosts=None):
     """Stream a bounded body; never auto-follow unverified cross-host redirects."""
     for _ in range(6):
@@ -158,6 +182,21 @@ def robots(session, url):
         # Conservative for 401/403 and server failures; do not claim policy disallow.
         raise ValueError("ROBOTS_UNAVAILABLE:" + str(status))
     return parser, (status, final, headers, body)
+
+
+def effective_media(media, body):
+    """Content-Type, or a conservative HTML sniff ONLY when the header is missing.
+
+    A declared non-HTML/PDF type is never overridden. Without a header, the body must start
+    (after BOM/whitespace) with an HTML doctype or <html> tag; anything else stays rejected.
+    """
+    media = (media or "").lower().strip()
+    if media:
+        return media
+    head = body[:1024].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if head.startswith((b"<!doctype html", b"<html")):
+        return "text/html; sniffed=no-content-type"
+    return ""
 
 
 def store_document(db, root, ags, url, media_type, body, authority):
@@ -240,6 +279,9 @@ def crawl_one(db, root, row, max_docs):
         session.headers["User-Agent"] = UA
         host = urlsplit(homepage).hostname
         hosts = {host, host[4:] if host.startswith("www.") else "www." + host}
+        # Redirect targets are verified against official administration e-mail domains
+        # (official address list), never against model knowledge or page content.
+        hosts = OfficialHosts(hosts, official_domains(record))
         policies = {}
         queue = [(homepage, "homepage")]
         url = homepage
@@ -326,12 +368,16 @@ def crawl_one(db, root, row, max_docs):
                         HOST_DELAY.get(origin[1].lower(), 1.5), delay or 1.5
                     )
                 code, final, headers, body = fetch(session, url, hosts)
-                media = headers.get("Content-Type", "").lower()
+                media = effective_media(headers.get("Content-Type", ""), body)
                 digest = None
                 if code == 200 and ("html" in media or "pdf" in media or body.startswith(b"%PDF")):
-                    digest = store_document(
-                        db, root, ags, final, media, body, "CANDIDATE_HOST_ONLY"
+                    final_host = (urlsplit(final).hostname or "").lower()
+                    authority = (
+                        "CANDIDATE_HOST_ONLY"
+                        if set.__contains__(hosts, final_host)
+                        else "OFFICIAL_ADMINISTRATION_DOMAIN"
                     )
+                    digest = store_document(db, root, ags, final, media, body, authority)
                     if "html" in media:
                         parsed = parse_html(FetchResult(final, code, media, body, headers), final)
                         relevant += bool(TOPIC.search(parsed.text))

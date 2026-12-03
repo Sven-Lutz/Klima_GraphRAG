@@ -85,7 +85,8 @@ def main():
                         assert box["y"] >= 0 and box["y"] + box["height"] <= 1000
                     if width in [320, 768, 1440]:
                         page.screenshot(
-                            path=str(args.output / (route.strip("/").replace("/", "-") or "chat")) + f"-{width}.png",
+                            path=str(args.output / (route.strip("/").replace("/", "-") or "chat"))
+                            + f"-{width}.png",
                             full_page=True,
                         )
                     receipts.append(
