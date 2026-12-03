@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Review Studio · Klima Research</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/studio.css">
+<script defer src="/static/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#card">Zur Karte</a>
+<header class="bar">
+  <a class="brand" href="/">KLIMA <span>Review Studio</span></a>
+  <div id="progress" class="progress" hidden>
+    <div class="progress-text"><strong id="progress-text">0 von 0</strong> <span id="progress-pct">0 %</span></div>
+    <div class="track" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div id="progress-fill"></div></div>
+  </div>
+  <div id="bar-tools" class="bar-tools" hidden>
+    <label class="kind"><span class="sr">Art der Prüfobjekte</span>
+      <select id="kind-filter"><option value="">Alle Arten</option></select></label>
+    <span id="who" class="who"></span>
+    <button id="help-toggle" type="button" aria-expanded="false" aria-controls="help">Tasten (?)</button>
+    <button id="logout" type="button">Abmelden</button>
+  </div>
+</header>
+<p id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+<main id="main">
+  <section id="login" class="panel" hidden aria-labelledby="login-h">
+    <p class="eyebrow">Unabhängige Fachprüfung</p>
+    <h1 id="login-h">Anmelden</h1>
+    <p class="muted">Individuelles Prüfkonto. Ihre Urteile sind nach dem Absenden unveränderlich und werden Ihrer Person zugeordnet.</p>
+    <form id="login-form">
+      <label>Kontoname<input id="u" autocomplete="username" required></label>
+      <label>Passwort<input id="p" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="notice error" role="alert" hidden></p>
+      <button class="primary" type="submit">Anmelden</button>
+    </form>
+  </section>
+
+  <section id="attest" class="panel" hidden aria-labelledby="attest-h">
+    <p class="eyebrow">Sitzungserklärung</p>
+    <h1 id="attest-h">Bevor Sie urteilen</h1>
+    <p>Mit jedem Urteil in dieser Sitzung bestätigen Sie ausdrücklich, dass <strong>Sie selbst</strong> die Belegstelle gelesen haben (<code>evidence_inspected</code>, <code>human_confirmed</code>) und <strong>unabhängig</strong> urteilen, ohne die Urteile anderer oder Systemausgaben zu kennen (<code>independence_confirmed</code>). Wer diese Aussage nicht wahrheitsgemäß treffen kann, urteilt nicht oder wählt „Nicht beurteilbar“ bzw. „Kontext unzureichend“.</p>
+    <p class="muted">Ein Urteil beweist keine Wahrheit der Aussage in der Welt, sondern nur, ob die gezeigte Belegstelle sie stützt. Die automatische Hervorhebung im Text ist eine Lesehilfe, kein Beleg.</p>
+    <label class="check"><input id="attest-box" type="checkbox"> Ich prüfe jede Belegstelle persönlich und urteile unabhängig</label>
+    <button id="attest-go" class="primary" type="button" disabled>Prüfung beginnen</button>
+  </section>
+
+  <section id="card" class="card" hidden tabindex="-1" aria-label="Prüfkarte">
+    <p class="rq"><span class="sr">Forschungsfrage: </span><span id="c-question"></span></p>
+    <p class="eyebrow">Zu prüfende Aussage</p>
+    <h1 id="c-claim" class="claim"></h1>
+
+    <div class="evidence">
+      <div class="evidence-head">
+        <p class="eyebrow">Belegstelle (Originaltext der Quelle)</p>
+        <span class="hint">automatische Hervorhebung – kein Beleg</span>
+      </div>
+      <blockquote id="c-quote" lang="de"></blockquote>
+      <dl class="meta" id="c-meta"></dl>
+      <details id="c-version"><summary>Version / Hash</summary><dl class="meta" id="c-hash"></dl></details>
+      <div class="ctx-row">
+        <button id="ctx-btn" type="button" aria-expanded="false" aria-controls="ctx">Kontext <kbd>C</kbd></button>
+        <a id="orig-link" href="#" target="_blank" rel="noopener">Original öffnen</a>
+      </div>
+      <div id="ctx" class="ctx" hidden aria-label="Benachbarte Textstellen derselben Quelle"></div>
+    </div>
+
+    <fieldset class="decisions" id="decisions">
+      <legend>Urteil</legend>
+      <div class="grid" id="decision-grid"></div>
+    </fieldset>
+
+    <div id="reasons" class="reasons" hidden>
+      <p class="eyebrow">Begründung (für jedes Urteil außer „Gestützt“ erforderlich)</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="comment-wrap" class="comment" hidden>
+      <label for="comment">Kommentar <span class="muted">(<kbd>K</kbd> fokussiert · Enter bestätigt · Umschalt+Enter Zeilenumbruch)</span></label>
+      <textarea id="comment" rows="2" maxlength="6000"></textarea>
+      <p id="composed" class="muted"></p>
+    </div>
+
+    <details id="details-box" class="metrics"><summary>Details (optional)</summary>
+      <p class="muted">Einzelurteile je Aspekt. Leer lassen, wenn nicht beurteilt – leer bedeutet „nicht beurteilt“, nicht „nein“.</p>
+      <div id="metric-grid" class="metric-grid"></div>
+    </details>
+
+    <div class="actions">
+      <button id="confirm" class="primary" type="button" disabled>Bestätigen <kbd>Enter</kbd></button>
+      <button id="skip" type="button">Überspringen <kbd>S</kbd></button>
+      <span id="selected-note" class="muted"></span>
+    </div>
+  </section>
+
+  <section id="done" class="panel" hidden aria-labelledby="done-h">
+    <p class="eyebrow">Abgeschlossen</p>
+    <h1 id="done-h">Alle Prüfobjekte bearbeitet</h1>
+    <div id="summary"></div>
+    <p class="muted">Abgesendete Erstbeurteile sind unveränderlich. Korrekturen erfolgen ausschließlich in der Adjudikation.</p>
+  </section>
+
+  <section id="empty" class="panel" hidden><h1>Keine Prüfobjekte</h1><p id="empty-text" class="muted"></p></section>
+  <section id="wrongrole" class="panel" hidden><h1>Anderes Konto erforderlich</h1><p>Das Studio ist für Reviewer-Konten gedacht. Verwaltung und Adjudikation erfolgen unter <a href="/review">/review</a>.</p></section>
+
+  <aside id="help" class="help" hidden aria-label="Tastenbelegung">
+    <h2>Tastenbelegung</h2>
+    <ul>
+      <li><kbd>1</kbd> Gestützt · <kbd>2</kbd> Teilweise · <kbd>3</kbd> Nicht gestützt · <kbd>4</kbd> Widersprochen</li>
+      <li><kbd>5</kbd> Kontext unzureichend · <kbd>6</kbd> Nicht beurteilbar · <kbd>G</kbd> Falsche Gemeinde · <kbd>Z</kbd> Falscher Zeitbezug</li>
+      <li>Gründe <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> · <kbd>K</kbd> Kommentar · <kbd>C</kbd> Kontext · <kbd>D</kbd> Details</li>
+      <li><kbd>Enter</kbd> bestätigen · <kbd>S</kbd> überspringen · <kbd>U</kbd> / <kbd>Rücktaste</kbd> rückgängig (5 s) · <kbd>Esc</kbd> Eingabefeld verlassen</li>
+    </ul>
+  </aside>
+</main>
+<div id="toast" class="toast" hidden>
+  <span id="toast-text"></span>
+  <button id="undo" type="button">Rückgängig <kbd>U</kbd></button>
+  <span class="toast-bar"><span id="toast-fill"></span></span>
+</div>
+</body>
+</html>

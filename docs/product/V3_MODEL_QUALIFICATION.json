@@ -1,0 +1,17 @@
+{
+  "schema": "v3-local-inference-qualification-v1",
+  "code_binding": {
+    "crawler/web/conversation_generation.py": "885f3486fa779042727be3b5e8f59edfe3afafa130277cd79da911583c4b704a",
+    "crawler/web/conversation_provider.py": "7af8ef13557f434e3300ed7943b848945b563edb0f892491acd570a4dd016434",
+    "crawler/core/answer_generation.py": "4a153d811bf568eab690c904c91f7f8d14a40a83c44424913d68935561314f58"
+  },
+  "model": "qwen3:0.6b",
+  "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+  "weights_bytes": 522640096,
+  "seed": 73491,
+  "cases": 10,
+  "accepted": 9,
+  "qualification": "BOUNDED_TECHNICAL_ONLY",
+  "semantic_quality": "NOT_EVALUATED",
+  "human_gold": false
+}

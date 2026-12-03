@@ -1,0 +1,13 @@
+# Speicherung, Retrieval und Inferenz getrennt halten
+
+Wir behalten die lokale, manifestgebundene Forschungsarchitektur und bewerten AWS zunächst als optionale zusätzliche Artefakt- und Backupablage. Eine Migration der Datenbank oder der Modellinferenz ist ohne gemeinsamen reproduzierbaren Benchmark, Rechtefreigabe, Datenvolumeninventar und Kostenbudget nicht begründet; die bestehende SQLite-/ONNX-Komposition bleibt portabel.
+
+Die Entscheidung verwendet den Skill `domain-modeling` zur Begriffs- und Entscheidungsdokumentation. Sie aktiviert keine AWS-Ressourcen.
+
+Für eine spätere Freigabe ist S3 mit privatem Zugriff, expliziter Versionierung, Verschlüsselung und Hashmanifesten eine mögliche Ablage für freigegebene Originale, Snapshots, Embeddings und Ergebnisartefakte. S3 ersetzt keine laufende SQLite-/Vektorsuche: Retrieval arbeitet weiterhin auf einem lokal beziehungsweise auf einem ausdrücklich gewählten Rechenknoten materialisierten, unveränderlichen Snapshot. Inferenz bekommt ein separates, explizit konfiguriertes Budget und bleibt standardmäßig lokal. Externe OpenAI-kompatible Provider werden nicht angeschlossen; der bestehende Core-Adapter ist kein Freibrief für Cloudaufrufe aus dem Chat.
+
+Eine Managed-Datenbank würde laufende Kosten und Schema-/Betriebsmigration erfordern. Ein ständig laufender GPU-Rechner wäre eine unabhängige Kostenentscheidung; Objektablage löst die gemessene lokale 4B-RAM-/Swapgrenze nicht. Partnerbetrieb setzt zusätzlich geklärte Quellenrechte, Sitzungsisolation und einen abgesicherten Zugang voraus.
+
+Kostenmodell vor Bestellung: `gespeicherte GB-Monate × Regionspreis + Requests + ausgehender Transfer + ältere Objektversionen + gegebenenfalls KMS/Monitoring`; Rechenkosten getrennt als `Stunden × Instanzpreis + Datenträger + Transfer`. Beispiel einer Sensitivitätsrechnung, **kein AWS-Angebot**: bei angenommenen 0,03 €/GB-Monat kosten 10/100/1000 GB reine Ablage 0,30/3/30 € monatlich; mehrere vollständige Versionen vervielfachen diesen Anteil. Region, Steuer, Währung, Requests und Datenübertragung sind dabei noch unbestimmt. Ein verantwortlicher Gesamtpreis ist ohne vollständiges Inventar und Nutzungsprofil nicht messbar.
+
+Am 18.11.2026 geprüfte Primärquellen: [S3-Preiskomponenten](https://aws.amazon.com/s3/pricing/), [EC2 On-Demand](https://aws.amazon.com/ec2/pricing/on-demand/), [vollständige Versionen und deren Kosten](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html), [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html). Technische Entscheidung, keine Preisgarantie. Kein Konto, Bucket, Tunnel, Upload oder kostenpflichtiger Dienst wurde angelegt.

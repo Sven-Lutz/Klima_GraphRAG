@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klima · Unabhängige Prüfung</title>
+    <link rel="stylesheet" href="/static/conversation.css" />
+    <script defer src="/static/conversation_validation.js"></script>
+  </head>
+  <body class="review-page">
+    <a class="skip" href="#review-form">Zum Urteil</a>
+    <header>
+      <a class="brand" href="/">KLIMA Research</a>
+      <nav aria-label="Arbeitsräume">
+        <a href="/">Chat</a><a href="/research">Research</a><a href="/graph">Knowledge Graph</a><a href="/visualizations">Visualizations</a><a href="/validation/protocol" aria-current="page">Validation</a><a href="/coverage">Data Coverage</a><a href="/settings">Settings</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Original zuerst. Dann ein Urteil.</h1>
+      <p class="notice">
+        Persönliche Erst-/Zweitprüfung bleiben getrennt. Öffnen allein beweist
+        kein Lesen. Technische Tests und Chatfeedback erzeugen kein Human Gold.
+      </p>
+      <div id="review-demo" hidden>
+        <p>Synthetische Bedienprobe ohne Human Gold. Keine Urteile werden automatisch erzeugt.</p>
+        <button type="button" data-demo="demo-a">Demo-Prüfkonto A</button>
+        <button type="button" data-demo="demo-b">Demo-Prüfkonto B</button>
+        <button type="button" data-demo="demo-adjudicator">Demo-Adjudikation</button>
+      </div>
+      <form id="review-login">
+        <label
+          >Prüfkonto<input
+            id="review-user"
+            autocomplete="username"
+            required /></label
+        ><label
+          >Passwort<input
+            id="review-password"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><button id="review-login-button" disabled>Anmelden</button>
+      </form>
+      <button id="review-logout" hidden>Abmelden</button>
+      <p id="review-status" role="status" aria-live="polite"></p>
+      <div class="review-layout">
+        <aside>
+          <label
+            >Queue filtern<input
+              id="review-filter"
+              placeholder="Suchbegriff" /></label
+          ><button id="review-refresh">Queue laden</button><button id="review-back" type="button">Vorheriger Fall</button>
+          <label>Objektart<select id="review-kind-filter"><option value="">Alle Aufgaben</option><option value="source">Source Screening</option><option value="claim">Claim Validation</option><option value="extraction">Information Extraction</option><option value="relation">Relation Validation</option><option value="answer_evidence">Answer Validation</option></select></label>
+          <button id="review-page-prev" type="button">Vorige Queue-Seite</button>
+          <button id="review-page-next" type="button">Weitere Prüffälle</button>
+          <ul id="review-queue"></ul>
+        </aside>
+        <section id="review-case" hidden>
+          <h2 id="review-title"></h2>
+          <p id="review-kind"></p>
+          <p id="review-guide"></p>
+          <p id="review-proposal"></p>
+          <button id="review-open-original">Gebundenes Original öffnen</button>
+          <blockquote id="review-original" tabindex="0"></blockquote>
+          <p id="review-locator"></p>
+          <form id="review-form">
+            <details id="review-unit-dimensions"><summary>Dimensionen dieses Prüfobjekts</summary><div id="review-unit-fields"></div></details>
+            <label
+              >Urteil<select id="review-decision" required>
+                <option value="">Bitte wählen</option>
+                <option>SUPPORTED</option>
+                <option>PARTIALLY_SUPPORTED</option>
+                <option>UNSUPPORTED</option>
+                <option>CONTRADICTED</option>
+                <option>INSUFFICIENT_EVIDENCE</option>
+                <option>AMBIGUOUS</option>
+                <option>NEEDS_FURTHER_REVIEW</option>
+              </select></label
+            ><details id="review-dimensions"><summary>Claim-Dimensionen separat prüfen</summary>
+              <label>Inhalt getragen<select data-metric="supported"><option value="">Nicht beurteilt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+              <label>Zitat korrekt<select data-metric="citation_correct"><option value="">Nicht beurteilt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+              <label>Gemeinde/Geltung korrekt<select data-metric="scope_correct"><option value="">Nicht beurteilt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+              <label>Zeit korrekt<select data-metric="temporal_valid"><option value="">Nicht beurteilt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+              <label>Unbelegte Behauptung<select data-metric="hallucinated"><option value="">Nicht beurteilt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+            </details><label
+              >Begründung / fehlende Aspekte<textarea
+                id="review-comment"
+              ></textarea></label
+            ><label
+              ><input id="review-inspected" type="checkbox" required />Ich habe
+              das Original selbst gelesen.</label
+            ><label
+              ><input id="review-independent" type="checkbox" required />Ohne
+              fremde Urteile unabhängig geprüft.</label
+            ><label
+              ><input id="review-human" type="checkbox" required />Mein eigenes
+              Urteil; im Test bleibt es technisch.</label
+            ><button id="review-save" type="button">Entwurf speichern</button
+            ><button id="review-submit">Abgeben und nächster Fall</button>
+          </form>
+          <details>
+            <summary>
+              Für meine Rolle sichtbarer Verlauf / Konfliktpanel
+            </summary>
+            <pre id="review-history"></pre>
+          </details>
+        </section>
+      </div>
+      <p>
+        Alt+1–6: Urteil wählen. Automatische Entwurfssicherung; Strg/⌘+S: sofort speichern. Nach Abgabe unveränderlich; keine Sammelvalidierung.
+        Labels „Missing/Unknown“ bleiben unbewertet und sind keine negativen
+        Fakten.
+      </p>
+    </main>
+  </body>
+</html>
