@@ -2,6 +2,18 @@
 
 **State, 3 December 2026: the real-corpus preview runs and is tested on the project machine (http://127.0.0.1:8828). There is no external URL.** External reachability was not tested.
 
+## Screenshots (real local application, 3 December 2026)
+
+Selected views without municipal source text. They show function, not answer quality. The graph view reads a small provisional relation store, not the larger topic graph described in PROJECT_STATUS.
+
+| Start | Method selection |
+|---|---|
+| ![Chat start](docs/product/screenshots/preview-2026-12/1-start.png) | ![Method options](docs/product/screenshots/preview-2026-12/2-methods.png) |
+| **Graph** | **Data coverage (heat planning)** |
+| ![Graph](docs/product/screenshots/preview-2026-12/6-graph.png) | ![Coverage](docs/product/screenshots/preview-2026-12/7-coverage.png) |
+
+Answer, citation and comparison views contain municipal passages and are shown directly to the supervisor only.
+
 ## Try it without the corpus
 Follow the README quickstart (invented data, clearly labelled).
 
