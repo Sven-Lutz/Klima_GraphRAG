@@ -24,6 +24,7 @@ def main():
             page.locator("#method option[value=semantic]").wait_for(state="attached")
             assert page.locator('input[type="password"]').count() == 0
             assert page.locator('#method option[value="lexical"]').is_disabled()
+            page.locator("#expert").evaluate("e => e.open = true")
             page.locator("#method").select_option("semantic")
             question = "Welche Solarprojekte planen die Stadtwerke?"
             page.locator("#question").fill(question)
@@ -37,6 +38,7 @@ def main():
             page.locator("#question").press("Enter")
             page.wait_for_function("() => turns.length === 2")
             assert page.evaluate("turns[1].parent_turn_id === turns[0].turn_id")
+            page.locator("#expert").evaluate("e => e.open = true")
             page.locator("#method").select_option("graph")
             page.locator("#question").fill(question)
             page.locator("#run-compare").click()
