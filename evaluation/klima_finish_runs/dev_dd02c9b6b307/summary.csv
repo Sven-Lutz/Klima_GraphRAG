@@ -1,0 +1,91 @@
+﻿question_id,municipality,language,category,question,run_status,answer_status,prediction,verified_gold,matches_gold,citation_count,citation_urls,selected_evidence_count,warnings,answer_text,stderr_tail
+NEW-002,Ingolstadt,de,rooftop_pv_financial,Förderte die Stadt Ingolstadt zum 15. Oktober 2026 die Installation von Dach-Photovoltaik finanziell?,completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  37%|███▋      | 73/199 [00:00<00:00, 704.32it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1326.20it/s]
+"
+NEW-003,Ingolstadt,en,heat_pump_financial,"On 15 October 2026, did Ingolstadt provide a municipal heat-pump subsidy separate from federal funding?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-004,Ingolstadt,de,building_retrofit_financial,Gab es am 15. Oktober 2026 in Ingolstadt eine kommunale Förderung für die energetische Sanierung bestehender Wohngebäude?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-006,Ingolstadt,de,household_energy_advice,War am 15. Oktober 2026 eine kommunal geförderte Energieberatung für Haushalte in Ingolstadt verfügbar?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-007,Ingolstadt,en,district_heating_area_plans,"By 15 October 2026, had Ingolstadt publicly identified particular neighborhoods as suitable for future district heating?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-008,Ingolstadt,de,public_facility_heat_protection,Gab es in Ingolstadt am 15. Oktober 2026 offiziell beschlossene Maßnahmen gegen Sommerhitze in öffentlichen Gebäuden?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-009,München,en,balcony_pv_financial,"On 15 October 2026, did München itself provide financial support for balcony photovoltaic installations at home?",completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | Second-stage verifier's citation/verbatim quote or source attribution failed validation. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2156.48it/s]
+"
+NEW-011,München,en,heat_pump_financial,"As of 15 October 2026, did München offer its own grants to homeowners for installing heat pumps?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-012,München,de,building_retrofit_financial,Wurde die Dämmung privater Wohnhäuser in München am 15. Oktober 2026 durch ein städtisches Programm finanziell unterstützt?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-013,München,en,home_ev_charging,"As of 15 October 2026, was financial support from München available for private electric-car charging stations?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-015,München,en,district_heating_area_plans,Had München published neighborhood-specific district-heating suitability areas by 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-016,München,de,public_facility_heat_protection,Waren am 15. Oktober 2026 städtische Hitzeschutzmaßnahmen für öffentliche Einrichtungen in München beschlossen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-017,Regensburg,en,balcony_pv_financial,Was a city-funded subsidy for small plug-in solar panels available to private households in Regensburg on 15 October 2026?,completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | Policy evidence verification was unavailable or invalid. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 46/199 [00:00<00:00, 457.30it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1503.82it/s]
+"
+NEW-018,Regensburg,de,rooftop_pv_financial,Gab es in Regensburg am 15. Oktober 2026 einen städtischen Zuschuss für Photovoltaikanlagen auf privaten Hausdächern?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-020,Regensburg,de,building_retrofit_financial,Konnten Eigentümer in Regensburg zum 15. Oktober 2026 städtische Zuschüsse für energetische Gebäudesanierungen beantragen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-021,Regensburg,en,home_ev_charging,Did Regensburg offer a municipal subsidy for a private home EV charging point on 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-022,Regensburg,de,household_energy_advice,Konnten Einwohner von Regensburg am 15. Oktober 2026 eine städtisch finanzierte Energieberatung nutzen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-024,Regensburg,de,public_facility_heat_protection,Hatte Regensburg bis zum 15. Oktober 2026 konkrete kommunale Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-025,Fürth,en,balcony_pv_financial,"As of 15 October 2026, could residents of Fürth apply for a municipal grant for a plug-in balcony solar system?",completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | Second-stage verifier abstained; the proposed verdict was not accepted. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  30%|███       | 60/199 [00:00<00:00, 574.77it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1840.95it/s]
+"
+NEW-026,Fürth,de,rooftop_pv_financial,Förderte die Stadt Fürth zum 15. Oktober 2026 die Installation von Dach-Photovoltaik finanziell?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-027,Fürth,en,heat_pump_financial,"On 15 October 2026, did Fürth provide a municipal heat-pump subsidy separate from federal funding?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-029,Fürth,en,home_ev_charging,Could residents receive city funding to install a wallbox at home in Fürth as of 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-030,Fürth,de,household_energy_advice,War am 15. Oktober 2026 eine kommunal geförderte Energieberatung für Haushalte in Fürth verfügbar?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-031,Fürth,en,district_heating_area_plans,"By 15 October 2026, had Fürth publicly identified particular neighborhoods as suitable for future district heating?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-034,Nürnberg,de,rooftop_pv_financial,Konnten Hauseigentümer in Nürnberg am 15. Oktober 2026 einen kommunalen Zuschuss für eine Dach-PV-Anlage erhalten?,completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | Second-stage verifier abstained; the proposed verdict was not accepted. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  21%|██        | 41/199 [00:00<00:00, 399.24it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1380.92it/s]
+"
+NEW-035,Nürnberg,en,heat_pump_financial,"As of 15 October 2026, did Nürnberg offer its own grants to homeowners for installing heat pumps?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-036,Nürnberg,de,building_retrofit_financial,Wurde die Dämmung privater Wohnhäuser in Nürnberg am 15. Oktober 2026 durch ein städtisches Programm finanziell unterstützt?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-038,Nürnberg,de,household_energy_advice,Bot die Stadt Nürnberg am 15. Oktober 2026 kostenlose oder bezuschusste Energieberatung für private Haushalte an?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-039,Nürnberg,en,district_heating_area_plans,Had Nürnberg published neighborhood-specific district-heating suitability areas by 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-040,Nürnberg,de,public_facility_heat_protection,Waren am 15. Oktober 2026 städtische Hitzeschutzmaßnahmen für öffentliche Einrichtungen in Nürnberg beschlossen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-041,Bayreuth,en,balcony_pv_financial,Was a city-funded subsidy for small plug-in solar panels available to private households in Bayreuth on 15 October 2026?,completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  55%|█████▌    | 110/199 [00:00<00:00, 1062.14it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1912.03it/s]
+"
+NEW-043,Bayreuth,en,heat_pump_financial,Could a homeowner apply for city-funded heat-pump installation support in Bayreuth on 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-044,Bayreuth,de,building_retrofit_financial,Konnten Eigentümer in Bayreuth zum 15. Oktober 2026 städtische Zuschüsse für energetische Gebäudesanierungen beantragen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-045,Bayreuth,en,home_ev_charging,Did Bayreuth offer a municipal subsidy for a private home EV charging point on 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-047,Bayreuth,en,district_heating_area_plans,"As of 15 October 2026, did an official Bayreuth planning document designate areas for possible district-heating networks?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-048,Bayreuth,de,public_facility_heat_protection,Hatte Bayreuth bis zum 15. Oktober 2026 konkrete kommunale Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-049,Erlangen,en,balcony_pv_financial,"As of 15 October 2026, could residents of Erlangen apply for a municipal grant for a plug-in balcony solar system?",completed,insufficient_evidence,UNKNOWN,,,0,,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | Second-stage verifier abstained; the proposed verdict was not accepted. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,The supplied evidence is insufficient to answer the question.,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  25%|██▍       | 49/199 [00:00<00:00, 457.46it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1804.07it/s]
+"
+NEW-050,Erlangen,de,rooftop_pv_financial,Förderte die Stadt Erlangen zum 15. Oktober 2026 die Installation von Dach-Photovoltaik finanziell?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-052,Erlangen,de,building_retrofit_financial,Gab es am 15. Oktober 2026 in Erlangen eine kommunale Förderung für die energetische Sanierung bestehender Wohngebäude?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-053,Erlangen,en,home_ev_charging,Could residents receive city funding to install a wallbox at home in Erlangen as of 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-054,Erlangen,de,household_energy_advice,War am 15. Oktober 2026 eine kommunal geförderte Energieberatung für Haushalte in Erlangen verfügbar?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-056,Erlangen,de,public_facility_heat_protection,Gab es in Erlangen am 15. Oktober 2026 offiziell beschlossene Maßnahmen gegen Sommerhitze in öffentlichen Gebäuden?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-057,Würzburg,en,balcony_pv_financial,"On 15 October 2026, did Würzburg itself provide financial support for balcony photovoltaic installations at home?",completed,answered,NO,,,1,https://www.wuerzburg.de/themen/umwelt-klima/foerderungen-und-beratungen/foerderprogrammebegruenungundklimaanpassung/aktuellemeldungen/549148.Balkonkraftwerke-in-Wuerzburg.html,8,Structural citation validation does not establish semantic faithfulness or factual correctness. | YES/NO requires an extra model-selected verbatim quote verified against the selected snapshot evidence; this is not independent fact-checking. | Some retrieved evidence was excluded by the explicit evidence budget.,"NO: As of 2026-10-15, there is no evidence that Würzburg itself provided financial support for balcony photovoltaic installations at home [C4]","
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  24%|██▍       | 48/199 [00:00<00:00, 439.42it/s]
+Loading weights:  46%|████▌     | 92/199 [00:00<00:00, 432.49it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 777.21it/s]
+"
+NEW-058,Würzburg,de,rooftop_pv_financial,Konnten Hauseigentümer in Würzburg am 15. Oktober 2026 einen kommunalen Zuschuss für eine Dach-PV-Anlage erhalten?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-059,Würzburg,en,heat_pump_financial,"As of 15 October 2026, did Würzburg offer its own grants to homeowners for installing heat pumps?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-061,Würzburg,en,home_ev_charging,"As of 15 October 2026, was financial support from Würzburg available for private electric-car charging stations?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-062,Würzburg,de,household_energy_advice,Bot die Stadt Würzburg am 15. Oktober 2026 kostenlose oder bezuschusste Energieberatung für private Haushalte an?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-063,Würzburg,en,district_heating_area_plans,Had Würzburg published neighborhood-specific district-heating suitability areas by 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-066,Augsburg,de,rooftop_pv_financial,Gab es in Augsburg am 15. Oktober 2026 einen städtischen Zuschuss für Photovoltaikanlagen auf privaten Hausdächern?,answer_failed,generation_failed,RUN_ERROR,,,0,,8,No provider fallback was attempted. | Provider errors are sanitized and may omit operational detail.,,"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 45/199 [00:00<00:00, 418.57it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1611.45it/s]
+"
+NEW-067,Augsburg,en,heat_pump_financial,Could a homeowner apply for city-funded heat-pump installation support in Augsburg on 15 October 2026?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-068,Augsburg,de,building_retrofit_financial,Konnten Eigentümer in Augsburg zum 15. Oktober 2026 städtische Zuschüsse für energetische Gebäudesanierungen beantragen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-070,Augsburg,de,household_energy_advice,Konnten Einwohner von Augsburg am 15. Oktober 2026 eine städtisch finanzierte Energieberatung nutzen?,not_run,,NOT_RUN,,,0,,0,,,
+NEW-071,Augsburg,en,district_heating_area_plans,"As of 15 October 2026, did an official Augsburg planning document designate areas for possible district-heating networks?",not_run,,NOT_RUN,,,0,,0,,,
+NEW-072,Augsburg,de,public_facility_heat_protection,Hatte Augsburg bis zum 15. Oktober 2026 konkrete kommunale Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?,not_run,,NOT_RUN,,,0,,0,,,

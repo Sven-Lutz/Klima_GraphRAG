@@ -617,6 +617,50 @@ def _lexical_fts_term(phrase: str) -> str:
     return '"' + " ".join(tokens) + '"'
 
 
+
+# KLIMA_HEATING_AREA_FOCUS_V1
+
+def _heating_area_question(query: str) -> bool:
+    q = _lexical_normalize(query)
+
+    explicit = re.search(
+        r"\b(?:eignungsgebiet\w*|"
+        r"warmenetz\w*gebiet\w*|"
+        r"warmeversorgungsgebiet\w*|"
+        r"suitability areas?)\b",
+        q
+    )
+
+    spatial = re.search(
+        r"\b(?:areas?|neighbou?rhood\w*|districts?|"
+        r"stadtteil\w*|quartier\w*|gebiet\w*)\b",
+        q
+    )
+
+    action = re.search(
+        r"\b(?:suitab\w*|eligib\w*|identif\w*|"
+        r"designat\w*|which|welch\w*|"
+        r"geeignet\w*|ausgewies\w*|definiert\w*)\b",
+        q
+    )
+
+    return bool(explicit or (spatial and action))
+
+
+def _heating_area_evidence(text: str) -> bool:
+    body = _lexical_normalize(text)
+
+    return bool(re.search(
+        r"\b(?:eignungsgebiet\w*|"
+        r"warmenetz\w*gebiet\w*|"
+        r"warmeversorgungsgebiet\w*|"
+        r"suitability areas?|"
+        r"suitable areas?|"
+        r"suitable neighbou?rhood\w*)\b",
+        body
+    ))
+
+
 def _lexical_query_plans(question: str) -> tuple[list[tuple[str, str]], tuple[str, ...], str, str]:
     """Bounded FTS5 plans. Never AND all query synonyms into one requirement."""
     from crawler.core.question_intent import SupportType, extract_question_intent
@@ -654,12 +698,37 @@ def _lexical_query_plans(question: str) -> tuple[list[tuple[str, str]], tuple[st
     topical_query = " OR ".join(dict.fromkeys(filter(None, map(_lexical_fts_term, topic_tokens))))
     financial_query = " OR ".join(dict.fromkeys(filter(None, map(_lexical_fts_term, _LEXICAL_FINANCIAL_WORDS))))
     decision_query = " OR ".join(dict.fromkeys(filter(None, map(_lexical_fts_term, _LEXICAL_DECISION_WORDS))))
-    if not financial and support_aliases:
+    if financial:
+        support_query = financial_query
+    elif support_aliases:
         support_query = " OR ".join(dict.fromkeys(filter(None, map(_lexical_fts_term, support_aliases))))
     else:
-        support_query = financial_query
+        support_query = ""
 
     plans: list[tuple[str, str]] = []
+
+    if (
+        family == "district_heating"
+        and not financial
+        and _heating_area_question(question)
+    ):
+        area_terms = (
+            "Eignungsgebiet",
+            "W\u00e4rmenetzeignungsgebiet",
+            "W\u00e4rmeversorgungsgebiet",
+            "suitability areas",
+            "suitable areas",
+        )
+
+        area_query = " OR ".join(
+            dict.fromkeys(
+                filter(None, map(_lexical_fts_term, area_terms))
+            )
+        )
+
+        if area_query:
+            plans.append(("concept_area", f"({area_query})"))
+
     if concept_query:
         if support_query:
             plans.append(("concept_support", f"({concept_query}) AND ({support_query})"))
@@ -725,6 +794,34 @@ def _lexical_is_damaged_excerpt(text: str) -> bool:
     return False
 
 
+# KLIMA_TRUST_FIX_V1: general corrections, identical for every municipality.
+# (a) German funding inflections: "Förderung", "gefördert", "fördert",
+#     "Fördersatz" must count as funding. Matched on the ORIGINAL text so the
+#     umlaut keeps "fordert" (= demands) from being misread as funding.
+_LEXICAL_FUNDING_STEM = re.compile(r"(?<![a-zäöüß])(?:ge)?(?:förder|foerder)[a-zäöüß]*")
+
+
+def _lexical_city_host(source_url: str, city_name: str) -> bool:
+    """(b) Official city host for both umlaut spellings (muenchen / munchen).
+
+    Only the city's own domain or its subdomains count. Utilities
+    (stadtwerke-*.de) and Landkreis/Landratsamt hosts are not the city.
+    """
+    host = str(urlsplit(source_url).hostname or "").casefold().removeprefix("www.")
+    if not host or not city_name or re.search(r"(?:^|[.-])(?:landkreis|landratsamt)(?:[.-]|$)", host):
+        return False
+    base = str(city_name).casefold().strip()
+    forms = {
+        base.translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})),
+        _lexical_normalize(base),
+    }
+    for form in forms:
+        form = form.replace(" ", "-")
+        if form and (host == form + ".de" or host.endswith("." + form + ".de")):
+            return True
+    return False
+
+
 def _lexical_rank_candidate(
     item_text: str,
     heading: str | None,
@@ -737,6 +834,7 @@ def _lexical_rank_candidate(
     channels: dict[str, tuple[int, float]],
     query_city: str,
     query_terms: frozenset[str],
+    query_city_raw: str = "",
 ) -> tuple[float, bool]:
     """Evidence-quality gate and ranking; **never** convert retrieval to a verdict."""
     body = _lexical_normalize(item_text)
@@ -744,7 +842,8 @@ def _lexical_rank_candidate(
     passage = f"{heading_body} {body}".strip()
     topic = sum(1 for term in aliases if _lexical_has_phrase(passage, term))
     body_topic = any(_lexical_has_phrase(body, term) for term in aliases)
-    funding = any(_lexical_has_phrase(body, term) for term in _LEXICAL_FINANCIAL_WORDS)
+    funding = (any(_lexical_has_phrase(body, term) for term in _LEXICAL_FINANCIAL_WORDS)
+               or bool(_LEXICAL_FUNDING_STEM.search(str(item_text).casefold())))
     decision = any(_lexical_has_phrase(body, term) for term in _LEXICAL_DECISION_WORDS)
     if family and not topic:
         return -1e9, False
@@ -768,7 +867,8 @@ def _lexical_rank_candidate(
 
     parsed = urlsplit(source_url)
     host = str(parsed.hostname or "").casefold().removeprefix("www.")
-    city_host = bool(query_city and query_city.replace(" ", "") in host.replace("-", ""))
+    city_host = (_lexical_city_host(source_url, query_city_raw) if query_city_raw
+                 else bool(query_city and query_city.replace(" ", "") in host.replace("-", "")))
     council = any(s in (parsed.path or "").casefold()
                   for s in ("/sessionnet/", "/ratsinfo/", "/sitzung", "/beschluss"))
     marketing = bool(re.search(
@@ -797,6 +897,14 @@ def _lexical_rank_candidate(
         score -= 13.0
     if re.search(r"(?:^| )(?:tagesordnung|beratung|antrag)(?: |$)", body) and not decision:
         score -= 4.0
+    if (
+        family == "district_heating"
+        and support_kind != "financial"
+        and _heating_area_question(query)
+        and _heating_area_evidence(item_text)
+    ):
+        score += 45.0
+
     if "concept_support" in channels:
         score += 4.0
     if "topic_support" in channels:
@@ -886,6 +994,7 @@ def _lexical_retrieve(
                 validated_url, query=request.query, aliases=aliases,
                 family=family, support_kind=support_kind, channels=record["channels"],
                 query_city=query_city, query_terms=query_terms,
+                query_city_raw=str(intent.municipality_name or ""),
             )
             if not acceptable:
                 continue
@@ -935,9 +1044,13 @@ def _semantic_retrieve(
     request: RetrievalRequest,
     embedder: QueryEmbedder,
 ) -> tuple[list[RetrievedEvidence], str]:
-    from crawler.core.question_intent import extract_question_intent, FORMAL_POLICY_PATTERNS, formal_policy_text_score
+    from crawler.core.question_intent import (
+        extract_question_intent, FORMAL_POLICY_PATTERNS,
+        formal_policy_retrieval_score, formal_policy_requested_scope,
+    )
     family = extract_question_intent(request.query).policy_family
     formal = family in FORMAL_POLICY_PATTERNS
+    requested_scope = formal_policy_requested_scope(request.query) if formal else "unspecified"
     with connect_existing_read_only(binding.database) as connection:
         artifact_id, corpus = _select_embedding_artifact(connection, binding, embedder.identity)
         query_vector = np.asarray(embedder.embed_query(request.query), dtype=np.float32)
@@ -986,7 +1099,7 @@ def _semantic_retrieve(
             if formal:
                 # Same immutable embedding corpus, with a transparent bounded
                 # policy-relevance rerank. No lexical or graph retrieval here.
-                score += 0.08 * formal_policy_text_score(str(row[3]), family)
+                score += 0.08 * formal_policy_retrieval_score(str(row[3]), family, requested_scope)
             scored.append((score, row))
         scored.sort(key=lambda item: (-item[0], str(item[1][0])))
 
@@ -1546,9 +1659,13 @@ def _structural_sqlite_graph_retrieve(
     # Reuse the existing predeclared city/topic patterns and sentence-local cue
     # detector. Do not train new query rules from the frozen gold answers.
     from crawler.scripts import extract_graph_ollama as source_graph
-    from crawler.core.question_intent import extract_question_intent, FORMAL_POLICY_PATTERNS, formal_policy_text_score
+    from crawler.core.question_intent import (
+        extract_question_intent, FORMAL_POLICY_PATTERNS,
+        formal_policy_retrieval_score, formal_policy_requested_scope,
+    )
     family = extract_question_intent(request.query).policy_family
     formal = family in FORMAL_POLICY_PATTERNS
+    requested_scope = formal_policy_requested_scope(request.query) if formal else "unspecified"
     topics = tuple(sorted(topic for topic, pattern in source_graph._SOURCE_GRAPH_PATTERNS.items()
                           if pattern.search(request.query)))
     if formal:
@@ -1614,7 +1731,7 @@ def _structural_sqlite_graph_retrieve(
                         ):
                             raise ProjectionMismatchError(f"Broken graph source proof: {cid}")
                         norm = _lexical_normalize(body + " " + str(heading or ""))
-                        formal_score = formal_policy_text_score(body, family) if formal else 0
+                        formal_score = formal_policy_retrieval_score(body, family, requested_scope) if formal else 0
                         if formal and not formal_score:
                             continue
                         overlap = sum(_lexical_has_phrase(norm, term) for term in terms)

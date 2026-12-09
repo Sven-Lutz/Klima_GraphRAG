@@ -1,0 +1,335 @@
+"""Existing Klima V4 answer runner: saved evidence, direct questions, or a small benchmark.
+
+This is the SAME answer runner previously installed in the project, with an
+optional automatic retrieval step. No change to source databases, embeddings,
+policy decision rules, or the verified V4 evidence adapter.
+
+Usage:
+ python klima_answer_v4.py --evidence evaluation/regensburg_pv_evidence_v4.json --generate
+ python klima_answer_v4.py --question "Foerdert Regensburg Photovoltaik?" --generate
+ python klima_answer_v4.py --benchmark evaluation/multi_policy_benchmark_v1_20261015.csv --limit 3 --validate-only
+ python klima_answer_v4.py --benchmark evaluation/multi_policy_benchmark_v1_20261015.csv --limit 3 --generate
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from crawler.core.answer_context import EvidenceBudget, POLICY_CLASSIFICATION_PROMPT_VERSION_V9, build_answer_context
+from crawler.core.answer_generation import (
+    AnswerRequest, CanonicalAnswerGenerator, GenerationParameters,
+    JsonlAnswerRunRecorder, OllamaGenerationProvider,
+    render_answer_markdown,
+)
+from crawler.core.question_intent import extract_question_intent
+from crawler.core.retrieval import RetrievalMode, RetrievalRequest
+from klima_v4_evidence_adapter import V4EvidenceRetriever
+
+
+def _root_path(root: Path, path: Path) -> Path:
+    """Resolve an output path without allowing automatic artifacts outside this project."""
+    result = (root / path).resolve()
+    if not result.is_relative_to(root):
+        raise ValueError(f'Automatic artifact must be inside the project: {path}')
+    return result
+
+
+def _question_key(question: str, municipality_id: str) -> str:
+    return hashlib.sha256((municipality_id + '\0' + question).encode('utf-8')).hexdigest()[:18]
+
+
+def _retrieve_for_question(root: Path, question: str, municipality_id: str, args) -> Path:
+    """Invoke the existing V4 retriever; do not replace it with another retrieval implementation."""
+    key = _question_key(question, municipality_id)
+    evidence = _root_path(root, Path('evaluation') / 'v4_auto_evidence' / (key + '.json'))
+    evidence.parent.mkdir(parents=True, exist_ok=True)
+    if args.reuse_evidence and evidence.is_file():
+        cached = json.loads(evidence.read_text(encoding='utf-8'))
+        if cached.get('query') != question or cached.get('municipality_id') != municipality_id:
+            raise ValueError('Cached evidence question or municipality mismatch')
+        print('REUSING SAVED EVIDENCE:', evidence, flush=True)
+        return evidence
+    cmd = [sys.executable, str(root / 'klima_evidence_v4.py'),
+           '--query', question, '--municipality-id', municipality_id,
+           '--rerank', str(args.rerank), '--top-k', str(args.retrieval_top_k),
+           '--save-json', str(evidence)]
+    if args.lexical_only:
+        cmd.append('--lexical-only')
+    if args.repair_pdfs:
+        cmd.extend(['--repair-pdfs', '--max-pdfs', str(args.max_pdfs)])
+        if args.pdf_dir is not None:
+            cmd.extend(['--pdf-dir', str(args.pdf_dir)])
+    print('AUTOMATIC RETRIEVAL:', question, '| municipality', municipality_id, flush=True)
+    # argv list: question text is never passed through a shell; failures cannot
+    # silently fall back to an old saved shortlist.
+    completed = subprocess.run(cmd, cwd=root, check=False)
+    if completed.returncode != 0:
+        raise RuntimeError(f'V4 retrieval failed (exit code {completed.returncode})')
+    if not evidence.is_file():
+        raise RuntimeError('V4 retrieval finished without writing evidence JSON')
+    saved = json.loads(evidence.read_text(encoding='utf-8'))
+    if saved.get('query') != question or saved.get('municipality_id') != municipality_id:
+        raise RuntimeError('V4 retrieval output does not match the requested question')
+    return evidence
+
+
+def _run_saved_evidence(root: Path, evidence_path: Path, args, *, output: Path | None = None) -> dict:
+    """Reuse original canonical request, policy claim ledger and provenance verifier."""
+    evidence_path = evidence_path.resolve()
+    payload = json.loads(evidence_path.read_text(encoding='utf-8'))
+    intent = extract_question_intent(payload.get('query', ''))
+    if intent.municipality_id != payload.get('municipality_id'):
+        raise ValueError('Question municipality does not match V4 evidence municipality')
+    if not intent.policy_family or not intent.municipality_name:
+        raise ValueError('Policy family or city not recognized; abstaining instead of guessing')
+    if not 1 <= args.top_k <= 100:
+        raise ValueError('--top-k must be between 1 and 100')
+    evidence_adapter = V4EvidenceRetriever(evidence_path, root, municipality_name=intent.municipality_name)
+    rr = RetrievalRequest(
+        query=payload['query'], manifest_path=str(evidence_path),
+        mode=RetrievalMode.LEXICAL, top_k=args.top_k,
+        municipality_ids=(payload['municipality_id'],),
+    )
+    request = AnswerRequest(
+        question=payload['query'], retrieval_request=rr,
+        database_snapshot_id=evidence_adapter.snapshot_id,
+        generation_provider='ollama', generation_model=args.model,
+        generation_parameters=GenerationParameters(
+            temperature=0.0, max_output_tokens=1024, timeout_seconds=args.timeout,
+        ),
+        prompt_version=POLICY_CLASSIFICATION_PROMPT_VERSION_V9,
+        evidence_budget=EvidenceBudget(max_items=args.top_k, max_characters=48000),
+        policy_quote_audit=True,
+    )
+    request.validate()
+    retrieval = evidence_adapter.retrieve(rr)
+    CanonicalAnswerGenerator._validate_retrieval_binding(request, retrieval)
+    if not retrieval.items and args.validate_only:
+        raise ValueError('No verifiable original chunks found; not a passed evidence validation')
+    context = build_answer_context(
+        retrieval, budget=request.evidence_budget, prompt_version=request.prompt_version,
+    )
+    print('QUESTION:', request.question)
+    print('POLICY FAMILY:', intent.policy_family)
+    print('MUNICIPALITY:', intent.municipality_name, intent.municipality_id)
+    print('VERIFIED ORIGINAL CHUNKS:', len(retrieval.items))
+    print('CITABLE EVIDENCE:', len(context.citations.citations))
+    for citation, eid in zip(context.citations.citations,
+                             context.selected_evidence_ids, strict=True):
+        item = next(e for e in retrieval.items if e.evidence_id == eid)
+        kind = item.retrieval_traces[0].method
+        print(f'  [{citation.label}] {kind}: {item.document.source_url}')
+    if args.validate_only:
+        print('VALIDATION PASSED: Source text and provenance match original SQLite.')
+        print('No Ollama call, no answer classification, no DB changes.')
+        return {'status': 'validated', 'question': request.question,
+                'municipality_id': intent.municipality_id,
+                'evidence_count': len(context.citations.citations)}
+
+    (root / 'evaluation').mkdir(exist_ok=True)
+    recorder = JsonlAnswerRunRecorder(root / 'evaluation' / 'policy_v4_answer_runs.jsonl')
+    provider = OllamaGenerationProvider(args.endpoint)
+    generator = CanonicalAnswerGenerator(
+        retriever=evidence_adapter, providers={'ollama': provider}, run_recorder=recorder,
+    )
+    previous = os.environ.get('KLIMA_POLICY_CLAIMS_V1')
+    os.environ['KLIMA_POLICY_CLAIMS_V1'] = '1'
+    try:
+        result = generator.generate(request)
+    finally:
+        if previous is None:
+            os.environ.pop('KLIMA_POLICY_CLAIMS_V1', None)
+        else:
+            os.environ['KLIMA_POLICY_CLAIMS_V1'] = previous
+    print('\n' + render_answer_markdown(result))
+    result_data = result.to_dict()
+    if output is not None:
+        output = _root_path(root, output)
+        output.parent.mkdir(exist_ok=True, parents=True)
+        output.write_text(json.dumps(result_data, ensure_ascii=False, indent=2), encoding='utf-8')
+        print('SAVED RESULT:', output)
+    print('LIMITATION: Saved evidence cannot prove live application status or remaining budget.')
+    return result_data
+
+
+def _prediction(result: dict) -> str:
+    if result.get('status') == 'insufficient_evidence':
+        return 'Unknown'
+    if result.get('status') != 'answered':
+        return 'ERROR'
+    answer = str(result.get('answer_text', '')).lstrip()
+    if re.match(r'^YES:(?:\s|$)', answer):
+        return 'Yes'
+    if re.match(r'^NO:(?:\s|$)', answer):
+        return 'No'
+    return 'FORMAT_ERROR'
+
+
+def _benchmark_rows(path: Path) -> list[dict]:
+    if not path.is_file():
+        raise ValueError(f'Benchmark CSV not found: {path}')
+    with path.open('r', encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        fields = set(reader.fieldnames or ())
+        required = {'question', 'municipality_id'}
+        if not required <= fields:
+            raise ValueError('Benchmark CSV must contain question and municipality_id columns')
+        rows = list(reader)
+    for i, row in enumerate(rows, 1):
+        if not row.get('question', '').strip() or not re.fullmatch(r'\d{8}', row.get('municipality_id', '')):
+            raise ValueError(f'Invalid question or municipality_id in benchmark row {i}')
+    return rows
+
+
+def _choose_cases(rows: list[dict], stratified: bool) -> list[dict]:
+    if not stratified:
+        return rows
+    # First pass: one original benchmark case per municipality, preserving
+    # benchmark labels. Second pass: all remaining questions in source order.
+    chosen = []
+    seen = set()
+    for row in rows:
+        if row['municipality_id'] not in seen:
+            chosen.append(row)
+            seen.add(row['municipality_id'])
+    first_ids = {id(row) for row in chosen}
+    return chosen + [row for row in rows if id(row) not in first_ids]
+
+
+def _run_benchmark(root: Path, args) -> None:
+    path = (root / args.benchmark).resolve()
+    rows = _choose_cases(_benchmark_rows(path), args.stratified)
+    mode = 'generate' if args.generate else 'validate'
+    report = root / 'evaluation' / f'policy_v4_auto_{mode}_results.jsonl'
+    summary = root / 'evaluation' / f'policy_v4_auto_{mode}_summary.csv'
+    report.parent.mkdir(exist_ok=True)
+    existing = {}
+    if report.is_file():
+        for line in report.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                item = json.loads(line)
+                existing[item['case_id']] = item
+    print(f'BENCHMARK: {len(rows)} rows | mode={mode} | new-case limit={args.limit}')
+    new_count = 0
+    for idx, row in enumerate(rows, 1):
+        case_id = str(row.get('benchmark_id') or f'row-{idx:03d}')
+        if args.resume and case_id in existing and existing[case_id].get('status') != 'error':
+            print(f'[{idx}/{len(rows)}] {case_id}: SKIP completed')
+            continue
+        if new_count >= args.limit:
+            break
+        print(f'\n[{idx}/{len(rows)}] {case_id} | {row["question"]}', flush=True)
+        new_count += 1
+        record = {'case_id': case_id, 'municipality_id': row['municipality_id'],
+                  'question': row['question'], 'human_label': row.get('human_label', '').strip(),
+                  'mode': mode}
+        try:
+            intent = extract_question_intent(row['question'])
+            if intent.municipality_id != row['municipality_id'] or not intent.policy_family:
+                raise ValueError('Question municipality/policy family not recognized or conflicts with benchmark')
+            evidence = _retrieve_for_question(root, row['question'], row['municipality_id'], args)
+            output = (Path('evaluation') / 'v4_auto_answers' /
+                      (_question_key(row['question'], row['municipality_id']) + '.json')) if args.generate else None
+            result = _run_saved_evidence(root, evidence, args, output=output)
+            record['status'] = result.get('status', 'unknown')
+            record['predicted_label'] = _prediction(result) if args.generate else ''
+            record['correct'] = (record['predicted_label'] == record['human_label']) if (
+                args.generate and record['human_label'] in {'Yes', 'No', 'Unknown'}) else None
+            record['evidence_count'] = result.get('evidence_count', '') if not args.generate else ''
+            record['evidence_file'] = str(evidence.relative_to(root))
+            source_info = json.loads(evidence.read_text(encoding='utf-8'))
+            record['retrieval_method'] = source_info.get('method', '')
+            record['citation_count'] = len(result.get('citations') or []) if args.generate else 0
+            if output is not None:
+                record['answer_file'] = str(output)
+        except (Exception, SystemExit) as exc:
+            # Do not silently classify an unsupported or failed question as NO.
+            record.update(status='error', predicted_label='ERROR', correct=False if args.generate else None,
+                          error=f'{type(exc).__name__}: {exc}')
+            print('CASE ERROR:', record['error'], file=sys.stderr)
+        existing[case_id] = record
+        with report.open('a', encoding='utf-8') as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + '\n')
+            fh.flush()
+        print('CASE RESULT:', record['status'], record.get('predicted_label', ''),
+              'gold=', record['human_label'], 'correct=', record.get('correct'))
+    fields = ['case_id','municipality_id','question','human_label','predicted_label',
+              'correct','status','citation_count','retrieval_method','evidence_count',
+              'evidence_file','answer_file','error']
+    with summary.open('w', encoding='utf-8-sig', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for index, row in enumerate(rows, 1):
+            key = str(row.get('benchmark_id') or f'row-{index:03d}')
+            if key in existing:
+                writer.writerow({col: existing[key].get(col, '') for col in fields})
+    tested = [r for r in existing.values() if r.get('mode') == mode]
+    if args.generate:
+        labeled = [r for r in tested if r.get('human_label') in {'Yes','No','Unknown'}]
+        correct = sum(r.get('correct') is True for r in labeled)
+        print(f'BENCHMARK SUMMARY: {len(tested)} run, {correct}/{len(labeled)} labeled correct.')
+    else:
+        print(f'VALIDATION SUMMARY: {sum(r.get("status")=="validated" for r in tested)}/{len(tested)} verified.')
+    print('REPORT:', report)
+    print('SUMMARY:', summary)
+    print('LIMITATION: This is a sample until the full benchmark and citation quality are reviewed.')
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument('--evidence', type=Path, help='Existing V4 JSON (old usage still supported)')
+    source.add_argument('--question', help='Automatically retrieve and answer this question')
+    source.add_argument('--benchmark', type=Path, help='Run a limited set of questions from existing benchmark CSV')
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--validate-only', action='store_true', help='Verify source evidence; no Ollama answer')
+    mode.add_argument('--generate', action='store_true', help='Generate verified answer with Ollama')
+    p.add_argument('--municipality-id', help='Optional ID: must match municipality in the question')
+    p.add_argument('--model', default='llama3.1:8b')
+    p.add_argument('--endpoint', default='http://127.0.0.1:11434')
+    p.add_argument('--top-k', type=int, default=16, help='Maximum verified evidence items for the answer')
+    p.add_argument('--timeout', type=float, default=240.0)
+    p.add_argument('--output', type=Path)
+    p.add_argument('--rerank', type=int, default=16, help='Candidates reranked in existing retrieval V4')
+    p.add_argument('--retrieval-top-k', type=int, default=8, help='Evidence hits saved by V4')
+    p.add_argument('--lexical-only', action='store_true', help='Skip BGE-M3 reranking')
+    p.add_argument('--repair-pdfs', action='store_true', help='Only if indexed text quality requires PDF repair')
+    p.add_argument('--max-pdfs', type=int, default=1)
+    p.add_argument('--pdf-dir', type=Path)
+    p.add_argument('--reuse-evidence', action='store_true', help='Reuse saved identical-query evidence; opt-in')
+    p.add_argument('--limit', type=int, default=3, help='Max new benchmark cases (default 3)')
+    p.add_argument('--resume', action='store_true', help='Skip previously finished benchmark cases')
+    p.add_argument('--stratified', action='store_true', help='Sample one case per municipality first')
+    args = p.parse_args()
+    if not 1 <= args.rerank <= 40 or not 1 <= args.retrieval_top_k <= args.rerank:
+        p.error('--rerank must be 1..40; --retrieval-top-k must be 1..--rerank')
+    if not 1 <= args.top_k <= 100 or not 1 <= args.max_pdfs <= 10 or args.limit < 1:
+        p.error('--top-k 1..100, --max-pdfs 1..10 and --limit >=1 required')
+    root = Path(__file__).resolve().parent
+    if args.benchmark is not None:
+        _run_benchmark(root, args)
+        return
+    if args.question is not None:
+        intent = extract_question_intent(args.question)
+        if not intent.policy_family or not intent.municipality_id:
+            raise SystemExit('Unsupported question: include a known municipality and a recognized policy category')
+        if args.municipality_id and intent.municipality_id != args.municipality_id:
+            raise SystemExit('Explicit municipality ID conflicts with the question')
+        evidence = _retrieve_for_question(root, args.question, intent.municipality_id, args)
+        output = args.output or (Path('evaluation') / 'v4_auto_answers' /
+                                 (_question_key(args.question, intent.municipality_id) + '.json'))
+    else:
+        evidence = _root_path(root, args.evidence)
+        output = args.output
+    _run_saved_evidence(root, evidence, args, output=output)
+
+
+if __name__ == '__main__':
+    main()

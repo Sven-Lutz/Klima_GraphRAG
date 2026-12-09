@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import os
 import re
 from pathlib import Path
@@ -128,6 +129,7 @@ def main(argv: list[str] | None = None) -> None:
         choices=["ollama"],
         default="ollama",
     )
+    parser.add_argument("--reference-date", type=date.fromisoformat, help="Policy reference date YYYY-MM-DD")
     parser.add_argument("--generation-model", default=OLLAMA_MODEL)
     parser.add_argument("--prompt-version", choices=[CANONICAL_ANSWER_PROMPT_VERSION, POLICY_CLASSIFICATION_PROMPT_VERSION, POLICY_CLASSIFICATION_PROMPT_VERSION_V3, POLICY_CLASSIFICATION_PROMPT_VERSION_V4], default=POLICY_CLASSIFICATION_PROMPT_VERSION_V4)
     parser.add_argument("--generation-temperature", type=float, default=LLM_TEMPERATURE)
@@ -236,6 +238,7 @@ def main(argv: list[str] | None = None) -> None:
             answer_result = generator.generate(
                 AnswerRequest(
                     question=args.query,
+                    reference_date=args.reference_date,
                     retrieval_request=retrieval_request,
                     database_snapshot_id=str(binding.database.snapshot_id),
                     generation_provider=args.generation_provider,

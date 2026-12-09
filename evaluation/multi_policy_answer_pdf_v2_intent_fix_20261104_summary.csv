@@ -1,0 +1,2 @@
+﻿benchmark_id,municipality_id,municipality,policy_id,question,human_label,predicted_label,correct,status,citation_count,retrieved_count,failure_code,answer
+MPB-002,09161000,Ingolstadt,rooftop_pv_subsidy,Bietet Ingolstadt eine Förderung für Photovoltaikanlagen auf Dächern oder Fassaden an?,No,Unknown,False,insufficient_evidence,0,9,,The supplied evidence is insufficient to answer the question.

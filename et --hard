@@ -1,0 +1,206 @@
+[1mdiff --git a/crawler/scripts/run_worker.py b/crawler/scripts/run_worker.py[m
+[1mindex e9e775c..3ad5e6c 100644[m
+[1m--- a/crawler/scripts/run_worker.py[m
+[1m+++ b/crawler/scripts/run_worker.py[m
+[36m@@ -58,6 +58,71 @@[m [mKLIMA_KEYWORDS = {[m
+         "kfw",[m
+         "eu-mittel",[m
+         "efre",[m
+[32m+[m[32m        "klimaanpassung",[m
+[32m+[m[32m        "klimaneutral",[m
+[32m+[m[32m        "treibhausgas",[m
+[32m+[m[32m        "emission",[m
+[32m+[m[32m        "klimaschutzkonzept",[m
+[32m+[m[32m        "klimaplan",[m
+[32m+[m[32m        "klimafahrplan",[m
+[32m+[m[32m        "erneuerbar",[m
+[32m+[m[32m        "balkonkraftwerk",[m
+[32m+[m[32m        "steckersolar",[m
+[32m+[m[32m        "windenergie",[m
+[32m+[m[32m        "wasserkraft",[m
+[32m+[m[32m        "biogas",[m
+[32m+[m[32m        "wasserstoff",[m
+[32m+[m[32m        "h2",[m
+[32m+[m[32m        "speicher",[m
+[32m+[m[32m        "waerme",[m
+[32m+[m[32m        "wärme",[m
+[32m+[m[32m        "fernwaerme",[m
+[32m+[m[32m        "fernwärme",[m
+[32m+[m[32m        "nahwaerme",[m
+[32m+[m[32m        "nahwärme",[m
+[32m+[m[32m        "waermenetz",[m
+[32m+[m[32m        "wärmenetz",[m
+[32m+[m[32m        "waermepumpe",[m
+[32m+[m[32m        "wärmepumpe",[m
+[32m+[m[32m        "geothermie",[m
+[32m+[m[32m        "sanierung",[m
+[32m+[m[32m        "daemmung",[m
+[32m+[m[32m        "dämmung",[m
+[32m+[m[32m        "energieeffizienz",[m
+[32m+[m[32m        "gebaeude",[m
+[32m+[m[32m        "gebäude",[m
+[32m+[m[32m        "quartier",[m
+[32m+[m[32m        "mobilitaet",[m
+[32m+[m[32m        "mobilität",[m
+[32m+[m[32m        "elektromobilitaet",[m
+[32m+[m[32m        "elektromobilität",[m
+[32m+[m[32m        "ladesaeule",[m
+[32m+[m[32m        "ladesäule",[m
+[32m+[m[32m        "ladeinfrastruktur",[m
+[32m+[m[32m        "wallbox",[m
+[32m+[m[32m        "radverkehr",[m
+[32m+[m[32m        "fahrrad",[m
+[32m+[m[32m        "oepnv",[m
+[32m+[m[32m        "öpnv",[m
+[32m+[m[32m        "carsharing",[m
+[32m+[m[32m        "foerderung",[m
+[32m+[m[32m        "förderung",[m
+[32m+[m[32m        "foerderprogramm",[m
+[32m+[m[32m        "förderprogramm",[m
+[32m+[m[32m        "zuschuesse",[m
+[32m+[m[32m        "zuschüsse",[m
+[32m+[m[32m        "richtlinie",[m
+[32m+[m[32m        "massnahme",[m
+[32m+[m[32m        "maßnahme",[m
+[32m+[m[32m        "hitzeschutz",[m
+[32m+[m[32m        "hochwasser",[m
+[32m+[m[32m        "starkregen",[m
+[32m+[m[32m        "klimaresilienz",[m
+[32m+[m[32m        "entsiegelung",[m
+[32m+[m[32m        "stadtgruen",[m
+[32m+[m[32m        "stadtgrün",[m
+[32m+[m[32m        "begruenung",[m
+[32m+[m[32m        "begrünung",[m
+         "beschluss",[m
+         "vorlage",[m
+     ],[m
+[36m@@ -86,16 +151,52 @@[m [mKLIMA_LIMITS = EngineLimits([m
+ # Additional seed paths — enqueued alongside each homepage to discover[m
+ # relevant climate/energy pages that may not be well-linked[m
+ SEED_ADDITIONAL_PATHS = [[m
+[32m+[m[32m    # Policy/evidence entry points[m
+     "/klima",[m
+     "/klimaschutz",[m
+     "/energie",[m
+[32m+[m[32m    "/solar",[m
+[32m+[m[32m    "/photovoltaik",[m
+     "/waermeplanung",[m
+     "/umwelt",[m
+[32m+[m[32m    "/foerderung",[m
+[32m+[m[32m    "/foerderungen",[m
+[32m+[m[32m    "/foerderprogramme",[m
+[32m+[m[32m    "/zuschuesse",[m
+[32m+[m[32m    "/klimaanpassung",[m
+[32m+[m[32m    "/klimaschutzkonzept",[m
+[32m+[m[32m    "/klimaplan",[m
+[32m+[m[32m    "/energiekonzept",[m
+[32m+[m[32m    "/wind",[m
+[32m+[m[32m    "/erneuerbare-energien",[m
+[32m+[m[32m    "/waerme",[m
+[32m+[m[32m    "/fernwaerme",[m
+[32m+[m[32m    "/energieeffizienz",[m
+[32m+[m[32m    "/sanierung",[m
+[32m+[m[32m    "/gebaeude",[m
+[32m+[m[32m    "/quartier",[m
+[32m+[m[32m    "/elektromobilitaet",[m
+[32m+[m[32m    "/ladeinfrastruktur",[m
+[32m+[m[32m    "/radverkehr",[m
+[32m+[m[32m    "/oepnv",[m
+[32m+[m[32m    "/richtlinien",[m
+[32m+[m[32m    "/massnahmen",[m
+[32m+[m[32m    "/hitzeschutz",[m
+[32m+[m[32m    "/hochwasser",[m
+[32m+[m[32m    "/starkregen",[m
+[32m+[m[32m    "/begruenung",[m
+[32m+[m[32m    # Source-discovery entry points: these often contain links to utilities,[m
+[32m+[m[32m    # municipal companies or council systems whose domains are otherwise opaque.[m
+[32m+[m[32m    "/stadtwerke",[m
+[32m+[m[32m    "/versorgung",[m
+[32m+[m[32m    "/beteiligungen",[m
+[32m+[m[32m    "/eigenbetriebe",[m
+[32m+[m[32m    "/kommunalunternehmen",[m
+[32m+[m[32m    "/daseinsvorsorge",[m
+[32m+[m[32m    # Broader governance/context entry points[m
+     "/mobilitaet",[m
+     "/verkehr",[m
+     "/bauen",[m
+[31m-    "/foerderung",[m
+[31m-    "/foerderprogramme",[m
+     "/haushalt",[m
+     "/ratsinfo",[m
+     "/bekanntmachungen",[m
+[36m@@ -143,6 +244,7 @@[m [mdef _worker_loop([m
+     limit_counter: dict,[m
+     limit_lock: threading.Lock,[m
+     shutdown: threading.Event,[m
+[32m+[m[32m    limits: EngineLimits = KLIMA_LIMITS,[m
+ ) -> int:[m
+     """Ein Worker-Thread: claimt Jobs und crawlt Kommunen, bis keine mehr da sind.[m
+ [m
+[36m@@ -154,7 +256,7 @@[m [mdef _worker_loop([m
+ [m
+     engine = Engine([m
+         keywords=KLIMA_KEYWORDS,[m
+[31m-        limits=KLIMA_LIMITS,[m
+[32m+[m[32m        limits=limits,[m
+         allowed_domains_by_muni=allowed,[m
+         worker_id=worker_id,[m
+         seed_additional_paths=SEED_ADDITIONAL_PATHS,[m
+[36m@@ -228,6 +330,24 @@[m [mdef main(argv: list[str] | None = None) -> None:[m
+         default=1,[m
+         help="Parallele Kommunen (je 1 Thread; Politeness pro Host bleibt erhalten)",[m
+     )[m
+[32m+[m[32m    ap.add_argument([m
+[32m+[m[32m        "--max-pages",[m
+[32m+[m[32m        type=int,[m
+[32m+[m[32m        default=KLIMA_LIMITS.max_pages_per_muni,[m
+[32m+[m[32m        help="Maximum successfully stored documents per municipality",[m
+[32m+[m[32m    )[m
+[32m+[m[32m    ap.add_argument([m
+[32m+[m[32m        "--max-depth",[m
+[32m+[m[32m        type=int,[m
+[32m+[m[32m        default=KLIMA_LIMITS.max_depth,[m
+[32m+[m[32m        help="Maximum crawl depth",[m
+[32m+[m[32m    )[m
+[32m+[m[32m    ap.add_argument([m
+[32m+[m[32m        "--source-min-pages",[m
+[32m+[m[32m        type=int,[m
+[32m+[m[32m        default=KLIMA_LIMITS.source_min_explore_pages,[m
+[32m+[m[32m        help="Early exploration target for each newly validated authoritative source",[m
+[32m+[m[32m    )[m
+     args = ap.parse_args(argv)[m
+ [m
+     database = resolve_worker_database(args.db)[m
+[36m@@ -237,6 +357,16 @@[m [mdef main(argv: list[str] | None = None) -> None:[m
+     except PreflightError as exc:[m
+         ap.error(str(exc))[m
+ [m
+[32m+[m[32m    limits = EngineLimits([m
+[32m+[m[32m        max_depth=max(1, args.max_depth),[m
+[32m+[m[32m        max_pages_per_muni=max(1, args.max_pages),[m
+[32m+[m[32m        max_file_size_mb=KLIMA_LIMITS.max_file_size_mb,[m
+[32m+[m[32m        source_min_explore_pages=max(0, args.source_min_pages),[m
+[32m+[m[32m        source_sitemap_max_urls=KLIMA_LIMITS.source_sitemap_max_urls,[m
+[32m+[m[32m        source_sitemap_max_files=KLIMA_LIMITS.source_sitemap_max_files,[m
+[32m+[m[32m        ris_soft_cap_ratio=KLIMA_LIMITS.ris_soft_cap_ratio,[m
+[32m+[m[32m    )[m
+[32m+[m
+     _, allowed = load_seeds_from_sqlite()[m
+ [m
+     start_time = time.time()[m
+[36m@@ -261,6 +391,7 @@[m [mdef main(argv: list[str] | None = None) -> None:[m
+                 limit_counter,[m
+                 limit_lock,[m
+                 shutdown,[m
+[32m+[m[32m                limits,[m
+             )[m
+         else:[m
+             from concurrent.futures import ThreadPoolExecutor[m
+[36m@@ -276,6 +407,7 @@[m [mdef main(argv: list[str] | None = None) -> None:[m
+                         limit_counter,[m
+                         limit_lock,[m
+                         shutdown,[m
+[32m+[m[32m                        limits,[m
+                     )[m
+                     for i in range(args.workers)[m
+                 ][m

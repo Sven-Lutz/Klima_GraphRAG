@@ -71,7 +71,7 @@ def build_retrieval_query(intent: QuestionIntent) -> str:
     if intent.policy_family:
         terms.extend(_POLICY_TERMS.get(intent.policy_family, ()))
 
-    terms.extend(_SUPPORT_TERMS[intent.support_type])
+    terms.extend(_SUPPORT_TERMS.get(intent.support_type, ()))
     terms.extend(_TEMPORAL_TERMS[intent.temporal_scope])
 
     if intent.municipality_name:
@@ -86,3 +86,28 @@ def build_retrieval_query(intent: QuestionIntent) -> str:
             deduplicated.append(term.strip())
 
     return " ".join(deduplicated)
+
+
+# KLIMA_HEATING_ALIASES_V2
+_POLICY_TERMS.update({
+    "district_heating": (
+        "Fernw\u00e4rme",
+        "Fernwaerme",
+        "Nahw\u00e4rme",
+        "W\u00e4rmenetz",
+        "Fernw\u00e4rmenetz",
+        "W\u00e4rmenetzeignungsgebiet",
+        "W\u00e4rmeversorgungsgebiet",
+        "Eignungsgebiet",
+        "district heating",
+        "heat network",
+    ),
+    "heat_plan_adoption": (
+        "kommunale W\u00e4rmeplanung",
+        "kommunaler W\u00e4rmeplan",
+        "W\u00e4rmeplanung",
+        "W\u00e4rmeplan",
+        "municipal heat plan",
+        "heat planning",
+    ),
+})

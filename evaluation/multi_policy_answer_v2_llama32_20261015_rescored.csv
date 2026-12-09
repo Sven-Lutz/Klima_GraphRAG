@@ -1,0 +1,46 @@
+benchmark_id,human_label,predicted_label,correct,status,failure_code,answer_text
+MPB-001,No,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-002,No,No,True,answered,,NO: The Ingolstadt Stiftung supports research in the field of science and technology [C6] [C8]
+MPB-003,Unknown,Unknown,True,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-004,Unknown,No,False,answered,,NO: Die Stiftung für Konkrete Kunst und Design Ingolstadt ist die größte Initiative zur Förderung der Konkreten Kunst in Deutschland; Mit ihrer umfangreichen Sammlung unterstützt sie das Museum für Konkrete Kunst und leistet einen wichtigen Beitrag zur Fortentwicklung Ingolstadt als Industrie- und Kulturstadt [C5] [C6] [C7] [C8]
+MPB-005,Yes,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-006,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-007,Yes,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-008,Yes,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-009,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-010,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-011,Yes,Yes,True,answered,,"YES: Die Stadt Regensburg bietet Zuschüsse für Balkonkraftwerke an, wie im Förderprogramm ""Regensburg effizient"" und im Städtischen Förderprogramm für Balkonkraftwerke beschrieben [C1] [C2] [C3] [C4] [C5] [C6] [C7] [C8]"
+MPB-012,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-013,Unknown,Unknown,True,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-014,Yes,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-015,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-016,No,No,True,answered,,NO: Keine vertrauenswürdige Quelle gefunden [C5] [C6] [C7] [C8]
+MPB-017,Unknown,ERROR,False,generation_failed,malformed_provider_response,
+MPB-018,Unknown,No,False,answered,,"NO: Ja, die Stadtwerke Bayreuth haben ein Förderprogramm für den Einbau sparsamer Heizanlagen verpflichtend gemacht [C5] [C6] [C7] [C8]"
+MPB-019,Unknown,ERROR,False,generation_failed,malformed_provider_response,
+MPB-020,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-021,No,ERROR,False,generation_failed,malformed_provider_response,
+MPB-022,No,ERROR,False,generation_failed,malformed_provider_response,
+MPB-023,No,No,True,answered,,NO: Die kommunale Wärmeplanung in Erlangen fördert den Einbau einer neuen klimafreundlichen Heizung und den Wärmenetzanschluss mit bis zu 21;000 € [C5] [C6] [C7] [C8]
+MPB-024,No,No,True,answered,,"NO: Es gibt keine ausreichenden Beweise, um zu bestimmen, ob die Kommunale Wärmeplanung in Erlangen erfolgreich ist [C5] [C6] [C7] [C8]"
+MPB-025,Yes,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-026,Unknown,Unknown,True,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-027,Unknown,ERROR,False,generation_failed,malformed_provider_response,
+MPB-028,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-029,Unknown,ERROR,False,generation_failed,malformed_provider_response,
+MPB-030,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-031,Unknown,No,False,answered,,NO: Nürnberg [C7] [C8]
+MPB-032,Unknown,ERROR,False,generation_failed,malformed_provider_response,
+MPB-033,Yes,No,False,answered,,NO: Nürnberg plant eine zentrale dezentrale Wärmeversorgung um die Klimaschutzziele zu erreichen [C5] [C6] [C7] [C8]
+MPB-034,Unknown,No,False,answered,,"NO: Die Stadt Nürnberg unterstützt die Dachbegrünung mit einer finanziellen Förderung; Die Förderung beträgt maximal 75 €/m² umgestalteter Fläche bis zu einer Größe von 300 m², ab dieser Größe von maximal 60 €/m² gewährt; Der Zuschuss darf 50 % der Gesamtkosten nicht überschreiten [C7] [C8]"
+MPB-035,Yes,No,False,answered,,NO: NO [C5] [C6] [C7] [C8]
+MPB-036,No,ERROR,False,generation_failed,malformed_provider_response,
+MPB-037,Yes,ERROR,False,generation_failed,malformed_provider_response,
+MPB-038,Yes,No,False,answered,,"NO: Es gibt keine vertrauenswürdige Beweise, die den Heizungstausch in Würzburg unterstützen [C6] [C7] [C8]"
+MPB-039,Unknown,Unknown,True,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-040,Yes,Yes,True,answered,,"YES: Die Stadt Würzburg bietet eine kommunale Förderung oder Unterstützung für private Ladeinfrastruktur oder Elektromobilität an, insbesondere durch das Elektromobilitätskonzept für die betriebliche Ladeinfrastruktur der Stadt Würzburg [C7] [C8]"
+MPB-041,No,No,True,answered,,"NO: Die Stadt Augsburg bietet individuelle, auf das jeweilige Gebäude bezogene Informationen und Beratungen für die Energie- und Solaroffensive; Die Ergebnisse des Wärmeplans sind hierfür eine Grundlage; Ein spezielles Beratungspaket für Wohnungseigentümergemeinschaften steht ebenfalls zur Verfügung [C5] [C6] [C7] [C8]"
+MPB-042,No,Unknown,False,insufficient_evidence,,The supplied evidence is insufficient to answer the question.
+MPB-043,Unknown,Yes,False,answered,,"YES: Die Stadt Augsburg bietet eine kommunale Förderung für Wärmepumpen oder klimafreundliche Heizungen an, wie im kommunalen Wärmeplan und in den Beratungsangeboten der Stadt Augsburg beschrieben [C1] [C2] [C3] [C4] [C5] [C6] [C7] [C8]"
+MPB-044,Unknown,No,False,answered,,"NO: Die Anforderungen des Augsburger Energiestandards sind nicht explizit in den bereitgestellten Informationen enthalten; Die Informationen beziehen sich auf die Energieberatung, den Energieausweis und die Regenio-Produkte, aber nicht direkt auf den Augsburger Energiestandard [C7] [C8]"
+MPB-045,Yes,No,False,answered,,"NO: Die Umsetzung der Maßnahme liegt zwar nicht im Handlungsbereich der Stadt Augsburg, sie soll aber aufgrund ihrer hohen Relevanz dennoch Teil des Masterplans sein [C7] [C8]"

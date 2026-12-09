@@ -1,0 +1,7 @@
+﻿method,benchmark_id,municipality_id,municipality,policy_id,question,human_label,predicted_label,correct,status,citation_count,retrieved_count,failure_code,answer
+semantic,HOB-034,09564000,Nürnberg,mobility_plan_adoption,Hat die Stadt Nürnberg ein kommunales Mobilitäts- oder Verkehrsentwicklungskonzept beschlossen?,Yes,ERROR,False,generation_failed,0,0,benchmark_runner_exception,
+graph,HOB-034,09564000,Nürnberg,mobility_plan_adoption,Hat die Stadt Nürnberg ein kommunales Mobilitäts- oder Verkehrsentwicklungskonzept beschlossen?,Yes,ERROR,False,generation_failed,0,0,benchmark_runner_exception,
+hybrid,HOB-034,09564000,Nürnberg,mobility_plan_adoption,Hat die Stadt Nürnberg ein kommunales Mobilitäts- oder Verkehrsentwicklungskonzept beschlossen?,Yes,ERROR,False,generation_failed,0,0,benchmark_runner_exception,
+semantic,HOB-040,09663000,Würzburg,climate_neutrality_target,Hat die Stadt Würzburg ein gesamtstädtisches Klimaneutralitätsziel bis spätestens 2035 beschlossen?,No,ERROR,False,generation_failed,0,0,benchmark_runner_exception,
+graph,HOB-040,09663000,Würzburg,climate_neutrality_target,Hat die Stadt Würzburg ein gesamtstädtisches Klimaneutralitätsziel bis spätestens 2035 beschlossen?,No,ERROR,False,generation_failed,0,0,benchmark_runner_exception,
+hybrid,HOB-040,09663000,Würzburg,climate_neutrality_target,Hat die Stadt Würzburg ein gesamtstädtisches Klimaneutralitätsziel bis spätestens 2035 beschlossen?,No,ERROR,False,generation_failed,0,0,benchmark_runner_exception,

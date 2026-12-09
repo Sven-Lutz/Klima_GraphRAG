@@ -1,0 +1,512 @@
+"""Klima GraphRAG evidence guard v1 — opt-in, read-only reranking and source diversity.
+
+This guard checks topical and support-type relevance of retrieved passages. It
+DOES NOT verify current policy validity, verify primary documents, or assign
+YES/NO labels. It does not retrieve any additional documents.
+
+Commands:
+  python evidence_guard.py selftest
+  python evidence_guard.py audit file1.jsonl file2.jsonl ... [--out audit.json]
+  python evidence_guard.py live "Question?" --db ... --manifest ... --mode semantic
+
+The live command delegates to the existing canonical CLI without changing its
+source. It wraps retrieval in memory *for this process only*, including the
+canonical grounded answer flow when --answer is explicitly supplied.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from dataclasses import dataclass, replace
+from datetime import date
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit
+from typing import Any
+import unicodedata
+
+GUARD_VERSION = "klima-evidence-guard-v1.1"
+
+CITY_HOSTS = {
+    "09161000": ("ingolstadt.de",),
+    "09162000": ("muenchen.de",),
+    "09362000": ("regensburg.de",),
+    "09462000": ("bayreuth.de",),
+    "09562000": ("erlangen.de",),
+    "09563000": ("fuerth.de",),
+    "09564000": ("nuernberg.de",),
+    "09663000": ("wuerzburg.de",),
+    "09761000": ("augsburg.de",),
+}
+
+MONTHS = {
+    "januar": 1, "january": 1, "februar": 2, "february": 2,
+    "maerz": 3, "march": 3, "april": 4, "mai": 5, "may": 5,
+    "juni": 6, "june": 6, "juli": 7, "july": 7, "august": 8,
+    "september": 9, "oktober": 10, "october": 10,
+    "november": 11, "dezember": 12, "december": 12,
+}
+
+
+def norm(text: Any) -> str:
+    raw = unicodedata.normalize("NFKD", str(text or "").casefold())
+    return "".join(c for c in raw if not unicodedata.combining(c))
+
+
+def matches(rx: str, text: str) -> bool:
+    return bool(re.search(rx, text, re.I))
+
+
+def classify(question: str) -> tuple[str, str, date | None]:
+    q = norm(question)
+    if matches(r"balkon|balcony|stecker.{0,18}solar|plug.{0,5}in.{0,12}solar|small plug.in solar|mini.pv", q):
+        topic = "balcony_pv"
+    elif matches(r"dach.{0,40}(?:photovolta|\bpv\b)|(?:photovolta|\bpv\b).{0,50}dach|roof.{0,40}(?:solar|pv|photovolta)|rooftop", q):
+        topic = "rooftop_pv"
+    elif matches(r"warmepump|heat.pump", q):
+        topic = "heat_pump"
+    elif matches(r"energetisch.{0,35}sanier|gebaudesanier|dammung|building.{0,20}(?:retrofit|renovat)|insulation", q):
+        topic = "retrofit"
+    elif matches(r"wallbox|ladestation|ladepunkt|charging.{0,40}(?:point|station)|electric.car charging|ev charging", q):
+        topic = "ev_charging"
+    elif matches(r"energieberat|energy.advi|energy.consult", q):
+        topic = "energy_advice"
+    elif matches(r"fernwarme|district.heating|warmeplan|warmenetz|heating.network", q):
+        topic = "district_heating_area"
+    elif matches(r"hitzeschutz|hitzeaktionsplan|hitzemanagement|sommerhitze|heat.protection|heat.action|heat.protect", q):
+        topic = "public_heat_protection"
+    else:
+        topic = "unknown"
+
+    if topic == "energy_advice":
+        support = "advice"
+    elif topic == "district_heating_area":
+        support = "area_plan"
+    elif topic == "public_heat_protection":
+        support = "adopted_measure"
+    elif matches(r"finanzi|(?:stadt|city).{0,17}(?:fund|subsid|grant)|zuschuss|forde|grant|subsid|funding|financ|financial", q):
+        support = "financial"
+    else:
+        support = "unspecified"
+
+    as_of = None
+    pattern = r"\b(\d{1,2})\.?\s*(januar|january|februar|february|marz|maerz|march|april|mai|may|juni|june|juli|july|august|september|oktober|october|november|dezember|december)\s+(20\d\d)\b"
+    found = re.search(pattern, q)
+    if found:
+        try:
+            as_of = date(int(found.group(3)), MONTHS[found.group(2)], int(found.group(1)))
+        except (ValueError, KeyError):
+            pass
+    return topic, support, as_of
+
+
+def topic_strength(topic: str, text: str) -> int:
+    t = norm(text)
+    if topic == "unknown":
+        return 1
+    if topic == "balcony_pv":
+        return 2 if matches(r"balkonkraftwerk|balkonsolar|stecker.{0,22}(?:solar|pv|photovolta)|steckbar.{0,25}photovolta|plug.{0,8}in.{0,12}solar|mini.pv.anlag", t) else 0
+    if topic == "rooftop_pv":
+        if matches(r"balkonkraftwerk|balkonsolar|stecker.{0,16}solar", t) and not matches(r"dach.{0,60}(?:photovolta|\bpv\b|solar)|(?:photovolta|\bpv\b|solar).{0,60}dach", t):
+            return 0
+        if matches(r"dach.{0,100}(?:photovolta|\bpv\b|solar)|(?:photovolta|\bpv\b|solar).{0,100}dach|rooftop.{0,50}(?:pv|solar)", t):
+            return 2
+        return 1 if matches(r"photovolta|\bpv.anlag|solarstrom|solaranlag", t) else 0
+    if topic == "heat_pump":
+        return 2 if matches(r"warmepump|heat.pump", t) else 0
+    if topic == "retrofit":
+        if matches(r"gebaudesanier|energetisch.{0,35}sanier|energetisch.{0,35}modernis|dammung|warmeschutz.{0,20}gebaude|insulation|building retrofit", t):
+            return 2
+        return 1 if matches(r"sanierung|modernisierung|energiestandard", t) else 0
+    if topic == "ev_charging":
+        if matches(r"wallbox|ladestation|ladepunkt|ladesaule|ladeinfrastruktur|charging.{0,25}(?:point|station|infrastructure)", t):
+            return 2
+        return 1 if matches(r"elektromobilitat|e.mobility", t) else 0
+    if topic == "energy_advice":
+        return 2 if (matches(r"energieberat|energy.advi|energiesparberat|energieeffizienzberat|energiekarawane", t) or (matches(r"erstberat", t) and matches(r"heizung|photovolta|energi|sanier", t))) else (1 if matches(r"berat|consult|beratung", t) else 0)
+    if topic == "district_heating_area":
+        if matches(r"fernwarme|warmenetze?|district.heating|warmeplan|warmeversorgung", t):
+            return 2 if matches(r"gebiet|eignung|quartier|stadtteil|teilraum|karte|versorgungszone|neighbou?rhood|area|zone|potenzial|potential", t) else 1
+        return 0
+    if topic == "public_heat_protection":
+        if matches(r"hitzeschutz|hitzema.nahm|hitzeaktionsplan|hitzemanagement|sommerhitze|heat.protection|heat.action", t):
+            return 2 if matches(r"offentlich|einrichtung|schule|verwaltung|beschlossen|beschluss|public|facility|institution", t) else 1
+        return 0
+    return 0
+
+
+def support_strength(support: str, text: str) -> int:
+    t = norm(text)
+    if support == "unspecified":
+        return 1
+    if support == "financial":
+        if matches(r"zuschuss|bezuschuss|forderprogramm|gefordert|forderantrag|forderung.{0,25}(?:betrag|euro|kosten|anlage)|stadt.{0,50}fordert|subsid|city.funded|municipal.grant|\bgrant\b|funding.program", t):
+            return 2
+        return 1 if matches(r"forder|foerder|finanzi|financ|funding|\bgrant\b", t) else 0
+    if support == "advice":
+        return 2 if matches(r"energieberat|energiekarawane|energy.advi|unabhangig.{0,20}berat|kostenlos.{0,40}berat|kostenlos.{0,40}erstberat", t) else (1 if matches(r"berat|advi|consult", t) else 0)
+    if support == "area_plan":
+        return 2 if matches(r"eignungsgebiet|fernwarmegebiet|warmenetzeignung|warmenetzgebiet|warmeplan.{0,80}(?:quartier|gebiet|karte|stadtteil)|fernwarme.{0,70}(?:gebiet|quartier|karte|zone)|neighbou?rhood.{0,40}district.heating", t) else (1 if matches(r"warmeplan|fernwarme|district.heating|warmenetze", t) else 0)
+    if support == "adopted_measure":
+        return 2 if matches(r"hitzeschutz.{0,100}(?:beschloss|massnahme|massnahmen|umgesetzt|aktionsplan|konzept)|(?:beschloss|massnahme|massnahmen).{0,100}hitzeschutz|heat.action.plan", t) else (1 if matches(r"hitzeschutz|hitzeaktionsplan|hitzemanagement|sommerhitze|heat.protection", t) else 0)
+    return 1
+
+
+def authority(city_id: str | None, url: str) -> str:
+    hostname = (urlsplit(str(url or "")).hostname or "").casefold()
+    if not hostname:
+        return "unverified_host"
+    if any(hostname == h or hostname.endswith("." + h) for h in CITY_HOSTS.get(str(city_id), ())):
+        return "city_official_host"
+    if matches(r"(?:^|\.)(?:swm|rewag|n.ergie|sw.i|swi.netze)\.", hostname):
+        return "utility_host"
+    return "other_host"
+
+
+def historic_expiry(text: str, reference: date | None) -> str | None:
+    """Find explicit old expiry language; no inference about new program renewals."""
+    if reference is None:
+        return None
+    t = norm(text)
+    for match in re.finditer(r"(?:bis\s+(?:zum\s+)?(?:ende(?:\s+des\s+jahres)?\s+)?|(?:endet|endete|ausgelaufen|galt bis|valid until|until end of)\s+)(?:\d{1,2}[.\s]+\d{1,2}[.\s]+)?(20\d{2})", t):
+        year = int(match.group(1))
+        if year < reference.year:
+            return str(year)
+    return None
+
+
+@dataclass(frozen=True)
+class Review:
+    source_index: int
+    evidence_id: str
+    source_url: str
+    decision: str
+    topic_strength: int
+    support_strength: int
+    authority: str
+    expiry_year: str | None
+    reason: str
+    score: int
+
+    def to_dict(self) -> dict:
+        from dataclasses import asdict
+        return asdict(self)
+
+
+def financial_support_tied_to_measure(topic: str, excerpt: str) -> bool:
+    """Require subsidy language to finance *this* measure, not another measure.
+
+    Also permits an explicit, adjacent explanatory sentence ("Dabei wird ...")
+    about a rooftop PV installation. Other cross-sentence associations stay in
+    the review queue because co-occurrence in a document is not a policy claim.
+    """
+    sentences = [s.strip() for s in re.split(
+        r"(?<=[.!?])\s+|\n\s*\n", str(excerpt or "")
+    ) if s.strip()]
+    for sentence in sentences:
+        if topic_strength(topic, sentence) < 2 or support_strength("financial", sentence) < 2:
+            continue
+        s = norm(sentence)
+        # A subsidized vehicle may be charged with rooftop-PV electricity;
+        # that does not make the PV installation a subsidized measure.
+        if topic == "rooftop_pv" and matches(
+            r"(?:energiequelle|stromquelle|strombezugs?|zum laden|ladevorgang)", s
+        ) and matches(r"fahrzeug|elektromobil|pedelec|laden", s) and not matches(
+            r"(?:pv|photovolta|dach).{0,85}(?:zuschuss|bezuschuss|forder|foerder|subsid|grant)|"
+            r"(?:zuschuss|bezuschuss|forder|foerder|subsid|grant).{0,85}(?:pv|photovolta|dach)", s
+        ):
+            continue
+        return True
+    if topic == "rooftop_pv":
+        for prior, following in zip(sentences, sentences[1:]):
+            if (topic_strength(topic, prior) >= 1
+                    and support_strength("financial", prior) >= 2
+                    and topic_strength(topic, following) == 2
+                    and matches(r"^\s*(?:dabei|hierbei|hierfur|hierzu|diese|this|in this case)\b", norm(following))):
+                return True
+    return False
+
+
+def assess(question: str, city_id: str | None, item: dict[str, Any], index: int) -> Review:
+    topic, support, reference = classify(question)
+    doc = item.get("document") or {}
+    snippet = str(item.get("evidence_text") or "")
+    url = str(doc.get("source_url") or item.get("source_url") or "")
+    topic_score = topic_strength(topic, snippet)
+    support_score = support_strength(support, snippet)
+    auth = authority(city_id, url)
+    expiry = historic_expiry(snippet, reference)
+    evidence_id = str(item.get("evidence_id") or item.get("source_id") or "")
+    municipal_marker = matches(r"stadt.{0,26}(?:forder|unterstutz|zuschuss)|landeshauptstadt.{0,50}forde|city.{0,25}(?:grant|fund|subsid)|municipal.{0,25}(?:grant|subsid)", norm(snippet))
+    if city_id and city_id not in {str(x) for x in doc.get("municipality_ids", ())}:
+        decision, reason = "reject", "city_metadata_mismatch"
+    elif topic_score == 0:
+        decision, reason = "reject", "no_topic_match_in_excerpt"
+    elif support_score == 0:
+        decision, reason = "reject", "no_requested_support_type_in_excerpt"
+    elif expiry:
+        decision, reason = "historical", "expiry_before_reference_not_current_evidence"
+    elif support == "financial" and topic in {"rooftop_pv", "balcony_pv"} and topic_score == 2 and support_score == 2 and not financial_support_tied_to_measure(topic, snippet):
+        decision, reason = "review", "funding_language_not_tied_to_requested_measure"
+    elif support == "financial" and auth != "city_official_host":
+        decision, reason = "review", ("secondary_source_city_funding_claim_needs_primary_confirmation" if municipal_marker else "funding_authority_not_established")
+    elif topic_score == 1 or support_score == 1:
+        decision, reason = "review", "partial_topic_or_support_match"
+    else:
+        decision, reason = "candidate", "topic_and_support_match"
+    score = 5 * topic_score + 4 * support_score + (3 if auth == "city_official_host" else 0)
+    if decision == "historical":
+        score -= 15
+    if decision == "reject":
+        score -= 100
+    return Review(index, evidence_id, url, decision, topic_score, support_score, auth, expiry, reason, score)
+
+
+def select(question: str, city_id: str | None, items: list[dict[str, Any]], *, max_per_url: int = 2, strict: bool = True) -> tuple[list[int], list[Review]]:
+    """Select only plausible evidence; conservative review items stay labeled uncertain.
+
+    An explicitly expired scheme is withheld from the live answer context so it
+    cannot be mistaken for current funding. It remains in the audit results.
+    Exact source identities and evidence snippets are never modified.
+    """
+    if max_per_url < 1:
+        raise ValueError("max_per_url must be >= 1")
+    reviews = [assess(question, city_id, item, i) for i, item in enumerate(items)]
+    allowed = {"candidate"} if strict else {"candidate", "review"}
+    ordered = sorted((r for r in reviews if r.decision in allowed),
+                     key=lambda r: (-r.score, r.source_index))
+    used: Counter[str] = Counter()
+    selected: list[int] = []
+    for r in ordered:
+        # Never let two exact excerpts from the same document consume every slot.
+        key = r.source_url.split("#", 1)[0].rstrip("/") or r.evidence_id
+        if used[key] >= max_per_url:
+            continue
+        used[key] += 1
+        selected.append(r.source_index)
+    return selected, reviews
+
+
+def guarded_retrieval_result(result: Any, question: str, city_id: str | None) -> Any:
+    """Copy-on-write adapter for the canonical immutable RetrievalResult."""
+    if classify(question)[0] == "unknown":
+        return replace(result, warnings=tuple(result.warnings) + (
+            f"{GUARD_VERSION}: skipped (question type not recognized); original results preserved.",
+        ))
+    original = list(result.items)
+    serialized = [item.to_dict() for item in original]
+    selected, reviews = select(question, city_id, serialized)
+    filtered = tuple(replace(original[ix], rank=i) for i, ix in enumerate(selected, start=1))
+    counts = Counter(r.decision for r in reviews)
+    note = (
+        f"{GUARD_VERSION}: selected={len(filtered)}/{len(original)}; "
+        f"rejected={counts['reject']}; historical={counts['historical']}; "
+        f"review={counts['review']}; NOT a verified policy-validity verdict; "
+        "missing evidence is not proof of no policy."
+    )
+    return replace(result, items=filtered, warnings=tuple(result.warnings) + (note,))
+
+
+def audit_records(paths: list[str]) -> dict[str, Any]:
+    raw = []
+    for path in paths:
+        with Path(path).open("r", encoding="utf-8-sig") as handle:
+            for line in handle:
+                if line.strip():
+                    raw.append(json.loads(line))
+    successes: dict[str, dict] = {}
+    failure_count = 0
+    for record in raw:
+        if record.get("status") == "completed" and record.get("exit_code") == 0 and isinstance(record.get("json_output"), dict):
+            key = record.get("question_id")
+            if key in successes:
+                raise ValueError(f"duplicate successful question_id: {key}")
+            successes[key] = record
+        else:
+            failure_count += 1
+    by_city: dict[str, Counter] = {}
+    cases = []
+    total_before = 0
+    total_after = 0
+    cities_with_any = set()
+    for question_id, record in sorted(successes.items()):
+        question = record["question"]
+        city_id = str(record.get("municipality_id") or "")
+        items = record["json_output"].get("items") or []
+        selected, reviews = select(question, city_id, items)
+        review_selection, _ = select(question, city_id, items, strict=False)
+        city = by_city.setdefault(city_id, Counter())
+        city["questions"] += 1
+        city["raw_passages"] += len(items)
+        city["kept_passages"] += len(selected)
+        city["plausible_with_human_review"] += len(review_selection)
+        city["questions_with_candidates"] += int(bool(selected))
+        total_before += len(items)
+        total_after += len(selected)
+        city[f"topic_{classify(question)[0]}"] += 1
+        for decision in Counter(r.decision for r in reviews):
+            city["evidence_" + decision] += sum(r.decision == decision for r in reviews)
+        if selected:
+            cities_with_any.add(city_id)
+        cases.append({
+            "question_id": question_id,
+            "municipality_id": city_id,
+            "question": question,
+            "topic": classify(question)[0],
+            "support": classify(question)[1],
+            "as_of": str(classify(question)[2]) if classify(question)[2] else None,
+            "raw_count": len(items),
+            "retained_count": len(selected),
+            "human_review_queue_count": len(review_selection),
+            "retained": [{**reviews[ix].to_dict(), "excerpt": str(items[ix].get("evidence_text") or "")[:400]} for ix in selected],
+            "human_review_queue": [{**reviews[ix].to_dict(), "excerpt": str(items[ix].get("evidence_text") or "")[:400]} for ix in review_selection if reviews[ix].decision == "review"],
+            "rejected_or_historical": [r.to_dict() for r in reviews if r.decision in {"reject", "historical"}],
+            "needs_policy_review": True,
+        })
+    return {
+        "version": GUARD_VERSION,
+        "caution": "Heuristic triage ONLY. Retained passages are NOT gold-relevant labels and NOT proof of policy validity. Filtered items may include false negatives.",
+        "completed_unique_questions": len(successes),
+        "failure_records_ignored": failure_count,
+        "raw_passages": total_before,
+        "retained_candidate_passages": total_after,
+        "human_review_queue_passages": sum(c["plausible_with_human_review"]-c["kept_passages"] for c in by_city.values()),
+        "cities": {k: dict(v) for k, v in sorted(by_city.items())},
+        "cases": cases,
+    }
+
+
+def live(argv: list[str]) -> None:
+    if not argv or argv[0].startswith("-"):
+        raise SystemExit('Usage: evidence_guard.py live "Original question" --db ... --manifest ...')
+    original_question = argv[0]
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root))
+    from crawler.core.question_intent import extract_question_intent
+    import crawler.scripts.query as canonical_cli
+    inferred = extract_question_intent(original_question).municipality_id
+    original_class = canonical_cli.CanonicalRetriever
+
+    class GuardedRetriever(original_class):
+        def retrieve(self, request):
+            result = super().retrieve(request)
+            city = inferred or (request.municipality_ids[0] if len(request.municipality_ids) == 1 else None)
+            return guarded_retrieval_result(result, original_question, city)
+
+    canonical_cli.CanonicalRetriever = GuardedRetriever  # in-memory only, original source untouched
+    canonical_cli.main(argv)
+
+
+def selftest() -> None:
+    q = "On 15 October 2026, did Regensburg have a city-funded balcony photovoltaic subsidy?"
+    city = "09362000"
+    def make(text, url="https://www.regensburg.de/test", docid="a"):
+        return {"evidence_id": docid + text[:4], "evidence_text": text,
+                "document": {"municipality_ids": [city], "source_url": url}}
+    samples = [
+        make("A foundation offers scientific scholarships and research grants", docid="foundation"),
+        make("Die Stadt Regensburg unterstützt Sie mit einem Zuschuss, wenn Sie auf Ihrem Dach Photovoltaikmodule installieren.", docid="roof"),
+        make("Die Stadt Regensburg fördert Balkonkraftwerke mit einem Zuschuss von 150 Euro.", docid="balcony"),
+        make("Die Stadt Regensburg förderte Balkonkraftwerke mit 150 Euro bis Ende 2024.", docid="past"),
+        make("REWAG unterstützt Balkonkraftwerke finanziell.", url="https://www.rewag.de/solar", docid="utility"),
+    ]
+    selected, review = select(q, city, samples)
+    assert 2 in selected, (selected, review)
+    assert 0 not in selected and 1 not in selected and 3 not in selected
+    assert review[3].decision == "historical", review[3]
+    assert review[4].decision == "review", review[4]
+    assert 4 not in selected
+    assert classify("Förderte Ingolstadt zum 15. Oktober 2026 Dach-Photovoltaik finanziell?")[0] == "rooftop_pv"
+    assert classify("On 15 October 2026, did Fürth offer district-heating areas?")[0] == "district_heating_area"
+    assert classify("Hatte Bayreuth Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?")[0] == "public_heat_protection"
+    assert classify(q)[2] == date(2026, 10, 15)
+    assert historic_expiry("Die Anschaffung wird bis zum Ende des Jahres 2024 bezuschusst", date(2026, 10, 15)) == "2024"
+    assert classify("On 15 October 2026, did Würzburg provide financial support for balcony photovoltaic installations?")[0] == "balcony_pv"
+    assert topic_strength("balcony_pv", "Dach-Photovoltaik Förderprogramm") == 0
+    assert topic_strength("rooftop_pv", "Dach-Photovoltaik Förderprogramm") == 2
+    assert authority("09362000", "https://www.regensburg.de/klima") == "city_official_host"
+    # Regression: a municipal EV subsidy that mentions rooftop PV as its
+    # charging electricity source is NOT a subsidy for the PV installation.
+    ev_guideline = (
+        "Die Stadt Regensburg ist für Förderanträge im Rahmen der Elektromobilität zuständig. "
+        "Der Kauf des Fahrzeugs erfolgt nach Förderzusage. "
+        "Eine Photovoltaikanlage, installiert auf dem Hausdach der antragstellenden "
+        "Person, wird als Energiequelle anerkannt. "
+        "Eine nach dieser Richtlinie geförderte Maßnahme darf nicht doppelt gefördert werden."
+    )
+    roof_q = "Gab es in Regensburg am 15. Oktober 2026 einen städtischen Zuschuss für Photovoltaikanlagen auf privaten Hausdächern?"
+    assert assess(roof_q, city, make(ev_guideline), 0).decision == "review"
+    roof_grant = "Die Stadt Regensburg unterstützt Sie mit einem Zuschuss, wenn Sie auf Ihrem Dach Photovoltaikmodule installieren."
+    assert financial_support_tied_to_measure("rooftop_pv", roof_grant)
+    assert assess(roof_q, city, make(roof_grant), 0).decision == "candidate"
+    adjacent_grant = (
+        "Die Stadt Würzburg fördert die erstmalige Einrichtung einer gemeinschaftlichen "
+        "Gebäudeversorgung mit Solarstrom auf Mehrfamilienhäusern. "
+        "Dabei wird eine PV-Anlage auf dem Dach installiert und der Strom verteilt."
+    )
+    assert financial_support_tied_to_measure("rooftop_pv", adjacent_grant)
+    assert assess(roof_q, city, make(adjacent_grant), 0).decision == "candidate"
+
+
+    from dataclasses import dataclass as _dc
+    @_dc(frozen=True)
+    class MockItem:
+        rank: int
+        evidence_id: str
+        evidence_text: str
+        document: Any
+        def to_dict(self):
+            return {"rank": self.rank, "evidence_id": self.evidence_id, "evidence_text": self.evidence_text, "document": self.document}
+    @_dc(frozen=True)
+    class MockResult:
+        items: tuple
+        warnings: tuple = ()
+    fake = MockResult(items=(
+        MockItem(1,"x","Research foundation scholarships", {"municipality_ids": [city], "source_url": "https://www.regensburg.de/unrelated"}),
+        MockItem(2,"y","Die Stadt Regensburg fördert Balkonkraftwerke mit 150 Euro Zuschuss.", {"municipality_ids": [city], "source_url": "https://www.regensburg.de/solar"}),
+    ))
+    guarded = guarded_retrieval_result(fake, q, city)
+    assert len(guarded.items) == 1 and guarded.items[0].rank == 1 and guarded.items[0].evidence_id == "y"
+    assert fake.items[0].rank == 1 and len(fake.items) == 2  # immutable original
+    assert len(guarded_retrieval_result(fake, "What is graph retrieval?", city).items) == 2
+    print("PASS evidence guard v1.1 selftest: topic, support, city, relation, historical, utility, and source checks")
+
+
+def main(argv: list[str] | None = None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "live":
+        return live(argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("selftest")
+    audit = sub.add_parser("audit")
+    audit.add_argument("results", nargs="+", help="Existing development raw_results.jsonl files")
+    audit.add_argument("--out", help="Optional NEW audit JSON path (never overwrites raw results)")
+    args = parser.parse_args(argv)
+    if args.action == "selftest":
+        selftest()
+    else:
+        report = audit_records(args.results)
+        print(f"GUARD: {report['version']}")
+        print(f"COMPLETED UNIQUE QUESTIONS: {report['completed_unique_questions']}")
+        print(f"PREVIOUS FAILURE RECORDS: {report['failure_records_ignored']}")
+        print(f"RETRIEVED PASSAGES: {report['raw_passages']}")
+        print(f"STRICT MATCH CANDIDATES: {report['retained_candidate_passages']}")
+        print(f"ADDITIONAL WEAK/SECONDARY CANDIDATES FOR HUMAN REVIEW: {report['human_review_queue_passages']}")
+        for city, values in report["cities"].items():
+            print(f"CITY {city}: questions={values['questions']} retained={values['kept_passages']}/{values['raw_passages']} questions_with_candidates={values['questions_with_candidates']}")
+        print("CAUTION: Candidate counts are not measured precision/recall or as-of policy accuracy.")
+        if args.out:
+            target = Path(args.out)
+            if target.exists():
+                raise SystemExit(f"Refuse to overwrite existing audit: {target}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print("AUDIT WRITTEN:", target)
+
+
+if __name__ == "__main__":
+    main()

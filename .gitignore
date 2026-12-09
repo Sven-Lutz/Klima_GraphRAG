@@ -44,3 +44,12 @@ generated/answer-runs/
 generated/ui/
 .pytest_cache/
 .ruff_cache/
+
+# --- local additions (Sriveni) ---
+.venv312/
+evaluation/klima_finish_backups/
+*.sqlite
+!crawler/data/db/municipalities.sqlite
+*.zip
+.env
+.env.*

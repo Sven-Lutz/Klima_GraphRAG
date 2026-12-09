@@ -1,0 +1,314 @@
+
+=== Ingolstadt [09161000] ===
+
+RANK 1 | SCORE 0.5977
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/Beteiligungen-Stiftungen-Zweckverb%C3%A4nde/Beteiligungen-und-ihre-Aufgaben
+TEXT: Stadtwerke Ingolstadt Energie GmbH (Strom-, Gas-, WΣrmelieferung, Energiedienstleistungen)
+
+RANK 2 | SCORE 0.5977
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/%C3%84mter-Referate
+TEXT: Stadtwerke Ingolstadt Energie GmbH (Strom-, Gas-, WΣrmelieferung, Energiedienstleistungen)
+
+RANK 3 | SCORE 0.5869
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/%C3%84mter-Referate
+TEXT: Stadtwerke Ingolstadt Netze GmbH (Betrieb eigener Strom-, Gas-, WΣrmeversorgungsanlagen)
+
+RANK 4 | SCORE 0.5869
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/Beteiligungen-Stiftungen-Zweckverb%C3%A4nde/Beteiligungen-und-ihre-Aufgaben
+TEXT: Stadtwerke Ingolstadt Netze GmbH (Betrieb eigener Strom-, Gas-, WΣrmeversorgungsanlagen)
+
+RANK 5 | SCORE 0.5318
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/%C3%84mter-Referate
+TEXT: Stadtwerke Ingolstadt Freizeitanlagen GmbH (BΣder, Eisstadien, Multifunktionshalle)
+
+RANK 6 | SCORE 0.5318
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/Beteiligungen-Stiftungen-Zweckverb%C3%A4nde/Beteiligungen-und-ihre-Aufgaben
+TEXT: Stadtwerke Ingolstadt Freizeitanlagen GmbH (BΣder, Eisstadien, Multifunktionshalle)
+
+RANK 7 | SCORE 0.497
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/Beteiligungen-Stiftungen-Zweckverb%C3%A4nde/Beteiligungsmanagement
+TEXT: Die Stadt Ingolstadt hat die Erfⁿllung zahlreicher kommunaler Aufgaben auf Gesellschaften des privaten Rechts sowie Anstalten des ÷ffentlichen Rechts und ZweckverbΣnde ⁿbertragen. Ein Blick auf das Leistungsspektrum zeigt die unmittelbare Bedeutung der 56 Unternehmen und Beteiligungen fⁿr die Bev÷lkerung und die Privatwirtschaft Ingolstadts. So erstreckt sich das Aufgabengebiet insbesondere auf die Energie- und Trinkwasserversorgung, die Abfall- und Abwasserentsorgung, Krankenhaus- und Pflegeleistungen, die Wohnraumbereitstellung, Wirtschafts- und BeschΣftigungsf÷rderung sowie den ÷ffentlichen
+
+RANK 8 | SCORE 0.4845
+URL: https://www.ingolstadt.de/Rathaus/Verwaltung-Beteiligung/Beteiligungen-Stiftungen-Zweckverb%C3%A4nde/Stiftungen/Stiftungstag/Kolping-Stiftung-Ingolstadt
+TEXT: Kolpinghaus Verein grⁿndet äKolping-Stiftung Ingolstadtô Damit dieses wichtige Fundament auch morgen trΣgt, grⁿndet der "Kolpinghaus Ingolstadt e.V." im Frⁿhjahr 2019 eine nachhaltige Basis: die "Kolping-Stiftung Ingolstadt". Errichtet aus dem Vereinsverm÷gen, bietet die Stiftung F÷rderern und Partnern eine Plattform fⁿr dauerhaftes und sichtbares Engagement.
+
+
+=== München [09162000] ===
+
+RANK 1 | SCORE 0.7798
+URL: https://www.swm.de/unternehmen/magazin/ratgeber/steckerfertige-pv-anlage
+TEXT: Alle Infos zur F├╢rderm├╢glichkeit ├╝ber die Landeshauptstadt M├╝nchen und zum Ablauf finden Sie hier: F├╢rderung von Stecker-Solar-Ger├ñten (Balkonkraftwerken) (FKG)
+
+RANK 2 | SCORE 0.7757
+URL: https://www.swm.de/unternehmen/pacht-pv-freiflaechen
+TEXT: Bayern hat ein gro├ƒes ungenutztes Windkraft-Potenzial. Besitzen Sie ein geeignetes Grundst├╝ck? Dann sichern Sie sich mit einer Partnerschaft mit den Stadtwerken M├╝nchen regelm├ñ├ƒige Ertr├ñge.
+
+RANK 3 | SCORE 0.7634
+URL: https://www.swm.de/photovoltaik/m-solar-plus/kunden-werben-kunden
+TEXT: Sie haben bereits eine Photovoltaik-Anlage von den Stadtwerken M├╝nchen und sind zufrieden?
+
+RANK 4 | SCORE 0.7578
+URL: https://www.swm.de/unternehmen/magazin/ratgeber/steckerfertige-pv-anlage
+TEXT: In M├╝nchen werden der Kauf und die anschlie├ƒende Installation von steckbaren Photovoltaik-Stromerzeugungsger├ñten bis zu einer Leistung von 800 Watt-Peak (Wp) je Wohneinheit gef├╢rdert. Privatpersonen, die im Stadtgebiet M├╝nchen Ihren Haupt- oder Nebenwohnsitz haben, k├╢nnen einen F├╢rderantrag stellen ΓÇô m├╝ssen ihren Wohnsitz aber in der Wohneinheit haben, in der das Ger├ñt installiert und an das Hausnetz angeschlossen wird.
+
+RANK 5 | SCORE 0.7546
+URL: https://www.swm.de/photovoltaik/sonnenbausteine
+TEXT: ├£ber ein zweckgebundenes Nachrangdarlehen sorgen Sie mit anderen daf├╝r, dass freie Dachfl├ñchen in M├╝nchen f├╝r die Produktion von Solarstrom genutzt werden.
+
+RANK 6 | SCORE 0.7375
+URL: https://www.swm.de/unternehmen/magazin/ratgeber/steckerfertige-pv-anlage
+TEXT: Gibt es F├╢rderm├╢glichkeiten f├╝r Balkonkraftwerke? Aktuell gibt es f├╝r Balkonkraftwerke keine bundesweite F├╢rderung. Denn die Anschaffungskosten halten sich im Vergleich zu gr├╢├ƒeren Photovoltaik-Anlagen in Grenzen. Einige St├ñdte und Kommunen rufen allerdings eigene F├╢rderprogramme ins Leben. Informieren Sie sich also vor der Anschaffung eines Balkonkraftwerks dar├╝ber, ob es an Ihrem Standort eine F├╢rderung gibt. In M├╝nchen werden der Kauf und die anschlie├ƒende Installation von steckbaren Photovoltaik-Stromerzeugungsger├ñten bis zu einer Leistung von 800 Watt-Peak (Wp) je Wohneinhei
+
+RANK 7 | SCORE 0.7341
+URL: https://www.swm.de/unternehmen/presse/pressemitteilungen/2026/05-2026/solarpark-auhofen
+TEXT: Die Stadtwerke M├╝nchen bauen die erneuerbaren Energien zur Strom- und W├ñrmeversorgung seit Jahren konsequent aus: Das ist praktizierter Klima- und Umweltschutz. Zudem ist es das beste Mittel, um die Energieabh├ñngigkeit Deutschlands vom Ausland zu reduzieren und daf├╝r zu sorgen, dass Energie bezahlbar ist. Schwerpunkt ihres Erneuerbaren-Engagements ist M├╝nchen und die Region. Damit bleibt auch die Wertsch├╢pfung hier. Beim Ausbau arbeiten die SWM eng mit den Kommunen vor Ort zusammen.
+
+RANK 8 | SCORE 0.7321
+URL: https://www.swm.de/strom/oekostrom
+TEXT: Sie wohnen au├ƒerhalb des Gro├ƒraums M├╝nchen? Dann w├ñhlen Sie unseren Aktiv-Tarif. Dieser ist bundesweit verf├╝gbar. Ihr Strom wird mengengleich zu 100 Prozent in Deutschland in Erneuerbare-Energien-Anlagen erzeugt, die der Stadtwerke M├╝nchen GmbH geh├╢ren oder an denen sie beteiligt ist ΓÇô dies belegen wir mit Herkunftsnachweisen. Zudem unterst├╝tzen Sie mit einem F├╢rderbetrag von 1 Cent pro Kilowattstunde aktiv den Bau neuer Erneuerbarer-Energien-Anlagen.
+
+
+=== Regensburg [09362000] ===
+
+RANK 1 | SCORE 0.802
+URL: https://www.regensburg.de/greendeal/mitmachen/staedtische-foerderungen-zum-klimaschutz
+TEXT: Die Stadt Regensburg unterstⁿtzt Sie mit einem Zuschuss, wenn Sie auf Ihrem Dach und / oder an Ihrer Fassade Photovoltaikmodule installieren.
+
+RANK 2 | SCORE 0.7065
+URL: https://www.regensburg.de/fm/121/veroeffentlichung-nichtoeffentlicher-beschluesse-31122024.pdf
+TEXT: iet des kⁿnftigen Bebauungsplanes 291 û Solarpark Regensburg  und Wohnungsfragen Nord û wird mit der Fa. Voltgrⁿn Energie GmbH, Regensburg, eine  Planungsvereinbarung abgeschlossen. 08.02.2024 Sportausschuss Der Sportverein e. V. Burgweinting erhΣlt fⁿr die Neuanschaffung einer  WasserenthΣrtungsanlage einen Zuschuss aus Sportf÷rdermitteln. 08.02.2024 Sportausschuss Der TC Schwarz-Wei▀ Schwabelweis e. V. erhΣlt einen Zuschuss zu den  Mietkosten.
+
+RANK 3 | SCORE 0.685
+URL: https://www.regensburg.de/fm/RBG_INTER1S_VM.a.253.de/r_upload/bericht-klimaresilienz-regensburg-2021.pdf
+TEXT: heizbarer Materialien sowie eines geringen Ver- siegelungsgrades, kann ein weiterer Beitrag geleistet werden.      Weitere Informationen  zum Freiraumentwicklungskonzept der Stadt  Regensburg finden Sie unter:  https://www.regensburg.de/rathaus/ae-  mteruebersicht/planungs-u-baureferat/  stadtplanungsamt/projekte-und-konzepte/  freiraumentwicklungskonzept
+
+RANK 4 | SCORE 0.6819
+URL: https://www.regensburg.de/leben/agenda-2030/ziel-13-massnahmen-zum-klimaschutz
+TEXT: Rund ein Drittel des Endenergieverbrauchs in Regensburg entfΣllt auf Privathaushalte. Daher unterstⁿtzt die Stadt Regensburg die Bⁿrgerinnen und Bⁿrger bei der energetischen GebΣudesanierung. F÷rderfΣhig ist unter anderem der Einsatz von ÷kologischer WΣrmedΣmmung mit nachwachsenden Rohstoffen sowie der Einbau von Holz-Alu-Fenstern, Holzfenstern und -au▀entⁿren. Im Fokus der F÷rderung äGebΣudehⁿlleô des F÷rderprogramms äRegensburg effizientô steht das Absenken der Betriebsenergie und der sogenannten äGrauen Energieô, also der Energie, die fⁿr die Herstellung der Baustoffe, fⁿr den Bauprozess, d
+
+RANK 5 | SCORE 0.6759
+URL: https://www.das-stadtwerk-regensburg.de/presse/detail/grossprojekt-sportparkost-kfw-foerderung-in-hoehe-von-46-millionen-euro
+TEXT: Die Stadt Regensburg und das Stadtwerk.Regensburg erhalten fⁿr den Bau des SportparkOst einen Zuschuss aus dem Programm fⁿr energieeffizientes Bauen von der Kreditanstalt fⁿr Wiederaufbau (KfW).
+
+RANK 6 | SCORE 0.6746
+URL: https://www.regensburg.de/fm/121/regensburg-plan-2040.pdf
+TEXT:  zur Energieagentur Regensburg hat sich die Landesagentur fⁿr Energie und Klimaschutz in der Stadt angesiedelt. Darⁿber hinaus sind in Regensburg bereits eine Reihe von Unternehmen ansΣssig, die sich intensiv mit dem Umbau unseres Energiesystems beschΣftigen. Mit der energetischen Sanierung des Wohnungsbestandes     Margaretenau     41
+
+RANK 7 | SCORE 0.6722
+URL: https://www.regensburg.de/greendeal/mitmachen/staedtische-foerderungen-zum-klimaschutz
+TEXT: Die Stadt Regensburg unterstⁿtzt Sie mit einem Zuschuss, wenn Sie Ihr GebΣude mit nachhaltigen Rohstoffen dΣmmen.
+
+RANK 8 | SCORE 0.6696
+URL: https://www.rewag.de/information-zur-empco-richtlinie
+TEXT: Unterstⁿtzung konkreter Projekte in Regensburg und der Region, beispielsweise Photovoltaik-, Ladeinfrastruktur- und NahwΣrmeprojekte
+
+
+=== Bayreuth [09462000] ===
+
+RANK 1 | SCORE 0.7239
+URL: https://www.stadtwerke-bayreuth.de/unternehmen/nachhaltigkeit/page/3
+TEXT: Fⁿr rund 200.000 Euro statten die Stadtwerke Bayreuth das Kreuzsteinbad mit einer gro▀en Photovoltaik-Anlage aus û derzeit laufen die Arbeiten. Dieseà
+
+RANK 2 | SCORE 0.7208
+URL: https://www.stadtwerke-bayreuth.de/meldung/stadtwerke-und-uni-eroeffnen-ladesaeule
+TEXT: Mit dem heutigen Tag ist Bayreuth um eine Stromtankstelle fⁿr Elektroautos reicher: Stefan Leible, PrΣsident der UniversitΣt Bayreuth, und Jⁿrgen Bayer, GeschΣftsfⁿhrer der Stadtwerke Bayreuth, gaben die neu installierte LadesΣule mit zwei StellplΣtzen auf dem Campus der UniversitΣt frei. äBesonders wichtig ist uns, dass der Strom fⁿr die LadesΣule 100 Prozent é÷koæ ist. So ist man mit dem Wagen wirklich klimaneutral unterwegsô, sind sich beide Herren einig.
+
+RANK 3 | SCORE 0.7167
+URL: https://www.stadtwerke-bayreuth.de/meldung/energiewende-made-in-bayreuth
+TEXT: Bevor die Stadtwerke Bayreuth ihren Plan in die Tat umsetzen k÷nnen, mⁿssen sie zwei bestehende Kⁿhltⁿrme abrei▀en und ein neues GebΣude bauen. äDie technische Konzeption der Anlage, bei der uns das Institut fⁿr Energietechnik ma▀geblich unterstⁿtzt hat, stehtô, sagt Andreas Waibel. äAktuell bemⁿhen wir uns um die n÷tigen Genehmigungen der Beh÷rden und wir kⁿmmern uns um die Ausschreibungen.ô Schon im kommenden Jahr sollen die ersten Bagger rollen. LΣuft alles wie gewⁿnscht, ist die Anlage spΣtestens im Jahr 2020 einsatzbereit.
+
+RANK 4 | SCORE 0.7115
+URL: https://www.stadtwerke-bayreuth.de/meldung/sonnenstrom-gratis-beratung-fuer-kunden
+TEXT: Kunden, die von den Stadtwerken Bayreuth beraten werden, k÷nnen ⁿber ihren Installateur auch einen Wartungsvertrag und eine Versicherung fⁿr ihre Photovoltaikanalage abschlie▀en. Auch wenn die Photovoltaikanlage bereits installiert ist, stehen die Stadtwerke Bayreuth beratend zur Seite: äSollte dann noch die ein oder andere Frage auftauchen, helfen wir natⁿrlich gerne weiter û wir lassen niemanden im Regen stehenô, sagt Schuhmann.
+
+RANK 5 | SCORE 0.7058
+URL: http://www.stadtwerke-bayreuth.de/photovoltaik
+TEXT: Sie haben eine Solaranlage von den Stadtwerken Bayreuth auf ihrem Dach? Dann sind wir natⁿrlich auch wΣhrend des Betriebs fⁿr Sie da.
+
+RANK 6 | SCORE 0.7058
+URL: https://www.stadtwerke-bayreuth.de/energie-wasser/photovoltaik/solaranlage
+TEXT: Sie haben eine Solaranlage von den Stadtwerken Bayreuth auf ihrem Dach? Dann sind wir natⁿrlich auch wΣhrend des Betriebs fⁿr Sie da.
+
+RANK 7 | SCORE 0.7058
+URL: https://www.stadtwerke-bayreuth.de/service/faqs
+TEXT: Sie haben eine Solaranlage von den Stadtwerken Bayreuth auf ihrem Dach? Dann sind wir natⁿrlich auch wΣhrend des Betriebs fⁿr Sie da.
+
+RANK 8 | SCORE 0.7058
+URL: http://www.stadtwerke-bayreuth.de/solar
+TEXT: Sie haben eine Solaranlage von den Stadtwerken Bayreuth auf ihrem Dach? Dann sind wir natⁿrlich auch wΣhrend des Betriebs fⁿr Sie da.
+
+
+=== Erlangen [09562000] ===
+
+RANK 1 | SCORE 0.7681
+URL: https://www.energiewende-erlangen.de/wp-content/uploads/2024/02/20240918_Klimaschutz_mit_kleinen_Geldbeutel.pdf
+TEXT: Kleiner Geldbeutel û gro▀e Wirkung:  Balkonkraftwerke und die  Energiewende      PUBLIC
+
+RANK 2 | SCORE 0.7292
+URL: https://www.energiewende-erlangen.de/events/informationsveranstaltung-balkonkraftwerke-2
+TEXT: Wie viel Strom kann ich erzeugen und was spare ich damit? An welcher Stelle soll ich das Modul anbringen? Muss der StromzΣhler getauscht werden und ist die Technik sicher? Was muss speziell in Mietwohnungen oder in Wohneigentumsanlagen beachtet werden? Und welche Vereinfachungen bei der Anmeldung und den rechtlichen Vorgaben werden ab dem 1.1.2024 in Kraft treten? Diese und weitere konkrete Umsetzungsfragen wird Ihnen Nico R÷ttcher und weitere Mitglieder von Stecker-Sol╞R bei dieser Veranstaltung beantworten. Stecker-Sol╞R ist eine Arbeitsgruppe unseres Energiewende ER(H)langen e.V., die sich 
+
+RANK 3 | SCORE 0.7292
+URL: https://www.energiewende-erlangen.de/events/informationsveranstaltung-balkonkraftwerke
+TEXT: Wie viel Strom kann ich erzeugen und was spare ich damit? An welcher Stelle soll ich das Modul anbringen? Muss der StromzΣhler getauscht werden und ist die Technik sicher? Was muss speziell in Mietwohnungen oder in Wohneigentumsanlagen beachtet werden? Und welche Vereinfachungen bei der Anmeldung und den rechtlichen Vorgaben werden ab dem 1.1.2024 in Kraft treten? Diese und weitere konkrete Umsetzungsfragen wird Ihnen Nico R÷ttcher und weitere Mitglieder von Stecker-Sol╞R bei dieser Veranstaltung beantworten. Stecker-Sol╞R ist eine Arbeitsgruppe unseres Energiewende ER(H)langen e.V., die sich 
+
+RANK 4 | SCORE 0.7022
+URL: https://www.energiewende-erlangen.de/events/online-vortrag-balkonsolaranlagen-was-bringen-sie-was-ist-zu-beachten-5
+TEXT: Energiewende fⁿr alle: Die Nutzung von eigenerzeugtem Solarstrom durch ein oder zwei Solarmodule an Balkon, Fassade oder Dach ist weiterhin sehr attraktiv. Mit SteckersolargerΣten k÷nnen nicht nur Eigentⁿmer, sondern auch Mieter mit einfachen Mitteln einen Teil ihres Stromverbrauches selbst erzeugen und damit die Stromkosten reduzieren.
+
+RANK 5 | SCORE 0.7022
+URL: https://www.energiewende-erlangen.de/events/online-vortrag-steckersolargeraete-strom-vom-balkon-einfach-selber-machen
+TEXT: Energiewende fⁿr alle: Die Nutzung von eigenerzeugtem Solarstrom durch ein oder zwei Solarmodule an Balkon, Fassade oder Dach ist weiterhin sehr attraktiv. Mit SteckersolargerΣten k÷nnen nicht nur Eigentⁿmer, sondern auch Mieter mit einfachen Mitteln einen Teil ihres Stromverbrauches selbst erzeugen und damit die Stromkosten reduzieren.
+
+RANK 6 | SCORE 0.7006
+URL: https://www.energiewende-erlangen.de/events/kleiner-geldbeutel-grosse-wirkung-balkonkraftwerke-und-die-energiewende
+TEXT: In unserem Vortrag zeigen wir, dass Balkonkraftwerke auch mit kleinem Budget umsetzbar sind und dabei einen wichtigen Beitrag zur Energiewende leisten. Erfahren Sie, wie nachhaltige Energieerzeugung fⁿr jeden erschwinglich und umsetzbar wird.
+
+RANK 7 | SCORE 0.7006
+URL: https://www.energiewende-erlangen.de/events/kleiner-geldbeutel-grosse-wirkung-balkonkraftwerke-und-die-energiewende-2
+TEXT: In unserem Vortrag zeigen wir, dass Balkonkraftwerke auch mit kleinem Budget umsetzbar sind und dabei einen wichtigen Beitrag zur Energiewende leisten. Erfahren Sie, wie nachhaltige Energieerzeugung fⁿr jeden erschwinglich und umsetzbar wird.
+
+RANK 8 | SCORE 0.7
+URL: https://www.energiewende-erlangen.de/events/informationsveranstaltung-balkonkraftwerke
+TEXT: Mit einem Balkonkraftwerk û im Handel auch als Mini-PV, Plug-in PV oder Stecker-SolargerΣt bezeichnet û lΣsst sich auf einfache Weise Solarstrom produzieren. Mieter und Wohnungsbesitzer k÷nnen sich mit den GerΣten ein Stⁿck weit unabhΣngig von hohen Energiepreisen machen und den selbst produzierten Strom direkt im Haushalt verbrauchen û auch ohne gr÷▀ere Investitionen. Denn im Vergleich zu gr÷▀eren Photovoltaikanlagen auf HausdΣchern sind Balkonkraftwerke relativ preiswert. Jeder û ob Eigentⁿmer oder Mieter û kann mit einfachen Mitteln einen Teil seines Stroms umweltfreundlich selbst erzeugen 
+
+
+=== Fürth [09563000] ===
+
+RANK 1 | SCORE 0.6674
+URL: https://www.infra-fuerth.de/balkonkraftwerk
+TEXT: Nur fⁿr infra-Kundschaft: Unser Balkonkraftwerk-Partner TeVi Expert, in der Kilianstra▀e 90 in Nⁿrnberg, berΣt Sie bei der Auswahl des passenden Balkonkraftwerks oder Speichers.
+
+RANK 2 | SCORE 0.6674
+URL: https://www.infra-fuerth.de/privatkunden/produkte/solar/balkonkraftwerk
+TEXT: Nur fⁿr infra-Kundschaft: Unser Balkonkraftwerk-Partner TeVi Expert, in der Kilianstra▀e 90 in Nⁿrnberg, berΣt Sie bei der Auswahl des passenden Balkonkraftwerks oder Speichers.
+
+RANK 3 | SCORE 0.6305
+URL: https://www.infra-fuerth.de/privatkunden/produkte/solar/balkonkraftwerk
+TEXT: Fⁿr den Anschluss eines Balkonkraftwerks (Stecker-Solaranlage, Balkon-PV, Balkonkraftwerk) empfehlen wir Ihnen, zuerst die Elektroinstallation durch einen Fachbetrieb prⁿfen und ggf. an die geltenden technischen Regeln anpassen zu lassen. Geeignete Fachbetriebe aus dem Stadtgebiet Fⁿrth finden Sie in unserem Handwerkerverzeichnis .
+
+RANK 4 | SCORE 0.6305
+URL: https://www.infra-fuerth.de/balkonkraftwerk
+TEXT: Fⁿr den Anschluss eines Balkonkraftwerks (Stecker-Solaranlage, Balkon-PV, Balkonkraftwerk) empfehlen wir Ihnen, zuerst die Elektroinstallation durch einen Fachbetrieb prⁿfen und ggf. an die geltenden technischen Regeln anpassen zu lassen. Geeignete Fachbetriebe aus dem Stadtgebiet Fⁿrth finden Sie in unserem Handwerkerverzeichnis .
+
+RANK 5 | SCORE 0.6029
+URL: https://www.infra-fuerth.de/balkonkraftwerk
+TEXT: Ob Mieter oder Eigentⁿmer, mit einem Balkonkraftwerk erzeugen Sie Energie aus Sonnenkraft und werden so Teil der Energiewende!
+
+RANK 6 | SCORE 0.6029
+URL: https://www.infra-fuerth.de/privatkunden/produkte/solar/balkonkraftwerk
+TEXT: Ob Mieter oder Eigentⁿmer, mit einem Balkonkraftwerk erzeugen Sie Energie aus Sonnenkraft und werden so Teil der Energiewende!
+
+RANK 7 | SCORE 0.5808
+URL: https://www.fuerth.de/bauen-mobilitaet/aktuelle-bauprojekte/technische-infrastruktur/neue-feuerwache
+TEXT: Tageslichtlenkende Aluminiumraffstores gewΣhrleisten ausreichenden Sonnenschutz. Fⁿr die beiden Projekte neue Feuerwache und Julius-Hirsch-Sporthalle wurde eigens durch die Stadt Fⁿrth eine NahwΣrmezentrale errichtet, die die beiden GebΣude mit Heizenergie und Warmwasser versorgt. Die zentrale Energiegewinnung erfolgt ⁿber eine Holzhackschnitzlanlage. Die Hackschnitzel werden aus dem Fⁿrther Umland angeliefert. Fⁿr eine Abdeckung bei geringer Last und zur Absicherung einer dauerhaften Versorgung der Feuerwache wurde noch ein konventionelles Blockheizkraftwerk mit installiert.
+
+RANK 8 | SCORE 0.5663
+URL: https://www.fuerth.de/fileadmin/redaktion/03-Umwelt/02-Dokumente-Allgemein/Infoveranstaltung-kommunaler-Waermeplan.pdf
+TEXT: Energieberatungsangebote der Stadt Fⁿrth Lukas Maurer Fachberater Erneuerbare Energien, Stadt Fⁿrth
+
+
+=== Nürnberg [09564000] ===
+
+RANK 1 | SCORE 0.6714
+URL: https://www.nuernberg.de/internet/klima/erneuerbare_energien.html
+TEXT: Du willst in Solartechnik investieren und suchst geeignete Solarfachbetriebe in der N├ñhe? Um die Solarfirmen in N├╝rnberg und Umgebung besser sichtbar zu machen, werden diese nun auf der Seite der DGS Franken nach Postleitzahlen gelistet und mit Angaben zu den angebotenen Dienstleistungen und Technologien dargestellt. Projekt-Referenzen der Firmen sind weitgehend mit abrufbar. Es handelt sich bei dem Firmen-Portal um ein Kooperationsprojekt mit der Solarinitiative N├╝rnberg und dem Initiativkreis "Erneuerbare Energien" des Forums "Klimaschutz und Nachhaltige Entwicklung" der Metropolregion N├
+
+RANK 2 | SCORE 0.6713
+URL: https://www.nuernberg.de/imperia/md/stadtfinanzen/dokumente/beteiligungsbericht_2021.pdf
+TEXT: betriebes ist im Wesentlichen abh├ñngig von der H├╢he des Zuschusses der Stadt N├╝rnberg. Im Rahmen der Erstellung des Wirtschaftsplanes wird der finanzielle Mittelbedarf des S├ûR zur Erbringung der geforderten Dienstleistungen f├╝r die Stadt N├╝rnberg und deren B├╝rger in den kommenden Jahren ermittelt. Die Leistungen gegen├╝ber der Stadt N├╝rnberg werden im Wesentli- chen von dieser durch einen Zuschuss finanziert. Der Zuschuss wird verbindlich zugesagt. Im Jahr 2020 belief sich der Zuschuss auf 68,2 % (Vj. 66,5 %) der Umsatzerl├╢se. Die H├╢he des Zuschusses ist einer- seits abh├ñngig 
+
+RANK 3 | SCORE 0.6653
+URL: https://www.nuernberg.de/imperia/md/wohnen/dokumente/2019_wmb_webversion.pdf
+TEXT: .2013).  ΓÇÆ Im Rahmen von st├ñdtebaulichen Entwicklungsbereichen und in Sanierungsgebieten ver-  zichtet die Stadt N├╝rnberg auf ein gegebenenfalls vorhandenes Vorkaufsrecht, wenn der  Investor in einer Abwendungsvereinbarung zusichert, gef├╢rderten Wohnungsbau zu re-  alisieren (z.B. ehemaliges Quelle-Versandzentrum). Zus├ñtzlich zum Neubau gef├╢rderter Wohnungen wird in N├╝rnberg seit einiger Zeit auch mit dem Instrument der mittelbaren Belegung gearbeitet. Dabei erh├ñlt der Bauherr eine F├╢rderung f├╝r
+
+RANK 4 | SCORE 0.6633
+URL: https://www.nuernberg.de/internet/klima/gebaeude.html
+TEXT: Eine Kartierung bestehender Gr├╝nd├ñcher im Jahr 2023 ergab das derzeit ca. 2% der D├ñcher in N├╝rnberg bereits begr├╝nt sind. Von den restlichen 98% der D├ñcher in N├╝rnberg werden fast die H├ñlfte aufgrund ihrer Dachneigung als potentiell begr├╝nbar eingestuft. Ob auch ihr Geb├ñudedach grunds├ñtzlich f├╝r eine Begr├╝nung geeignet ist, wird im Solar- und Gr├╝ndachportal der Stadt N├╝rnberg aufgezeigt. Zudem liefert es Hinweise, ob das Dach zur Solarstromerzeugung mittels einer Photovoltaikanlage geeignet ist.
+
+RANK 5 | SCORE 0.6551
+URL: https://www.nuernberg.de/imperia/md/klima/dokumente/zukunft_zuhause_web.pdf
+TEXT: REPORTAGE:  SANIERUNG IM BESTAND  11     ZWEI BAUSTELLEN, EINE ANSAGE. In der Reinerzer Stra├ƒe in Langwasser saniert die wbg N├╝rnberg ein Wohnhaus im laufenden Betrieb, mit vorgefertigten Fassaden aus dem Werk. Am Nordost- bahnhof geht sie es ganz anders an. Zwei Projekte zeigen, wie Klimaschutz im gro├ƒen Bestand machbar und bezahlbar bleiben k├╢nnte.
+
+RANK 6 | SCORE 0.6523
+URL: https://www.nuernberg.de/imperia/md/umweltreferat/dokumente/4_nachhaltigkeitsbericht.pdf
+TEXT: . Standort N├╝rnberg-Sandreuth zur├╝ckzuf├╝hren ist, das  Neben einer kontinuierlichen Zunahme ΓÇô vor allem einerseits Strom erzeugt und zus├ñtzlich in das Fern-  im Bereich Photovoltaik ΓÇô war 2012 ein besonderer w├ñrmenetz W├ñrme liefert.     Photovoltaikanlagen im Stadtgebiet N├╝rnberg  Am Stichtag 31.12.2016 gab es in N├╝rnberg ca. Einsparung von ca. 19.000 Tonnen CO2. Bezogen auf  2.500 PV-Anlagen mit einer installierten Gesamtleis- das Stadtgebiet lieferten die PV-Anlagen 2016 ca.  tung von ca. 44.600 Kilowattpeak (kWp). Etwa 10 % 1,5 % des Gesamtverbrauchs N├╝rnbergs und vers
+
+RANK 7 | SCORE 0.6513
+URL: https://magazin.n-ergie.de/artikel/solarkataster
+TEXT: Die Stadt N├╝rnberg und die N-ERGIE m├╢chten auch auf den D├ñchern st├ñdtischer Geb├ñude verst├ñrkt Sonnenenergie gewinnen. N├╝rnbergs Oberb├╝rgermeister Marcus K├╢nig (rechts) und N-ERGIE Vorstand Maik Render pr├ñsentierten das gemeinsame Photovoltaik-Ausbauprogramm 2023. Dieses Jahr werden weitere Projekte umgesetzt.
+
+RANK 8 | SCORE 0.6485
+URL: https://www.nuernberg.de/imperia/md/stadtfinanzen/dokumente/eckdaten_2015_final.pdf
+TEXT:  Hierzu sollen rund 1.000 bildet. Wohneinheiten neu errichtet werden, etwa h├ñlftig im Hinzu kommt die Gew├ñhrung von Fremdkapital zu Bereich des Mietwohnungsbaus und des Wohneigen- markt├╝blichen Bedingungen. Der Freistaat Bayern wird tums. hierzu ein langfristiges Gesellschafterdarlehen in H├╢he Die wbg N├╝rnberg GmbH rechnet aktuell damit, dass von 20 Mio. Γé¼ gew├ñhren. Die Stadt N├╝rnberg erweitert das geplante Jahresergebnis in 2014 (Jahres├╝ber- die Kreditlinie des bereits bestehenden Betriebsmittel- schuss i.H.v. 11,2 Mio. Γé¼) erreicht werden kann. kredites bei der Stadtkasse u
+
+
+=== Würzburg [09663000] ===
+
+RANK 1 | SCORE 0.7208
+URL: https://magazin.wvv.de/energie/balkonsolaranlagen-so-klappts-mit-der-eigenen-stromproduktion
+TEXT: Wir von der WVV Energie haben ihnen eine hochwertiges Balkonkraftwerkset zusammen gestellt. Dieses k÷nnen Sie fⁿr 499 Euro inkl. Lieferung frei Bordsteinkante in Wⁿrzburg und Umland bei uns erwerben und direkt ihren eigenen ╓kostrom erzeugen. Wir liefern Ihnen die Balkon PV-Anlage ohne gro▀e Umverpackung frei Bordsteinkante û so tun wir der Umwelt noch etwas Gutes.
+
+RANK 2 | SCORE 0.7138
+URL: https://magazin.wvv.de/energie/sonnenstrom-vom-hochbehaelter-galgenberg
+TEXT: Der PV-Anlage auf dem Galgenberg sollen schon bald weitere Projekte in Wⁿrzburg folgen. Denn die umfassende Machbarkeitsstudie von 2022 zeigt klar auf, welche Dach- und FreiflΣchen der TWV sich in der Stadt fⁿr Solarstromanlagen eignen. Dabei stehen zunΣchst konzerneigene Grundstⁿcke und GebΣude im Mittelpunkt. So entfallen etwa zusΣtzliche Kosten fⁿr Pachten. Armin Lewetz fasst zusammen: ä Eine klimaneutrale Trinkwasserversorgung ist entscheidend fⁿr die Klimaziele der Stadt. Deshalb forciert die TWV die Eigenerzeugung und nimmt hier eine Vorreiterrolle innerhalb des Konzerns ein. Gemeinsam m
+
+RANK 3 | SCORE 0.7113
+URL: https://www.wuerzburg.de/themen/umwelt-klima/foerderungen-und-beratungen/photovoltaik
+TEXT: Vom Mehrfamilienhaus ⁿber das Grⁿndach bis zur Fassade: Die Stadt Wⁿrzburg f÷rdert Photovoltaik dort, wo sie besonders wirksam ist ù an GebΣuden, die bisher keine oder kaum Solarenergie nutzen. Vier F÷rderbausteine, bis zu 5.000 Ç pro Anlage.
+
+RANK 4 | SCORE 0.711
+URL: https://www.wuerzburg.de/themen/umwelt-klima/foerderungen-und-beratungen/foerderprogrammebegruenungundklimaanpassung/begruenung/549186.Dachbegruenung--Foerderung-fuer-Ihr-gruenes-Dach-in-Wuerzburg.html
+TEXT: Ob extensiv, intensiv oder als Retentionsgrⁿndach ù die Stadt Wⁿrzburg f÷rdert die Begrⁿnung Ihres Daches mit bis zu 10.000 Ç. Fⁿr ein besseres Stadtklima und Ihren Beitrag zur Starkregenvorsorge.
+
+RANK 5 | SCORE 0.7074
+URL: https://www.wvv.de/energie-b2c/wvv-buergerbeteiligung
+TEXT: In welcher H÷he kann ich bei der Stadtwerke Wⁿrzburg AG ein Genussrecht zeichnen?
+
+RANK 6 | SCORE 0.7046
+URL: https://www.wuerzburg.de/themen/umwelt-klima/foerderungen-und-beratungen/gutzuwissen/549193.Foerderung-fuer-Mehrfamilienhaeuser--WEG--gemeinsam-mehr-erreichen.html
+TEXT: Die Stadt Wⁿrzburg f÷rdert deshalb gezielt Photovoltaik dort, wo sie bisher zu selten zum Einsatz kommt: an GebΣuden mit mehreren Parteien, an Fassaden und in Kombination mit Dachbegrⁿnung oder WΣrmepumpen. Vier F÷rderbausteine setzen Anreize fⁿr Anlagenkonzepte, die ⁿber die klassische Dach-PV hinausgehen.
+
+RANK 7 | SCORE 0.7017
+URL: https://www.wuerzburg.de/themen/umwelt-klima/klimaundenergie/solarenergie/544569.Freiflaechen-Photovoltaik-im-Stadtgebiet.html
+TEXT: Wⁿrzburg auf dem Weg zur klimaneutralen Stadt: FreiflΣchen-Photovoltaikanlagen im Stadtgebiet Wⁿrzburg
+
+RANK 8 | SCORE 0.6973
+URL: https://www.wuerzburg.de/themen/verkehr--mobilitaet/tiefgaragenheuchelhof/543620.Darstellung-der-Tiefgaragenproblematik---ein-Ueberblick-der-aktuellen-Loesungsansaetze.html
+TEXT: Die Stadt Wⁿrzburg hat fⁿr diesen Bauabschnitt bereits einen Bebauungsplan aufgestellt (rechtsverbildlich seit Ende 2023), der die Verfⁿllung der Tiefgaragen und eine Bereitstellung von privaten StellplΣtzen oberirdisch abbildet.
+
+
+=== Augsburg [09761000] ===
+
+RANK 1 | SCORE 0.7122
+URL: https://www.augsburg.de/fileadmin/user_upload/umwelt_soziales/umwelt/klima%20und%20energie/downloads_solaroffensive/Beschlussfassung_Augsburger_Solarf%C3%B6rderprogramm.pdf
+TEXT: gehend zeitgleich innerhalb des Stadtgebiets genutzt wird. Bei Bedarf sind der gezielte Netzausbau und ggf. kⁿnftig realisierbare gebietsbezogene Speicherl÷sungen volkswirtschaftlich gⁿnstigere Alternativen (Fraunhofer ISE, 2022: Evaluation PV-F÷rderma▀nahmen & Beratungsleistungen Landeshauptstadt Mⁿnchen; umweltbundesamt.de: Photovoltaik, abgerufen am 9.9.2022). Die 2023/24 vorgesehene Erstellung eines Stromkonzepts als Teil des Energienutzungsplans fⁿr das Stadtgebiet Augsburg bietet die M÷glichkeit, entsprechende AnsΣtze herauszuarbeiten.  Teilhabe und sozialer Ausgleich  Stecker
+
+RANK 2 | SCORE 0.6945
+URL: https://www.augsburg.de/fileadmin/user_upload/umwelt_soziales/umwelt/klima%20und%20energie/Anlage_3_Blue_City_Klimaschutzprogramm.pdf
+TEXT: bieten  (ergΣnzend zur BSV/20/05119)  ANT/21/06969, ╓DP  - Neubewertung von Windkraftanlagen auf dem Augsburger Stadtgebiet  (siehe Beschlussvorschlag 2)   Fortsetzung   [2]
+
+RANK 3 | SCORE 0.6943
+URL: https://www.augsburg.de/umwelt-soziales/umwelt/klima-energie/solaroffensive-augsburg/solarfoerderprogramm
+TEXT: Ein Schlⁿssel liegt dabei auf Augsburgs GebΣuden: klimafreundlicher Strom vom eigenen Dach fⁿr mehr Versorgungssicherheit, UnabhΣngigkeit vom Strompreis und einen kleineren CO 2 -Fu▀abdruck û und das alles ohne zusΣtzliche FlΣchenversiegelung .
+
+RANK 4 | SCORE 0.6918
+URL: https://www.augsburg.de/fileadmin/user_upload/umwelt_soziales/umwelt/klima%20und%20energie/downloads_solaroffensive/Betriebskonzepte_PV_MFH.pdf
+TEXT: . Eine Kombination mit Dachanlagen ist m÷glich, es bedarf jedoch der Abstimmung mit dem Netzbetreibenden. Nutzen Sie fⁿr aktuelle Informationen die Portale balkon.solar, freiburg.de/pv und pvplug.de.  Energieagentur Regio Freiburg 25
+
+RANK 5 | SCORE 0.6911
+URL: https://www.augsburg.de/umwelt-soziales/umwelt/klima-energie/solaroffensive-augsburg
+TEXT: Mehr Platz fⁿr die Sonne: Augsburgs DΣcher bieten beste Voraussetzungen fⁿr die Nutzung von Solarenergie. Wer von diesem Potenzial fⁿr die eigenen vier WΣnden profitieren m÷chte, dem bietet die Stadt Augsburg im Rahmen der Solaroffensive Beratungen, Veranstaltungen und Infomaterial.
+
+RANK 6 | SCORE 0.6911
+URL: https://www.augsburg.de/umwelt-soziales/umwelt/klima-energie/waermeplanung
+TEXT: Mehr Platz fⁿr die Sonne: Augsburgs DΣcher bieten beste Voraussetzungen fⁿr die Nutzung von Solarenergie. Wer von diesem Potenzial fⁿr die eigenen vier WΣnden profitieren m÷chte, dem bietet die Stadt Augsburg im Rahmen der Solaroffensive Beratungen, Veranstaltungen und Infomaterial.
+
+RANK 7 | SCORE 0.6897
+URL: https://www.augsburg.de/umwelt-soziales/umwelt/klima-energie/energieberatung
+TEXT: Mehr Platz fⁿr die Sonne: Augsburgs DΣcher bieten beste Voraussetzungen fⁿr die Nutzung von Solarenergie. Wer von diesem Potenzial fⁿr die eigenen vier WΣnden profitieren m÷chte, dem bietet die Stadt Augsburg im Rahmen der Solaroffensive Beratungen, Veranstaltungen und Infomaterialien.
+
+RANK 8 | SCORE 0.6815
+URL: https://www.augsburg.de/fileadmin/user_upload/umwelt_soziales/umwelt/umweltschutz/klimaschutzberichte/download/klimaschutzbericht_2020.pdf
+TEXT: weisen. Die Kommune kann diesen Spielraum nutzen und dadurch Vorteile fⁿr die eigene Gemeinde schaffen.  Der Sachstandsbericht Solarenergie fⁿr den Wirtschaftsraum Augsburg wurde im September 2018 ver÷ffentlicht. Der Wirtschaftsraum mit den beiden Landkreisen Augsburg und Aichach- Friedberg sowie der Stadt Augsburg genie▀t durch seine sⁿdliche Lage innerhalb Deutschlands eine vergleichsweise hohe Sonneneinstrahlung. So liegt die Globalstrahlung mit etwa 1.140 Kilowattstunden (kWh) pro Quadratmeter und Jahr im bundesdeutschen Vergleich im oberen Bereich. Durch diesen Vorteil weist der W

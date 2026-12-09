@@ -1,0 +1,2 @@
+﻿benchmark_id,municipality_id,municipality,policy_id,question,human_label,predicted_label,correct,status,citation_count,retrieved_count,failure_code,answer
+MPB-012,09362000,Regensburg,rooftop_pv_subsidy,Bietet Regensburg eine Förderung für Photovoltaikanlagen auf Dächern oder Fassaden an?,Yes,Unknown,False,insufficient_evidence,0,12,,The supplied evidence is insufficient to answer the question.

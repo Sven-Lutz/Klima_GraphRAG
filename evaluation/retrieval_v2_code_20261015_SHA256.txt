@@ -1,0 +1,2 @@
+﻿dc0ba25608b67617d75b047d125a91216812ce6bf69141bb05fb3e85158d2b7a  C:\Users\Sriveni\Desktop\Klima_GraphRAG\crawler\core\retrieval.py
+3cedaed66ca98d878114fa39d4e80d4adf3da00d11908e7e1d453e1330e41f5f  C:\Users\Sriveni\Desktop\Klima_GraphRAG\crawler\scripts\query.py

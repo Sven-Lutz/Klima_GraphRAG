@@ -1,0 +1,55 @@
+﻿question_id,split,municipality_id,municipality,language,category,reference_date,question
+NEW-002,dev,09161000,Ingolstadt,de,rooftop_pv_financial,2026-10-15,Förderte die Stadt Ingolstadt zum 15. Oktober 2026 die Installation von Dach-Photovoltaik finanziell?
+NEW-003,dev,09161000,Ingolstadt,en,heat_pump_financial,2026-10-15,"On 15 October 2026, did Ingolstadt provide a municipal heat-pump subsidy separate from federal funding?"
+NEW-004,dev,09161000,Ingolstadt,de,building_retrofit_financial,2026-10-15,Gab es am 15. Oktober 2026 in Ingolstadt eine kommunale Förderung für die energetische Sanierung bestehender Wohngebäude?
+NEW-006,dev,09161000,Ingolstadt,de,household_energy_advice,2026-10-15,War am 15. Oktober 2026 eine kommunal geförderte Energieberatung für Haushalte in Ingolstadt verfügbar?
+NEW-007,dev,09161000,Ingolstadt,en,district_heating_area_plans,2026-10-15,"By 15 October 2026, had Ingolstadt publicly identified particular neighborhoods as suitable for future district heating?"
+NEW-008,dev,09161000,Ingolstadt,de,public_facility_heat_protection,2026-10-15,Gab es in Ingolstadt am 15. Oktober 2026 offiziell beschlossene Maßnahmen gegen Sommerhitze in öffentlichen Gebäuden?
+NEW-009,dev,09162000,München,en,balcony_pv_financial,2026-10-15,"On 15 October 2026, did München itself provide financial support for balcony photovoltaic installations at home?"
+NEW-011,dev,09162000,München,en,heat_pump_financial,2026-10-15,"As of 15 October 2026, did München offer its own grants to homeowners for installing heat pumps?"
+NEW-012,dev,09162000,München,de,building_retrofit_financial,2026-10-15,Wurde die Dämmung privater Wohnhäuser in München am 15. Oktober 2026 durch ein städtisches Programm finanziell unterstützt?
+NEW-013,dev,09162000,München,en,home_ev_charging,2026-10-15,"As of 15 October 2026, was financial support from München available for private electric-car charging stations?"
+NEW-015,dev,09162000,München,en,district_heating_area_plans,2026-10-15,Had München published neighborhood-specific district-heating suitability areas by 15 October 2026?
+NEW-016,dev,09162000,München,de,public_facility_heat_protection,2026-10-15,Waren am 15. Oktober 2026 städtische Hitzeschutzmaßnahmen für öffentliche Einrichtungen in München beschlossen?
+NEW-017,dev,09362000,Regensburg,en,balcony_pv_financial,2026-10-15,Was a city-funded subsidy for small plug-in solar panels available to private households in Regensburg on 15 October 2026?
+NEW-018,dev,09362000,Regensburg,de,rooftop_pv_financial,2026-10-15,Gab es in Regensburg am 15. Oktober 2026 einen städtischen Zuschuss für Photovoltaikanlagen auf privaten Hausdächern?
+NEW-020,dev,09362000,Regensburg,de,building_retrofit_financial,2026-10-15,Konnten Eigentümer in Regensburg zum 15. Oktober 2026 städtische Zuschüsse für energetische Gebäudesanierungen beantragen?
+NEW-021,dev,09362000,Regensburg,en,home_ev_charging,2026-10-15,Did Regensburg offer a municipal subsidy for a private home EV charging point on 15 October 2026?
+NEW-022,dev,09362000,Regensburg,de,household_energy_advice,2026-10-15,Konnten Einwohner von Regensburg am 15. Oktober 2026 eine städtisch finanzierte Energieberatung nutzen?
+NEW-024,dev,09362000,Regensburg,de,public_facility_heat_protection,2026-10-15,Hatte Regensburg bis zum 15. Oktober 2026 konkrete kommunale Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?
+NEW-025,dev,09563000,Fürth,en,balcony_pv_financial,2026-10-15,"As of 15 October 2026, could residents of Fürth apply for a municipal grant for a plug-in balcony solar system?"
+NEW-026,dev,09563000,Fürth,de,rooftop_pv_financial,2026-10-15,Förderte die Stadt Fürth zum 15. Oktober 2026 die Installation von Dach-Photovoltaik finanziell?
+NEW-027,dev,09563000,Fürth,en,heat_pump_financial,2026-10-15,"On 15 October 2026, did Fürth provide a municipal heat-pump subsidy separate from federal funding?"
+NEW-029,dev,09563000,Fürth,en,home_ev_charging,2026-10-15,Could residents receive city funding to install a wallbox at home in Fürth as of 15 October 2026?
+NEW-030,dev,09563000,Fürth,de,household_energy_advice,2026-10-15,War am 15. Oktober 2026 eine kommunal geförderte Energieberatung für Haushalte in Fürth verfügbar?
+NEW-031,dev,09563000,Fürth,en,district_heating_area_plans,2026-10-15,"By 15 October 2026, had Fürth publicly identified particular neighborhoods as suitable for future district heating?"
+NEW-034,dev,09564000,Nürnberg,de,rooftop_pv_financial,2026-10-15,Konnten Hauseigentümer in Nürnberg am 15. Oktober 2026 einen kommunalen Zuschuss für eine Dach-PV-Anlage erhalten?
+NEW-035,dev,09564000,Nürnberg,en,heat_pump_financial,2026-10-15,"As of 15 October 2026, did Nürnberg offer its own grants to homeowners for installing heat pumps?"
+NEW-036,dev,09564000,Nürnberg,de,building_retrofit_financial,2026-10-15,Wurde die Dämmung privater Wohnhäuser in Nürnberg am 15. Oktober 2026 durch ein städtisches Programm finanziell unterstützt?
+NEW-038,dev,09564000,Nürnberg,de,household_energy_advice,2026-10-15,Bot die Stadt Nürnberg am 15. Oktober 2026 kostenlose oder bezuschusste Energieberatung für private Haushalte an?
+NEW-039,dev,09564000,Nürnberg,en,district_heating_area_plans,2026-10-15,Had Nürnberg published neighborhood-specific district-heating suitability areas by 15 October 2026?
+NEW-040,dev,09564000,Nürnberg,de,public_facility_heat_protection,2026-10-15,Waren am 15. Oktober 2026 städtische Hitzeschutzmaßnahmen für öffentliche Einrichtungen in Nürnberg beschlossen?
+NEW-041,dev,09661000,Aschaffenburg,en,balcony_pv_financial,2026-10-15,Was a city-funded subsidy for small plug-in solar panels available to private households in Aschaffenburg on 15 October 2026?
+NEW-043,dev,09661000,Aschaffenburg,en,heat_pump_financial,2026-10-15,Could a homeowner apply for city-funded heat-pump installation support in Aschaffenburg on 15 October 2026?
+NEW-044,dev,09661000,Aschaffenburg,de,building_retrofit_financial,2026-10-15,Konnten Eigentümer in Aschaffenburg zum 15. Oktober 2026 städtische Zuschüsse für energetische Gebäudesanierungen beantragen?
+NEW-045,dev,09661000,Aschaffenburg,en,home_ev_charging,2026-10-15,Did Aschaffenburg offer a municipal subsidy for a private home EV charging point on 15 October 2026?
+NEW-047,dev,09661000,Aschaffenburg,en,district_heating_area_plans,2026-10-15,"As of 15 October 2026, did an official Aschaffenburg planning document designate areas for possible district-heating networks?"
+NEW-048,dev,09661000,Aschaffenburg,de,public_facility_heat_protection,2026-10-15,Hatte Aschaffenburg bis zum 15. Oktober 2026 konkrete kommunale Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?
+NEW-049,dev,09662000,Schweinfurt,en,balcony_pv_financial,2026-10-15,"As of 15 October 2026, could residents of Schweinfurt apply for a municipal grant for a plug-in balcony solar system?"
+NEW-050,dev,09662000,Schweinfurt,de,rooftop_pv_financial,2026-10-15,Förderte die Stadt Schweinfurt zum 15. Oktober 2026 die Installation von Dach-Photovoltaik finanziell?
+NEW-052,dev,09662000,Schweinfurt,de,building_retrofit_financial,2026-10-15,Gab es am 15. Oktober 2026 in Schweinfurt eine kommunale Förderung für die energetische Sanierung bestehender Wohngebäude?
+NEW-053,dev,09662000,Schweinfurt,en,home_ev_charging,2026-10-15,Could residents receive city funding to install a wallbox at home in Schweinfurt as of 15 October 2026?
+NEW-054,dev,09662000,Schweinfurt,de,household_energy_advice,2026-10-15,War am 15. Oktober 2026 eine kommunal geförderte Energieberatung für Haushalte in Schweinfurt verfügbar?
+NEW-056,dev,09662000,Schweinfurt,de,public_facility_heat_protection,2026-10-15,Gab es in Schweinfurt am 15. Oktober 2026 offiziell beschlossene Maßnahmen gegen Sommerhitze in öffentlichen Gebäuden?
+NEW-057,dev,09663000,Würzburg,en,balcony_pv_financial,2026-10-15,"On 15 October 2026, did Würzburg itself provide financial support for balcony photovoltaic installations at home?"
+NEW-058,dev,09663000,Würzburg,de,rooftop_pv_financial,2026-10-15,Konnten Hauseigentümer in Würzburg am 15. Oktober 2026 einen kommunalen Zuschuss für eine Dach-PV-Anlage erhalten?
+NEW-059,dev,09663000,Würzburg,en,heat_pump_financial,2026-10-15,"As of 15 October 2026, did Würzburg offer its own grants to homeowners for installing heat pumps?"
+NEW-061,dev,09663000,Würzburg,en,home_ev_charging,2026-10-15,"As of 15 October 2026, was financial support from Würzburg available for private electric-car charging stations?"
+NEW-062,dev,09663000,Würzburg,de,household_energy_advice,2026-10-15,Bot die Stadt Würzburg am 15. Oktober 2026 kostenlose oder bezuschusste Energieberatung für private Haushalte an?
+NEW-063,dev,09663000,Würzburg,en,district_heating_area_plans,2026-10-15,Had Würzburg published neighborhood-specific district-heating suitability areas by 15 October 2026?
+NEW-066,dev,09761000,Augsburg,de,rooftop_pv_financial,2026-10-15,Gab es in Augsburg am 15. Oktober 2026 einen städtischen Zuschuss für Photovoltaikanlagen auf privaten Hausdächern?
+NEW-067,dev,09761000,Augsburg,en,heat_pump_financial,2026-10-15,Could a homeowner apply for city-funded heat-pump installation support in Augsburg on 15 October 2026?
+NEW-068,dev,09761000,Augsburg,de,building_retrofit_financial,2026-10-15,Konnten Eigentümer in Augsburg zum 15. Oktober 2026 städtische Zuschüsse für energetische Gebäudesanierungen beantragen?
+NEW-070,dev,09761000,Augsburg,de,household_energy_advice,2026-10-15,Konnten Einwohner von Augsburg am 15. Oktober 2026 eine städtisch finanzierte Energieberatung nutzen?
+NEW-071,dev,09761000,Augsburg,en,district_heating_area_plans,2026-10-15,"As of 15 October 2026, did an official Augsburg planning document designate areas for possible district-heating networks?"
+NEW-072,dev,09761000,Augsburg,de,public_facility_heat_protection,2026-10-15,Hatte Augsburg bis zum 15. Oktober 2026 konkrete kommunale Maßnahmen zum Hitzeschutz in öffentlichen Einrichtungen festgelegt?

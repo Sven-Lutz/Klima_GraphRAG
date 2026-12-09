@@ -1,0 +1,78 @@
+﻿=== OVERALL ===
+SUCCESS: 9/45 (20.0%)
+PARTIAL: 23/45 (51.1%)
+FAILURE: 13/45 (28.9%)
+
+=== BY POLICY ===
+[balkonkraftwerk_subsidy]
+  SUCCESS: 1/9
+  PARTIAL: 3/9
+  FAILURE: 5/9
+[rooftop_pv_subsidy]
+  SUCCESS: 4/9
+  PARTIAL: 3/9
+  FAILURE: 2/9
+[heat_pump_heating_subsidy]
+  SUCCESS: 2/9
+  PARTIAL: 5/9
+  FAILURE: 2/9
+[building_energy_renovation]
+  SUCCESS: 1/9
+  PARTIAL: 6/9
+  FAILURE: 2/9
+[ev_charging_emobility]
+  SUCCESS: 1/9
+  PARTIAL: 6/9
+  FAILURE: 2/9
+
+=== BY MUNICIPALITY ===
+[Ingolstadt]
+  SUCCESS: 0/5
+  PARTIAL: 0/5
+  FAILURE: 5/5
+[München]
+  SUCCESS: 3/5
+  PARTIAL: 2/5
+  FAILURE: 0/5
+[Regensburg]
+  SUCCESS: 2/5
+  PARTIAL: 2/5
+  FAILURE: 1/5
+[Bayreuth]
+  SUCCESS: 1/5
+  PARTIAL: 3/5
+  FAILURE: 1/5
+[Erlangen]
+  SUCCESS: 0/5
+  PARTIAL: 1/5
+  FAILURE: 4/5
+[Fürth]
+  SUCCESS: 0/5
+  PARTIAL: 5/5
+  FAILURE: 0/5
+[Nürnberg]
+  SUCCESS: 0/5
+  PARTIAL: 4/5
+  FAILURE: 1/5
+[Würzburg]
+  SUCCESS: 2/5
+  PARTIAL: 2/5
+  FAILURE: 1/5
+[Augsburg]
+  SUCCESS: 1/5
+  PARTIAL: 4/5
+  FAILURE: 0/5
+
+=== BY HUMAN LABEL ===
+[No | n=10]
+  SUCCESS: 1
+  PARTIAL: 1
+  FAILURE: 8
+[Unknown | n=15]
+  SUCCESS: 0
+  PARTIAL: 13
+  FAILURE: 2
+[Yes | n=20]
+  SUCCESS: 8
+  PARTIAL: 9
+  FAILURE: 3

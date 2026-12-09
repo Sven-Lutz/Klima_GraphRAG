@@ -1,0 +1,10 @@
+﻿question_id,municipality_id,scope,baseline_candidates,baseline_distinct_urls,sidecar_candidates,sidecar_distinct_urls,new_official_document_urls,historical_policy_validity_2026
+NEW-002,09161000,searched,8,6,8,2,2,UNVERIFIED
+NEW-003,09161000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-004,09161000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-006,09161000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-007,09161000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-008,09161000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-009,09162000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-011,09162000,not_in_sidecar_scope,8,6,0,0,0,UNVERIFIED
+NEW-012,09162000,not_in_sidecar_scope,8,8,0,0,0,UNVERIFIED

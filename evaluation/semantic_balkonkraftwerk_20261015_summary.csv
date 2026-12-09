@@ -1,0 +1,10 @@
+﻿municipality_id,municipality,human_label,retrieval_result,reason
+09162000,München,Yes,SUCCESS,Explicit current Balkonkraftwerk funding evidence retrieved in top-8
+09362000,Regensburg,Yes,FAILURE,Relevant PV subsidy retrieved but decisive REWAG Balkonkraftwerk subsidy missing
+09562000,Erlangen,No,FAILURE,Balkonkraftwerk information retrieved but discontinuation evidence missing
+09761000,Augsburg,No,PARTIAL,Correct official solar programme retrieved but decisive expiry evidence not visible in top-8
+09663000,Würzburg,No,FAILURE,Current PV and Balkonkraftwerk material retrieved but 2026 discontinuation evidence missing
+09462000,Bayreuth,No,FAILURE,Solar material retrieved but evidence excluding current balcony-PV subsidy missing
+09161000,Ingolstadt,No,FAILURE,Generic Stadtwerke evidence retrieved; ended Mini-Solar programme evidence missing
+09564000,Nürnberg,Unknown,PARTIAL,Relevant city/N-ERGIE solar context retrieved but current Balkonkraftwerk funding status remains unresolved
+09563000,Fürth,Unknown,PARTIAL,Official Balkonkraftwerk pages retrieved but suspected subsidy/discount not confirmed

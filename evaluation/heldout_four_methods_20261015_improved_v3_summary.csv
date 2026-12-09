@@ -1,0 +1,2 @@
+﻿method,benchmark_id,municipality_id,municipality,policy_id,question,human_label,predicted_label,correct,status,citation_count,retrieved_count,failure_code,answer
+graph,HOB-034,09564000,Nürnberg,mobility_plan_adoption,Hat die Stadt Nürnberg ein kommunales Mobilitäts- oder Verkehrsentwicklungskonzept beschlossen?,Yes,Unknown,False,insufficient_evidence,0,8,,The supplied evidence is insufficient to answer the question.

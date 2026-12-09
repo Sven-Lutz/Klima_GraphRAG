@@ -1,0 +1,5 @@
+﻿method,benchmark_id,municipality_id,municipality,policy_id,question,human_label,predicted_label,correct,status,citation_count,retrieved_count,failure_code,answer
+plain,MPB-006,09162000,München,balkonkraftwerk_subsidy,Bietet München einen Zuschuss für Balkonkraftwerke an?,Yes,Unknown,False,insufficient_evidence,0,0,,"Es gibt in München verschiedene Förderprogramme für erneuerbare Energien, aber ich kann keine Informationen über einen speziellen Zuschuss für Balkonkraftwerke finden."
+semantic,MPB-006,09162000,München,balkonkraftwerk_subsidy,Bietet München einen Zuschuss für Balkonkraftwerke an?,Yes,Unknown,False,insufficient_evidence,0,8,,The supplied evidence is insufficient to answer the question.
+graph,MPB-006,09162000,München,balkonkraftwerk_subsidy,Bietet München einen Zuschuss für Balkonkraftwerke an?,Yes,Unknown,False,insufficient_evidence,0,8,,The supplied evidence is insufficient to answer the question.
+hybrid,MPB-006,09162000,München,balkonkraftwerk_subsidy,Bietet München einen Zuschuss für Balkonkraftwerke an?,Yes,Unknown,False,insufficient_evidence,0,8,,The supplied evidence is insufficient to answer the question.

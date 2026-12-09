@@ -69,6 +69,157 @@ def formal_policy_text_score(text: str, family: str) -> int:
     return best
 
 
+
+_CITYWIDE_SCOPE = re.compile(
+    r'\b(?:gesamtstadt\w*|gesamtst[aä]dt\w*|gesamtstaedt\w*|stadtweit\w*|stadtgebiet\w*|gesamt(?:e|en|er|es)?\s+stadt|city[-\s]?wide|(?:whole|entire)\s+city|city\s+as\s+a\s+whole)\b', re.I
+)
+
+_ADMIN_SCOPE = re.compile(
+    r'\b(?:stadtverwalt\w*|kommunal\w*\s+verwaltung\w*|verwaltung\w*|kommunal\w*\s+(?:geb[aä]ud\w*|liegenschaf\w*)|st[aä]dtisch\w*\s+(?:geb[aä]ud\w*|liegenschaf\w*)|municipal\s+administration|city\s+administration|municipal\s+buildings)\b', re.I
+)
+
+_TARGET_HORIZON = re.compile(
+    r'\b(?:bis|vor|by|before)\s+(?:sp[aä]testens\s+|zum\s+jahr\s+|no\s+later\s+than\s+)*20\d{2}\b', re.I
+)
+
+_DECISION_VERB = re.compile(
+    r'\b(?:beschloss(?:en)?|verabschiedet\w*|angenommen|genehmigt\w*|festgelegt|festgesetzt|adopted|approved|resolved)\b', re.I
+)
+
+_COUNCIL = re.compile(
+    r'\b(?:stadt\s*rat\w*|gemeinde\s*rat\w*|council|abstimmung|niederschrift|sitzungsprotokoll)\b', re.I
+)
+
+_TENTATIVE = re.compile(
+    r'\b(?:szenari\w*|untersucht\w*|vorschlag\w*|vorgeschlagen|diskutiert\w*|ge[aä]u[ßs]sert\w*|teilnehmer\w*|sollte\w*|entwurf\w*|scenario\w*|proposal\w*|draft\w*)\b', re.I
+)
+
+_EXTERNAL_SCOPE = re.compile(
+    r'\b(?:bundes\w*|landes\w*|europ[aä]isch\w*|eu[-\s]?weit|national\w*|federal\w*|statewide|deutschland|germany)\b', re.I
+)
+
+
+def formal_policy_requested_scope(question: str) -> str:
+    citywide = bool(_CITYWIDE_SCOPE.search(question))
+    admin = bool(_ADMIN_SCOPE.search(question))
+
+    if citywide and not admin:
+        return "citywide"
+
+    if admin and not citywide:
+        return "administration"
+
+    return "unspecified"
+
+
+def formal_policy_retrieval_score(
+    text: str, family: str, requested_scope: str
+) -> int:
+    """Rank policy evidence, never infer a YES/NO verdict."""
+    pattern = FORMAL_POLICY_PATTERNS.get(family)
+
+    if not pattern:
+        return 0
+
+    text = " ".join(
+        re.sub(r"[-\u00ad]\s*\r?\n\s*", "", text)
+        .replace("\u00ad", "").split()
+    )
+
+    matches = list(re.finditer(pattern, text, re.I))
+
+    if not matches:
+        return 0
+
+    # Recognize abbreviations defined in the source itself.
+    aliases = set()
+
+    for match in matches:
+        alias = re.match(
+            r"\s*\(([A-ZÄÖÜ]{2,8})\)",
+            text[match.end():match.end()+40]
+        )
+
+        if alias:
+            aliases.add(alias.group(1))
+
+    for alias in aliases:
+        matches.extend(
+            re.finditer(r"\b" + re.escape(alias) + r"\b", text)
+        )
+
+    def distance(a, b):
+        return max(
+            0, a.start() - b.end(), b.start() - a.end()
+        )
+
+    scope_matches = [
+        (x, "citywide") for x in _CITYWIDE_SCOPE.finditer(text)
+    ]
+
+    scope_matches += [
+        (x, "administration") for x in _ADMIN_SCOPE.finditer(text)
+    ]
+
+    best = 0
+
+    for match in matches:
+        near = text[
+            max(0, match.start()-85):match.end()+85
+        ]
+        context = text[
+            max(0, match.start()-180):match.end()+180
+        ]
+
+        score = 1
+        direct = bool(_DECISION_VERB.search(near))
+        council = bool(_COUNCIL.search(context))
+
+        score += 3 if direct else int(
+            bool(FORMAL_ADOPTION_CUE.search(near))
+        )
+        score += int(council)
+
+        if family == "climate_neutrality_target":
+            score += 2 * bool(_TARGET_HORIZON.search(near))
+
+            local = [
+                (distance(match, s), scope)
+                for s, scope in scope_matches
+                if distance(match, s) <= 85
+            ]
+
+            if local and requested_scope != "unspecified":
+                closest = min(d for d, _ in local)
+
+                closest_scopes = {
+                    s for d, s in local if d == closest
+                }
+
+                if closest_scopes == {requested_scope}:
+                    score += 4
+                elif requested_scope not in closest_scopes:
+                    score -= 4
+
+            if not local and _EXTERNAL_SCOPE.search(context):
+                score -= 4
+
+        else:
+            dated = bool(re.search(r"\b20\d{2}\b", context))
+            score += int(dated)
+
+            if direct and council and dated:
+                score += 2
+
+        if _TENTATIVE.search(near):
+            score -= 2
+
+        best = max(best, min(10, max(1, score)))
+
+    return best
+
+
+
 class SupportType(str, Enum):
     FINANCIAL = "financial_support"
     FINANCIAL_OR_PRACTICAL = "financial_or_practical_support"
@@ -284,6 +435,41 @@ _klima_pv_previous_extract = extract_question_intent
 def extract_question_intent(question: str) -> QuestionIntent:
     intent = _klima_pv_previous_extract(question)
     formal_family = formal_policy_family(question)
+
+    # General bilingual heating infrastructure intent.
+    heat_question = str(question).casefold()
+
+    district_match = re.search(
+        r"\b(?:district[-\s]+heating|"
+        r"heat(?:ing)? network\w*|"
+        r"fernw\u00e4rme\w*|fernwaerme\w*|"
+        r"nahw\u00e4rme\w*|nahwaerme\w*|"
+        r"w\u00e4rmenetz\w*|waermenetz\w*)\b",
+        heat_question
+    )
+
+    area_match = re.search(
+        r"\b(?:suitab\w*|neighbou?rhood\w*|"
+        r"eignungsgebiet\w*|stadtteil\w*|"
+        r"w\u00e4rmeversorgungsgebiet\w*)\b",
+        heat_question
+    )
+
+    if (
+        intent.policy_family is None
+        and district_match
+        and (
+            not formal_family
+            or (
+                formal_family == "heat_plan_adoption"
+                and area_match
+            )
+        )
+    ):
+        return _klima_intent_replace(
+            intent, policy_family="district_heating"
+        )
+
     if formal_family and intent.support_type == SupportType.UNSPECIFIED:
         # A target year is a requested horizon, not an historical as-of date.
         scope = intent.temporal_scope
